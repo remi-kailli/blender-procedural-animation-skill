@@ -32,3 +32,6 @@ bash tools/encode_final.sh        # montage: in/out points + voice offsets, mast
 | `tools/decor_test.py` | Renders the same frame under alternative decor and light setups for A/B. |
 | `tools/dump_end.py`, `build/seq*_end.json` | Dump the last pose of a sequence so the next one starts exactly there. |
 | `tools/encode_final.sh` | Final montage: in/out points, `adelay` voice placement, master CRF 15 + web version. |
+
+---
+The Octet character, the Kailli brand and all media are © Rémi Carbonne / [Kailli](https://kail.li), all rights reserved; only the code is MIT. Contact: [remi@kail.li](mailto:remi@kail.li)

@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 Remi Carbonne
+Copyright (c) 2026 Rémi Carbonne / Kailli (https://kail.li)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---------------------------------------------------------------------------
+Scope: this MIT license covers the source code, the skills and the
+documentation of this repository. It does NOT cover the graphic and brand
+assets: the Octet character (design, name, reference images), the Kailli name
+and logo, the films, renders and frames in media/, and the voice recordings.
+These remain the exclusive property of Rémi Carbonne / Kailli, all rights
+reserved. Contact: remi@kail.li
