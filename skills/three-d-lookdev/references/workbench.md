@@ -74,6 +74,10 @@ Test the actual output, not only its preview in the working application.
 If a delivery format or target display is not accessible, limit the conclusion to what was observed.
 Output: a manifest of settings and controls that makes any discrepancy traceable.
 
+## Set extents and light placement
+- Low and grazing angles reveal the ends of the backdrop, the floor and the world. Check the set's extent through every camera, not only the wide shot.
+- Enlarging the set can bring lights close to a wall and create hot spots. Re-check light placement after any change of set scale.
+
 ## Diagnostic tree
 - Does the subject read poorly?
   - Test values and hierarchy at constant framing/pose.

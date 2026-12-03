@@ -31,6 +31,16 @@ These techniques are options. Discover the project's actual tools and versions b
 - Target the affected frames while iterating, then run a regression covering the risks before delivery. Blocking checks come before the final render; non-blocking checks can run in parallel.
 - Calibrate thresholds and units to the project. Do not import a historical millimetre or angular tolerance.
 
+## Mechanical and physics-driven motion
+- For machines, vehicles or objects on paths, a deterministic integration (rolling along a curve, ballistic flight, motion on a surface of revolution) can be more art-directable and repeatable than a rigid-body solver. Choose according to the need for exactness and repetition.
+- When motion drives the layout, simulate first and place the receiving geometry (ramps, landing zones, obstacles) where the object actually arrives. Building the set first then forcing the trajectory produces visible cheats.
+- Identical moving objects can be exact time-shifted copies of one trajectory. If their release period equals the period of every periodic mechanism along the path, they cannot collide on shared paths by construction. Still check the exceptions: queues, end points and 2D surfaces, where shifted copies can cross; test every pair of shifts, not only neighbours.
+- In a periodic flow, any dwell (a stop, a wait for a mechanism) must be shorter than the period minus the time to clear the object's size; otherwise the next object runs into it.
+- Symptom: a speed spike at a junction between two segments. Cause: a position jump between the end of one segment and the start of the next. Diagnostic: print the finite-difference speed at every segment boundary. Validation: speed continuous across junctions.
+- The support orientation of a track (banking) can follow the apparent gravity (gravity plus centripetal acceleration), smoothed. A rotation-minimising frame drifts in twist along a helix. In very tight curves the apparent-gravity frame twists the geometry visibly: blend it toward the vertical there and check the render.
+- Every integration loop needs a time guard and an explicit error: an orbit that never decays or an object that stalls otherwise hangs the script silently.
+- Probes must evaluate the same geometry the build produces (including trimmed or removed parts); otherwise they report false collisions or miss real ones.
+
 ## Deformations and shape changes
 - For a slow visible transition, prefer a suitable continuous solution: joint, corrective, shape key or another controlled deformation.
 - Geometry substitution can be useful if the art direction accepts it; check silhouette, orientation and temporal continuity at the switch point.
@@ -50,6 +60,10 @@ These techniques are options. Discover the project's actual tools and versions b
 - For a released object, take its transform and velocity from the evaluated state at release if physical continuity is wanted.
 - Fit simulations and secondary motion to the frame rate and the material; do not add dynamics that destroy contacts.
 
+- Representing the edit as a map from film time to simulation time keeps cuts, ellipses and speed ramps consistent across objects, cameras and sound.
+- Bake keys at sub-frames around each frame (for example at the shutter open and close times) computed with that frame's own shot mapping: interpolation then never blends two shots, and motion blur never straddles a cut.
+- A time overlap across a cut (repeated action for a match cut) also repeats the sound events of that interval; decide whether to keep or remove them.
+
 ## Rendering and encoding
 - Measure a representative sample; choose engine, device and settings according to the required quality and the discovered machine.
 - Explicitly define resolution, frame rate, range, colour management and destination.
@@ -63,7 +77,14 @@ These techniques are options. Discover the project's actual tools and versions b
 - Use the actual source and preserve its integrity; note the events and register changes useful to the acting.
 - Automatic phoneme or accent detection is an aid to be corrected according to language and signal, not the truth.
 - Explicitly define placement, mix, duration and the end of the programme. Test the muxed result, not just the separate files.
+- Sound synthesised from simulation events is in sync by construction, but prove it: at each event time, measure that the object is actually at the contact.
+- Measure loudness per short window to find which element dominates. Many simultaneous identical events add up; attenuate sources that are off screen.
 - Check peaks, clipping, silences and sync. Measurements do not prove listening quality; say so if no listening was done.
+
+## Blender API drift
+- APIs change between major versions: check the actual version before reusing a script (for example layered actions with slots and channel bags, renamed sequencer collections, deprecated node toggles).
+- An empty Blender collection is falsy in Python: `a or b` fallbacks between an old and a new attribute name silently pick the wrong one. Test the attribute's existence, not its truth value.
+- Blender can encode video and audio through its sequencer when no external encoder is installed; verify the result as for any other encoder.
 
 ## Non-regression
 Compare the components that were not supposed to change: transforms, parameters, assets, reference render or timing, depending on the risk. A zero difference on a few matrices does not prove a whole film is identical; choose checks proportionate to the change.
