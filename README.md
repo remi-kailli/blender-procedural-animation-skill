@@ -43,7 +43,7 @@ This repository holds a family of **agent skills**: Markdown playbooks (`SKILL.m
 | [`three-d-quality-review`](skills/three-d-quality-review) | Evidence-based review: inspect, measure, gate. |
 | [`three-d-finishing`](skills/three-d-finishing) | Edit, sound mix, encode and delivery. |
 
-The skills are **character-agnostic**: they hold the method, not the Octet film. The Octet project in [`examples/octet`](examples/octet) shows what the method produces in practice.
+The skills are **project-agnostic**: they hold the method (stages, gates, questions to answer, evidence to collect) and contain no character, palette, pose, timing value or tolerance from the Octet film. The pilot even ships a validator (`scripts/validate_suite.py`) that flags project names or personal paths leaking into the skills. The Octet project in [`examples/octet`](examples/octet) shows what the method produces in practice.
 
 ---
 
@@ -88,7 +88,7 @@ The skills are **character-agnostic**: they hold the method, not the Octet film.
 
 Everything is **code**. Each asset, pose and camera move is a Python script run by Blender in background mode (`blender -b --factory-startup -P robot.py`). The agent never clicks in a UI; it writes code, renders, **looks at the renders with its own vision**, measures, and iterates.
 
-Key techniques the skill teaches:
+Key techniques, as applied in the Octet example. The skills describe the *method* generically; the concrete choices below (SDF blends, Rhubarb, warm/cool palette, tolerances) were decisions of this project, not rules of the skill.
 
 - **Procedural modelling from references.** The character is built from simple primitives, SDF-style blends and remeshes, sized from measurements taken on a turnaround image (for example "robot is 0.86 units tall, measured in px on the front view").
 - **Pose-to-pose animation in data.** Golden poses are quaternion targets per joint. In-betweens come from eased interpolation plus damped springs for overlap (elbow +2 frames, wrist +4, antenna, body), baked to F-curves with NumPy.
@@ -130,7 +130,7 @@ Sequences are **chained**: the start pose of sequence N is the end pose of seque
 
 ### 4. Golden poses first
 
-One strong key pose per beat, rendered as a still in the final camera, plus a black silhouette version. Each pose must pass the golden-pose checklist (see below) **before** anything is animated. Fixing a pose on a still costs seconds; fixing it after animation costs a full loop.
+One strong key pose per beat, rendered as a still in the final camera, plus a black silhouette version. Each pose is checked (intent, line of action, silhouette, balance, contacts, composition) **before** anything is animated. Fixing a pose on a still costs seconds; fixing it after animation costs a full loop.
 
 ### 5. Animation, previews, probes
 
@@ -180,6 +180,8 @@ The pilot skill orchestrates specialised sub-agents with explicit time budgets. 
            Editor pass     (rhythm across the whole film, final montage)
 ```
 
+Budgets used for Octet (each brief sets its own):
+
 | Stage | Budget |
 |---|---|
 | Preparation (voice, visemes, end pose of previous sequence, brief) | ~5 min |
@@ -198,7 +200,11 @@ Lessons that shaped this design:
 
 ## Quality bar: golden poses and the 12 principles
 
-**The golden-pose checklist.** Every item must pass before animation:
+The skills deliberately do **not** prescribe universal numbers: they ask production questions (which parts deform and why, where attention must go, what duration gives the intended meaning) and require evidence for each answer. See [`quality-pipeline.md`](skills/procedural-blender-animation/references/quality-pipeline.md).
+
+Below is how those questions were answered **for Octet**, as an illustration.
+
+**Golden-pose checklist used on Octet.** Every item had to pass before animation:
 - intent readable in 1 second without sound;
 - a single clear line of action;
 - the gesture reads in black silhouette, with negative space between the arms and the body;
@@ -211,7 +217,7 @@ Lessons that shaped this design:
 - the hero is the most contrasted element;
 - zero interpenetration, contacts within 0–5 mm.
 
-**The 12 principles of animation** (Johnston and Thomas, *The Illusion of Life*) are translated into concrete parameters and checks. For example:
+**The 12 principles of animation** (Johnston and Thomas, *The Illusion of Life*), translated into Octet's parameters:
 
 | Principle | In code |
 |---|---|
@@ -222,7 +228,7 @@ Lessons that shaped this design:
 | Arcs | the hand path is projected into the camera and checked; a passing pose is added when slerp produces a straight line |
 | Timing | fast 3–5 frames, normal 6–10, slow 12–20; a golden pose is held ≥ 0.3 s, and accents land 1–2 frames before the stressed syllable |
 
-The full grid is in [`skills/procedural-blender-animation/references/quality-pipeline.md`](skills/procedural-blender-animation/references/quality-pipeline.md).
+These values suit a small, bouncy toy robot at 24 fps; another character or style needs its own answers.
 
 ---
 

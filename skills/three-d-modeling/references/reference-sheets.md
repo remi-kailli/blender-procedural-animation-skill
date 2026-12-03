@@ -1,6 +1,6 @@
-# Image Reference Pack for a 3D Character (GPT Image)
+# Image Reference Pack for a 3D Character
 
-Goal: give modeling, rigging and animation clear sources (look, orthographic views, head, hands, joint map, key poses) before rebuilding the character. Tool and commands: skill `ai-video-generation-pipelines` (GPT Image via Hermes's ChatGPT/Codex auth, `bpy gpt_image.py`, `bpy planche.py`).
+Goal: give modeling, rigging and animation clear sources (look, orthographic views, head, hands, joint map, key poses) before rebuilding the character. Tool: any image model that accepts a reference image (for example OpenAI GPT Image, used through whatever access the environment provides). Discover what is available; do not assume a specific wrapper or account. Assemble the sheets into one contact sheet for review with any image tool.
 
 ## Procedure
 1. **Hero image first**, with one or two renders of the current blockout as `--ref` (front + one action pose): the generated character thus keeps the proportions and colors of the existing model, but cleaner. Describe 4-6 strong identifiers (colors in hex, silhouette, mask/face, hairstyle, hands) and ask for an original design, plain background, no text or logo.
