@@ -66,6 +66,12 @@ Temporal evidence names the media, its version, the interval and the playback mo
 Without actual playback, record `NOT_OBSERVED`, even if the thumbnails look correct.
 Output: short list of fixes ranked by effect on comprehension, then cost.
 
+## Observed pitfalls: moving subjects
+- A follow camera with a soft spring loses a fast subject. Check that the subject stays in frame over the whole shot, not only at its middle.
+- Check the last frames of each shot: a shot that outlasts the subject's exit shows an empty frame; cut earlier or follow.
+- A thin object perpendicular to the motion (a hoop, a gate) is invisible from a camera at right angles to it. Test its orientation against the planned camera on a still before designing the move.
+- A shot opening on an empty set before the subject enters reads as dead time; check the first frames too.
+
 ## Diagnostic tree
 - Is the action understood without explanation?
   - No: is its decisive event shown?

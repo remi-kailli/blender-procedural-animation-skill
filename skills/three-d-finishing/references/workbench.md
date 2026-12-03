@@ -39,6 +39,11 @@ Use `terminal` to discover the versions/options of the available tools, then run
 
 After encoding, inspect the exact delivered file, not a proxy: metadata, decodability, start/end, every cut, dense passages and sync at start/middle/end. Compute the expected duration with a tool from the bounds and frame rate, then explain any difference via the rounding conventions. Check the full file when required; otherwise record the ranges not played.
 
+## Verifying without the usual tools
+- Without a probing tool, the container structure can still be read (tracks, durations, frame count, resolution) by parsing the file directly.
+- Decode a few frames back from the delivered file (start, every cut, end) and compare them with the source frames: this catches offsets, missing frames and colour shifts.
+- An audio stream slightly longer than the video can be normal codec padding; check that it is padding and not drift.
+
 ## Neutral exercise — to be performed, not executed
 Inputs to be provided by the operator: two authorized shots showing a continuous action or an intentional ellipsis, their approved ranges, an alpha pass if available and an optional short soundtrack. No asset is imposed.
 
