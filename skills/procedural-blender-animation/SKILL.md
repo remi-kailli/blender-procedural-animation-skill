@@ -28,6 +28,9 @@ Produce an animation from the current brief, with justified decisions and observ
 - Do not inherit a script, palette, lighting, face type, shot count or rig chain without justification.
 - Store project-specific decisions in the project folder, never as universal prescriptions of the skill.
 
+## Tool names
+Tool names in this suite (`terminal`, `read_file`, `search_files`, `skill_view`, `vision_analyze`, sub-agent delegation) are those of Hermes Agent. On another agent, use its equivalent: shell, file read, search, open the skill file, view the image, spawn sub-agents. The mapping table is in the repository's `docs/COMPATIBILITY.md`.
+
 ## Prerequisites
 - Current brief: goal, audience, action/message, subject, art direction, deliverables and constraints.
 - Usable references and assets, with their provenance and rights where needed.

@@ -257,6 +257,7 @@ Be honest about what this is and is not.
    # Claude Code (personal skills)
    cp -r skills/* ~/.claude/skills/
    ```
+   Using Claude Code, Codex or another agent? The skills name Hermes tools (`terminal`, `skill_view`, `vision_analyze`…). See **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)** for the equivalent of each tool.
 3. Ask your agent something like: *"Here is a character sheet and a voice line, make a 5-second Blender animation of this character saying it."* The pilot skill `procedural-blender-animation` takes it from there.
 
 A vision-capable model is strongly recommended: the whole loop relies on the agent looking at its own renders.
@@ -273,6 +274,7 @@ examples/octet/               the Octet production code (worked example)
   src/                          robot.py (model + set), acting_seq1-4.py, anim.py, hands.py, rend.py, post.py...
   tools/                        pose solvers, contact probes, hand audit, framing search, encode script
   build/                        end poses used to chain sequences
+docs/COMPATIBILITY.md         Hermes tool names → Claude Code / other agents
 media/                        final film, preview GIF, key frames, the 2D references, decor contrast test
 ```
 
