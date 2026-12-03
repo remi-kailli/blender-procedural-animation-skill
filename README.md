@@ -49,7 +49,7 @@ The skills are **project-agnostic**: they hold the method (stages, gates, questi
 
 ## Results: the Octet film
 
-**Octet** is the mascot robot of [Kailli](https://kail.li), an AI assistant. The film runs 15.2 s in four linked sequences, each driven by a real voice recording (in French):
+**Octet** is the mascot robot of [Kailli](https://kail.li/en), an AI assistant. The film runs 15.2 s in four linked sequences, each driven by a real voice recording (in French):
 
 | # | Line | What Octet does |
 |---|---|---|
@@ -286,7 +286,7 @@ See [`examples/octet/README.md`](examples/octet/README.md) for how the example s
 
 The **code and skills** (everything under `skills/` and `examples/`, plus the documentation) are released under the MIT license. See [LICENSE](LICENSE).
 
-The **graphic and brand assets are not covered by the MIT license**. They belong to Rémi Carbonne / [Kailli](https://kail.li), all rights reserved:
+The **graphic and brand assets are not covered by the MIT license**. They belong to Rémi Carbonne / [Kailli](https://kail.li/en), all rights reserved:
 - the Octet character (design, name, character sheets, turnaround and reference images in `media/references/`);
 - the Kailli name and logo;
 - the films, renders and frames in `media/`;
@@ -296,5 +296,5 @@ They are shown here only to illustrate what the skills can produce. Do not reuse
 
 ## Contact
 
-Built by **Rémi Carbonne** at **[Kailli](https://kail.li)**.
+Built by **Rémi Carbonne** at **[Kailli](https://kail.li/en)**.
 For any request (licensing of the assets, collaboration, custom animation work): **[remi@kail.li](mailto:remi@kail.li)**

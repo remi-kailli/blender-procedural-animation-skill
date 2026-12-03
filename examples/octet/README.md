@@ -34,4 +34,4 @@ bash tools/encode_final.sh        # montage: in/out points + voice offsets, mast
 | `tools/encode_final.sh` | Final montage: in/out points, `adelay` voice placement, master CRF 15 + web version. |
 
 ---
-The Octet character, the Kailli brand and all media are © Rémi Carbonne / [Kailli](https://kail.li), all rights reserved; only the code is MIT. Contact: [remi@kail.li](mailto:remi@kail.li)
+The Octet character, the Kailli brand and all media are © Rémi Carbonne / [Kailli](https://kail.li/en), all rights reserved; only the code is MIT. Contact: [remi@kail.li](mailto:remi@kail.li)
