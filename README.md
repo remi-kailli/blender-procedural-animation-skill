@@ -1,0 +1,281 @@
+# Blender Procedural Animation Skill
+
+**An agent skill that lets an LLM agent direct, build, animate, review and deliver short 3D animated films in Blender, entirely through Python: no GUI, no keyframing by hand.**
+
+Feed it a character reference and a voice line; a small team of agents produces the poses, the animation, the camera work, the lip sync, the critique and the final edit.
+
+<p align="center">
+  <img src="media/octet_preview.gif" alt="Octet, the Kailli assistant: 15 s short produced with this skill" width="640">
+</p>
+
+<p align="center"><b><a href="media/octet_final.mp4">▶ Watch the full 15-second film (MP4, 1080p, with sound)</a></b></p>
+
+---
+
+## Contents
+
+- [What it is](#what-it-is)
+- [Results: the Octet film](#results-the-octet-film)
+- [How it works](#how-it-works)
+- [Production workflow, step by step](#production-workflow-step-by-step)
+- [The multi-agent pipeline](#the-multi-agent-pipeline)
+- [Quality bar: golden poses and the 12 principles](#quality-bar-golden-poses-and-the-12-principles)
+- [Limitations](#limitations)
+- [Installation](#installation)
+- [Repository layout](#repository-layout)
+- [License](#license)
+
+---
+
+## What it is
+
+This repository holds a family of **agent skills**: Markdown playbooks (`SKILL.md` plus references, templates and scripts) that an LLM agent loads when a task matches. They were written for [Hermes Agent](https://hermes-agent.nousresearch.com/), and the format is the open `SKILL.md` convention, so they also work with other skill-aware agents such as Claude Code.
+
+| Skill | Role |
+|---|---|
+| [`procedural-blender-animation`](skills/procedural-blender-animation) | **Pilot.** The production frame: brief, stages, quality gates, delegation contract, fast iteration method. |
+| [`three-d-modeling`](skills/three-d-modeling) | Building meshes from references: proportions, silhouette, likeness matching. |
+| [`three-d-rigging`](skills/three-d-rigging) | Rigs and controls, built and validated procedurally. |
+| [`three-d-body-animation`](skills/three-d-body-animation) | Body acting: golden poses, weight, timing, overlap, locomotion. |
+| [`three-d-hands-contacts`](skills/three-d-hands-contacts) | Hands, grips and surface contacts: orientation, finger visibility, contact audit. |
+| [`three-d-staging`](skills/three-d-staging) | Story beats, staging, cameras and cutting. |
+| [`three-d-lookdev`](skills/three-d-lookdev) | Materials, lighting, contrast and the render look. |
+| [`three-d-quality-review`](skills/three-d-quality-review) | Evidence-based review: inspect, measure, gate. |
+| [`three-d-finishing`](skills/three-d-finishing) | Edit, sound mix, encode and delivery. |
+
+The skills are **character-agnostic**: they hold the method, not the Octet film. The Octet project in [`examples/octet`](examples/octet) shows what the method produces in practice.
+
+---
+
+## Results: the Octet film
+
+**Octet** is the mascot robot of Kailli, an AI assistant. The film runs 15.2 s in four linked sequences, each driven by a real voice recording (in French):
+
+| # | Line | What Octet does |
+|---|---|---|
+| 1 | *« Bonjour bonjour ! »* (Hello hello!) | Notices the camera, waves, happy ^^ eyes |
+| 2 | *« Moi c'est Octet, l'assistant de Kailli »* (I'm Octet, Kailli's assistant) | Hands on hips, hops next to the mug, leans on its rim, points at the logo, winks |
+| 3 | *« Chez Kailli, on maîtrise l'IA comme personne »* (At Kailli, nobody masters AI like we do) | Jumps, flexes a growing bicep, pixel "deal with it" shades drop on the beat, crash zoom |
+| 4 | *« Si tu veux toi aussi savoir générer des vidéos comme celle-ci… contacte-moi ! »* (If you want to make videos like this one too… contact me!) | Whispers the secret in a close-up, then jumps and points at the viewer; the monitor types `CONTACT > kAIlli !` |
+
+<table>
+<tr>
+<td><img src="media/frames/1.jpg" width="240"></td>
+<td><img src="media/frames/2.jpg" width="240"></td>
+<td><img src="media/frames/3.jpg" width="240"></td>
+<td><img src="media/frames/4.jpg" width="240"></td>
+</tr>
+<tr>
+<td><img src="media/frames/5.jpg" width="240"></td>
+<td><img src="media/frames/6.jpg" width="240"></td>
+<td><img src="media/frames/7.jpg" width="240"></td>
+<td><img src="media/frames/8.jpg" width="240"></td>
+</tr>
+</table>
+
+**Production figures** (Blender 5.3, Cycles, 1920×1080, 24 fps, 64 spp, one RTX 3070):
+
+| | |
+|---|---|
+| Render time | ~6 s per frame |
+| One ~5 s sequence, full agent chain (build → critique → fix + final render) | ~1.5 h with the "fast method" (down from ~3 h before it) |
+| Final edit | 4 sequences, 365 frames, voice gaps cut from 8.1 s to 5.2 s by the editor agent |
+| Collision checks | every contact (hand on hip, hand on mug rim, arm near head) measured numerically, target 0–5 mm |
+
+---
+
+## How it works
+
+Everything is **code**. Each asset, pose and camera move is a Python script run by Blender in background mode (`blender -b --factory-startup -P robot.py`). The agent never clicks in a UI; it writes code, renders, **looks at the renders with its own vision**, measures, and iterates.
+
+Key techniques the skill teaches:
+
+- **Procedural modelling from references.** The character is built from simple primitives, SDF-style blends and remeshes, sized from measurements taken on a turnaround image (for example "robot is 0.86 units tall, measured in px on the front view").
+- **Pose-to-pose animation in data.** Golden poses are quaternion targets per joint. In-betweens come from eased interpolation plus damped springs for overlap (elbow +2 frames, wrist +4, antenna, body), baked to F-curves with NumPy.
+- **Numerical pose solving.** Hard poses (a hand resting *exactly* on a mug rim, pointing at a logo without the arm crossing the head) are solved by small search scripts that score clearance and reach, instead of guessing angles.
+- **Measured contacts.** BVH and SDF probes report, frame by frame, the distance between hand and hip, hand and rim, sleeve and ear. Penetrations are fixed before rendering.
+- **Hands by intent.** A hand orientation is described in world words ("palm toward the face, fingers up") and solved into a wrist quaternion. Wrist rotation is rate-limited per frame to kill flips, and finger tips are ray-cast from the camera to prove they are visible.
+- **Lip sync** from the voice track with [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) visemes, mapped onto the LED-screen face, plus an amplitude envelope for whisper and shout.
+- **Cheap previews first.** 4–8 key frames at low samples and half resolution, labelled contact sheets, then one final render.
+- **Look development for readability.** The hero must be the most contrasted element of the frame: warm character on a cool background, cool rim light, no gratuitous light effects.
+
+---
+
+## Production workflow, step by step
+
+### 1. Character reference (image generation)
+
+Before any 3D work, the character is designed in 2D with an image model (we used **OpenAI GPT Image**; any capable model works):
+
+| Character sheet | Turnaround | Target render | Blockout |
+|---|---|---|---|
+| <img src="media/references/1_character_sheet.jpg" width="220"> | <img src="media/references/2_turnaround.jpg" width="220"> | <img src="media/references/3_hero_render.jpg" width="160"> | <img src="media/references/4_blockout.jpg" width="220"> |
+| Expressions and poses: the acting vocabulary | Front, 3/4, side and back views, used to **measure proportions** | The look to match (vinyl / clay toy, materials, lighting) | Volume breakdown, used to plan the primitives |
+
+These images are the **contract**. The modelling agent measures them, rebuilds the character procedurally, and compares its renders side by side with the references until the silhouette and proportions match.
+
+### 2. Procedural build
+
+`robot.py` builds the character, the set (desk, branded mug, monitor, lamp, plant) and the lights from code, then saves `shot.blend`. Each sequence's acting lives in its own `acting_seqN.py`, which `robot.py` imports. Rebuilding sequence 2 never changes sequence 1.
+
+### 3. Voice and timing
+
+For each voice line:
+- convert the voice to WAV;
+- run Rhubarb to get visemes;
+- measure the speech envelope (whisper or shout, silences);
+- write a **beat sheet**: frame ranges per word, the acting beat, the camera.
+
+Sequences are **chained**: the start pose of sequence N is the end pose of sequence N−1, dumped to JSON (`dump_end.py`), so the film plays as one continuous take across cuts.
+
+### 4. Golden poses first
+
+One strong key pose per beat, rendered as a still in the final camera, plus a black silhouette version. Each pose must pass the golden-pose checklist (see below) **before** anything is animated. Fixing a pose on a still costs seconds; fixing it after animation costs a full loop.
+
+### 5. Animation, previews, probes
+
+In-betweens, springs, anticipation and squash and stretch, lip sync and camera moves. Then a low-quality animated preview and targeted collision probes on the frames that changed.
+
+### 6. Critique and fixes
+
+An expert-critic agent grades the preview against the 12 principles, the hand checklist and the contrast rules. It writes a prioritised plan (P1, P2, P3) with concrete numbers (frames, angles, camera distances). A fixer agent applies P1 and the cheap P2 items, then runs the single final render.
+
+### 7. Finishing
+
+`post.py` grades the frames. A final editor pass then:
+- sets the in and out points of each sequence;
+- cuts dead air between voice lines;
+- places every voice with `adelay` so the lip sync stays frame-accurate;
+- encodes the master in H.264 at CRF 15, plus a light web version.
+
+---
+
+## The multi-agent pipeline
+
+The pilot skill orchestrates specialised sub-agents with explicit time budgets. Speed matters: *spending hours on a 5-second shot is a failure*.
+
+```text
+ voice line + brief
+        │
+        ▼
+ ┌──────────────┐      ┌──────────────┐
+ │ Poses agent  │      │ Hands agent  │   (in parallel)
+ │ golden poses │      │ shapes, wrist│
+ │ camera, light│      │ aim, contacts│
+ └──────┬───────┘      └──────┬───────┘
+        └─────────┬───────────┘
+                  ▼
+        quick pose review (stills)  ──► NO-GO: fix pose
+                  │ GO
+                  ▼
+           Animator agent  (in-betweens, lip sync, low-quality animated preview)
+                  │
+                  ▼
+           Critic agent    (12 principles, hands, contrast → P1/P2/P3 plan)
+                  │
+                  ▼
+           Finisher agent  (P1 + cheap P2, the ONLY final render, encode)
+                  │
+                  ▼
+           Editor pass     (rhythm across the whole film, final montage)
+```
+
+| Stage | Budget |
+|---|---|
+| Preparation (voice, visemes, end pose of previous sequence, brief) | ~5 min |
+| Golden poses + camera + light ‖ Hands | ~20 min |
+| Pose review on stills | ~3 min |
+| Animation + preview | ~20–25 min |
+| Critique | ~4–6 min |
+| Fixes + final render + encode | ~25–40 min |
+
+Lessons that shaped this design:
+- **Sub-agents are slow when they over-verify.** Full-film probes, 100-frame previews and repeated rebuilds dominated the run time. The "fast method" limits previews to a few key frames, probes only the frames that changed, and caps iteration rounds.
+- **Hands need a specialist.** Generalist agents repeatedly produced upside-down hands, thumbs sticking up like horns, fingers vanishing into sleeves, and 166° wrist flips in a single frame. A dedicated hands agent with a single hand convention and a wrist-aim solver fixed this class of bug for the whole film.
+- **Critique on stills before animating.** It catches reach problems (arms too short to reach the mouth) when they are still cheap to fix.
+
+---
+
+## Quality bar: golden poses and the 12 principles
+
+**The golden-pose checklist.** Every item must pass before animation:
+- intent readable in 1 second without sound;
+- a single clear line of action;
+- the gesture reads in black silhouette, with negative space between the arms and the body;
+- no twinning: limbs differ, and shoulders and hips are counter-tilted;
+- balance over the supporting foot;
+- push the pose 20–30 % past "natural";
+- hands validated;
+- the face matches the word;
+- composition and no tangents;
+- the hero is the most contrasted element;
+- zero interpenetration, contacts within 0–5 mm.
+
+**The 12 principles of animation** (Johnston and Thomas, *The Illusion of Life*) are translated into concrete parameters and checks. For example:
+
+| Principle | In code |
+|---|---|
+| Squash and stretch | pelvis −6 to −10 % on anticipation and landing, +4 to +9 % on push-off, volume preserved; arms stretched up to ×1.45 on fast gestures |
+| Anticipation | 3–6 frames of counter-movement before every main action, never straddling a cut |
+| Follow-through / overlap | elbow +2 frames, wrist +4; damped springs with different frequencies for head, body, hands and antenna |
+| Slow in / slow out | keys clustered near the extremes; 70 % of the travel in the first third for snappy gestures |
+| Arcs | the hand path is projected into the camera and checked; a passing pose is added when slerp produces a straight line |
+| Timing | fast 3–5 frames, normal 6–10, slow 12–20; a golden pose is held ≥ 0.3 s, and accents land 1–2 frames before the stressed syllable |
+
+The full grid is in [`skills/procedural-blender-animation/references/quality-pipeline.md`](skills/procedural-blender-animation/references/quality-pipeline.md).
+
+---
+
+## Limitations
+
+Be honest about what this is and is not.
+
+- **Simple shapes only.** The method shines on stylised, toy-like characters built from rounded primitives: robots, mascots, vinyl or clay figures. Realistic humans, detailed anatomy, faces with skin deformation, hair, cloth or fur are out of reach of a purely procedural build.
+- **Rigid hands.** Hands are rigid meshes (open, pointing, fist, relaxed), swapped on fast frames, not articulated finger rigs. That is enough for a mascot, not for nuanced hand acting.
+- **Screen face.** Expressions and lip sync are easy because the face is an LED screen of 2D shapes. A sculpted mouth would need a real facial rig.
+- **Short arms, limited reach.** The poses are constrained by the character's proportions. The solver can prove that a pose is impossible (for example a hand in front of the mouth), but it cannot invent a better anatomy.
+- **Time and compute.** About 1–1.5 h of agent time per 5 s sequence, plus GPU renders (~15 min per sequence on an RTX 3070). This is not real-time and not "one prompt → film".
+- **A human director is still needed.** The best fixes in this project came from the director's notes: "high-angle shot, not low-angle", "the hand doesn't touch the mug", "the background is too close to the robot's colours", "too many light effects". The agents execute and self-critique well, but taste and intent come from a human.
+- **Vision is a weak judge of motion.** Agents check stills and contact sheets. Subtle timing problems (a pop, a 1-frame flip hidden by motion blur) can slip through, which is why numerical probes such as rotation per frame and contact distance back up the eyes.
+- **Brittle example code.** The Octet scripts are a real production log: they work, but they are tuned to that character, set and Blender 5.3. Read them as worked examples, not as a library.
+
+---
+
+## Installation
+
+1. Install [Blender](https://www.blender.org/) (tested with 5.3), Python 3, FFmpeg and optionally [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync).
+2. Copy the skill folders into your agent's skills directory:
+   ```bash
+   # Hermes Agent
+   cp -r skills/* ~/.hermes/skills/creative/
+   # Claude Code (personal skills)
+   cp -r skills/* ~/.claude/skills/
+   ```
+3. Ask your agent something like: *"Here is a character sheet and a voice line, make a 5-second Blender animation of this character saying it."* The pilot skill `procedural-blender-animation` takes it from there.
+
+A vision-capable model is strongly recommended: the whole loop relies on the agent looking at its own renders.
+
+---
+
+## Repository layout
+
+```text
+skills/                       the agent skills (load these)
+  procedural-blender-animation/   pilot: workflow, quality gates, delegation contract
+  three-d-*/                      specialist skills (modelling, rigging, body, hands, staging, lookdev, review, finishing)
+examples/octet/               the Octet production code (worked example)
+  src/                          robot.py (model + set), acting_seq1-4.py, anim.py, hands.py, rend.py, post.py...
+  tools/                        pose solvers, contact probes, hand audit, framing search, encode script
+  build/                        end poses used to chain sequences
+media/                        final film, preview GIF, key frames, the 2D references, decor contrast test
+```
+
+See [`examples/octet/README.md`](examples/octet/README.md) for how the example scripts fit together.
+
+---
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+The Octet character, the Kailli name and logo, and the voice recordings belong to their owner and are shown here as an example only. They are not covered by the MIT license.
