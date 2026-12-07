@@ -92,6 +92,11 @@ A failed milestone goes back to the owner of the problem, not necessarily to the
 Each craft has a local handoff template; keep these common fields even if the details differ.
 
 ## Integration by the pilot
+- **Before a parallel dispatch**, freeze in the brief: world frame and subject orientation, exact names of the objects and bones consumed by the pilot's tools, the phase or beat table, and the owner of each channel and file. Without this, each agent passes its own tests on a fixture and the assembly breaks.
+- **While the agents work**, write and dry-run the integration scripts: scene build, probes evaluated over the whole action (sub-frames included), render, encode, contact sheets. Agent fixtures do not see the real volumes: an integrated probe can reveal a hand passing through a support while every isolated test passed.
+- **After each delivery**, look at the contact sheets yourself (front, profile, delivery camera) before showing anything. If a clear defect remains, send a quantified diagnosis back to the same agent and tell the client, rather than discovering it together with them.
+- **Redo one part without breaking what was approved:** hand the rework to a module applied last that replaces only the relevant channels, forbid the others, archive the previous version and compare the approved curves before and after. Accept a deviation from the brief that the agent flags and justifies rather than sending it back mechanically.
+- **Sub-agent model:** if the user mandates a model, set it explicitly in the delegation configuration (sub-agents inherit the profile default, not necessarily the conversation's model). Read the model reported by the finished run before stating which model did the work; never infer it.
 - Read the handoffs and check the announced outputs before saying a task is done.
 - Keep approved versions; integrate in a controlled variant.
 - Compare the elements that are supposed to stay identical.

@@ -18,6 +18,9 @@ This brief is the source of the current work. Load the `procedural-blender-anima
 - Palette, materials, lighting, motion style and editing: {art_direction}
 - What must not be reproduced: {artistic_exclusions}
 - Observable success criteria: {criteria}
+- Visual quality contract (references inspected, criteria, fidelity tier, asset sources, gates, stop points): `templates/quality-contract.md`, linted with `scripts/quality_contract.py`: {contract_path}
+- Effects, each with its FX contract (`templates/fx-contract.md`): {fx_contracts}
+- Approved milestones and their hash manifests (`scripts/approval_manifest.py`): {approved_manifests}
 
 ## Actual state and environment
 - Working folder and documentation: {verified_paths}

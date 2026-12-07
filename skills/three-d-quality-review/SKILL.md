@@ -1,7 +1,7 @@
 ---
 name: three-d-quality-review
 description: "Use when reviewing 3D work. Inspect, evidence, gate."
-version: 0.1.0
+version: 0.2.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -33,11 +33,14 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 ## Working documents
 - `references/workbench.md`: coverage matrix, diagnostics and an unexecuted exercise.
 - `templates/handoff.md`: report to fill in and requests to owners.
+- `templates/artistic-review.md`: the artistic pass against references and story, kept separate from the technical audit.
+- The project's quality contract (`procedural-blender-animation/references/visual-quality-contract.md`): criteria, gates and the evidence each gate needs.
 - Every finding must link version, frames/timecodes, method and accessible evidence.
 
 ## Procedure
 ### 1. Define what is being judged
 - Break the brief down into observable criteria: intent, rhythm, weight, contacts, readability, look and delivery, per mandate.
+- Start from the quality contract's criteria when one exists; flag any criterion that is only an adjective ("cinematic", "premium") as unreviewable until it names what is visible.
 - Note the deliverable's stage; do not fault a blocking pass for a finish that was not requested.
 - List shots, ranges, cameras, visible regions and risk cases.
 - Separate required criteria, optional observations and out-of-scope areas.
@@ -64,10 +67,11 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - Examine silhouettes, deformations, trajectories, orientation, occlusion and continuity between poses.
 - Keep source and timeline indices; slow motion is not evidence of real-speed rhythm.
 - Describe visible defects without stating the rig or production intent as fact.
+- Separate a visual reading ("the object looks resting or held") from a scene property ("the object is on the ground or attached"): perspective and occlusion create the first without proving the second. One image demonstrates neither stillness nor a real trajectory.
 **Output:** reproducible visual evidence, not just captures of the extremes.
 
 ### 5. Complement with numerical probes
-- Define units, space, objects, frames, justified tolerances and evaluation method.
+- Define units, space, objects, inclusive/exclusive bounds, sampling step and count, justified tolerances and evaluation method. Check the list of instants actually evaluated, including contact activation and release: a file name or report key proves neither half-frame sampling nor coverage of the whole action.
 - Distinguish measured value, chosen threshold and perceptual conclusion; do not merge them.
 - For contacts, load the intended tool only if it actually exists; see the workbench.
 - Sampled positions/orientations and clearances certify neither the whole surface nor unmeasured intervals.
@@ -79,9 +83,17 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - Compare lighting, materials, readability, edges, alpha and temporal stability with the approved intent.
 - Check spatial and temporal continuity, canvas, range, color and any double transform.
 - Check metadata and samples of the exact encoded file, not just its source preview.
+- Check text legibility with its real margins and on-screen duration at delivery size; an enlarged contact sheet validates neither a line shown too briefly nor text touching the edge.
+- To qualify style stability, separate constant-style segments, intended transitions and camera moves; a low mean difference on a freeze proves neither the absence of local flicker nor the stability of the whole film.
+- Compare against approved stills and earlier approved versions: differences outside the zones the stage was allowed to change are regressions until explained.
 - For sound: distinguish sync, level/clipping measurements and actual listening.
-- Without listening available, state NOT_OBSERVED; never infer intelligibility from measurements alone.
+- Without listening available, state NOT_OBSERVED; never infer intelligibility from measurements alone. A rise in level around a cue confirms an energy change, not the right musical hit or the absence of an audible click. Give the human reviewer a complete preview with the timecodes to check, and record their answer, instead of piling up excerpts that miss the cuts.
 **Output:** documented status of the finishing criteria actually examined.
+
+### 6b. Run the artistic pass separately
+- Fill `templates/artistic-review.md` against the references and the story: visual level per criterion, staging and cinematic language, effects credibility, motion and acting, with evidence for each line.
+- Report it beside, never inside, the technical audit: green probes, a passing contract linter or a decodable file are not artistic approval, and a beautiful frame does not cancel a failed probe.
+**Output:** an artistic verdict per criterion with evidence, independent of technical statuses.
 
 ### 7. Issue actionable defects
 - Give a stable identifier, justified severity, impact, version and reproducible frames.
@@ -111,11 +123,13 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - A diagnostic camera reveals mechanisms but does not replace the delivery view.
 - Passing tests, decodable media or an expensive render do not prove artistic quality.
 - A declared self-review does not become independent through a verbal change of role.
+- Repeating NOT_OBSERVED from stage to stage without naming who will observe it, and when, is a planning defect to report to the pilot.
 
 ## Verification
 - [ ] Independent critic identified, or the conflict is explicitly blocking for the independent review.
 - [ ] Version, coverage, visibility and unobserved ranges are stated.
 - [ ] Motion judged at real speed, in slow motion and on dense frames, or no temporal GO.
 - [ ] Visual observations and numerical probes are separated with their limits.
+- [ ] Artistic pass recorded separately from the technical audit, against the contract's criteria.
 - [ ] Reproducible defects, severity, hypotheses and owners are explicit.
 - [ ] No file outside the writer was fixed; every status is backed by its evidence.

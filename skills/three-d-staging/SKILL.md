@@ -1,7 +1,7 @@
 ---
 name: three-d-staging
 description: "Use when designing 3D story, staging and cameras."
-version: 0.1.0
+version: 0.2.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -43,6 +43,7 @@ Own the storyboard and the camera, not the body animation.
 Write what the viewer must understand, anticipate and feel.
 Distinguish subject, observable event and the change between start and end.
 Express art targets as visible cues, with no promise of studio quality.
+When effects or techniques are part of the brief (a trailer, a showcase), define first the protagonist's intention, the obstacle and the response; tie every effect to a discovery, threat, action or consequence the viewer reads. Let the film demonstrate mastery through the story rather than through a sequence of named capabilities; style comparisons and making-of captions only on explicit request.
 **Output:** intent sheet with approved priorities and exclusions, or flagged hypotheses.
 **Gate:** each objective maps to an observable event or visual choice.
 
@@ -51,6 +52,7 @@ Break the sequence into units of change, not a list of movements.
 For each beat: incoming state, new information, action, consequence and transition.
 Estimate durations as hypotheses; identify comprehension dependencies.
 Delete or merge beats that change nothing for the viewer.
+Draw the tempo map: lulls, escalation and payoff. A sequence of equal-intensity beats, or of effects with no cause, reads as a catalogue.
 **Output:** ordered beat sheet with target duration and function of each beat.
 **Gate:** the causal link can be explained without describing any production technique.
 
@@ -67,12 +69,14 @@ Set framing, height, distance and perspective according to the intended reading.
 Distinguish camera move from perspective change; compare with a constant subject.
 Check depth, occlusion, apparent scale and room for the upcoming action.
 Motivate each move: reveal, follow, compare or redirect attention.
+Vary shot size, angle and movement only when the beat changes; repeating the same framing flattens the tempo, and change without motivation reads as restless.
 Avoid moving a body to compensate for a camera decision without its owner's agreement.
 **Output:** versioned camera proposal and spatial diagram of the relevant axes.
 **Gate:** subject, spatial relationship and the eye's destination remain readable.
 
 ### 5. Organize continuity and editing
 Note axes, screen directions, eyelines, match cuts on action and spatial landmarks.
+Check that each effect follows from a visible cause in a previous or the same shot, and that gazes point at what the next shot reveals.
 Test cuts on both sides, with the necessary context.
 A deliberate break is acceptable if its effect is understood and documented.
 Examine the focal hierarchy in motion, including secondary elements.
@@ -90,6 +94,7 @@ Watch at real speed, then isolate ambiguous intervals for diagnosis.
 ### 7. Critique and hand off
 Do a pass without explanatory notes, then compare the interpretation with the objectives.
 If no observer is available, state self-review and its limit.
+Keep this artistic pass separate from the technical audit; record it with `three-d-quality-review/templates/artistic-review.md`. A passing technical audit is not a staging approval.
 Fix one family of problems at a time: causality, framing, continuity, duration.
 Pass intents and constraints to the relevant owners, not imposed curves.
 **Output:** handoff, media, list of decisions and change requests.
@@ -109,6 +114,8 @@ Pass intents and constraints to the relevant owners, not imposed curves.
 - An attractive still image proves neither rhythm nor continuity.
 - Do not impose an old palette, an old angle or an inherited narrative structure.
 - Do not mask an acting defect by rewriting the body without a mandate.
+- An effects catalogue with no protagonist intention is a demo reel, not a story; green tests do not make it cinematic.
+- When the client stops after the storyboard, produce no animatic or video before approval.
 
 ## Verification
 - [ ] Intent, art targets and readability criteria are made explicit.

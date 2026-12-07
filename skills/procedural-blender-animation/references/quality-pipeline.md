@@ -6,15 +6,16 @@ This framework applies to any subject and any art direction. The current brief d
 | Stage | Work | Verifiable deliverable | Condition to move on |
 |---|---|---|---|
 | Brief | Goal, constraints, rights, quality target | Brief and success criteria | Structuring ambiguities resolved or assumptions made explicit |
+| Visual target | Inspect references; criteria, fidelity tier, asset strategy, budgets, gates | Quality contract (`references/visual-quality-contract.md`), linted | References inspected, criteria observable, stop points agreed |
 | Design | Action, poses, transitions, framing | Beat sheet and poses in the planned cameras | Readable intention, feasibility demonstrated |
 | Rig capabilities | Ranges of motion, contacts, deformations and controls | Stress tests suited to the actions | No hidden limitation compromising the shot |
 | Blocking | Durations, poses, passages, continuity | Simple animated preview | Action understandable at real-time speed |
 | Animation | Paths, spacing, weight, contacts | Animated preview and targeted checks | Convincing mechanics and blocking defects resolved |
-| Look | Palette, lighting, materials, compositing | Comparable stills, then an animated excerpt | Look consistent with the brief and temporally stable |
+| Look | Set, palette, lighting, materials, compositing | Baseline still, then integration still, then an animated excerpt | Criteria of the contract met on each still; temporally stable in motion |
 | Critique | Review of images and motion | Located findings and prioritised fixes | Evidence of resolution or accepted limitations |
 | Finishing | Render, edit, sound, encode | Final media and reproducible sources | Check of the encoded deliverable passed |
 
-Look can be explored in parallel with blocking if the interfaces are stable. Do not push ahead with a costly render to bypass a missing motion validation.
+Look can be explored in parallel with blocking if the interfaces are stable. Do not push ahead with a costly render to bypass a missing motion validation. When the client sets the order (for example the set's visual level before the story, or a storyboard stop), follow it: approve each still before animating, and produce no video while a requested stop is pending.
 
 ## Pose check
 Evaluate poses in their planned framing; add a diagnostic view if the camera hides the mechanics.
@@ -73,6 +74,8 @@ The critic receives the brief, the known constraints and the useful visual evide
 
 No arbitrary "studio quality" score, no confident diagnosis of the rig from a render. A geometric impossibility calls for adapting the pose, framing, design or rig; do not demand unachievable angles.
 
+Keep two passes apart: the technical audit (probes, manifests, metadata, contract lint) and the artistic review against the references and the story (`three-d-quality-review/templates/artistic-review.md`). Neither stands for the other.
+
 ## Multi-agent contract
 - Choose roles according to risks, not a fixed chain.
 - Give each one: brief, exact inputs, interfaces, allowed files, deliverable and definition of done.
@@ -84,4 +87,4 @@ No arbitrary "studio quality" score, no confident diagnosis of the rig from a re
 ## Stop rules
 - Do not render the final while a known blocking defect remains without a decision.
 - When the budget is exhausted: lay out the trade-off and ask for a decision if needed; do not claim the target was reached.
-- An approved version cannot be silently replaced. Global changes require an impact check on the other shots.
+- An approved version cannot be silently replaced. Global changes require an impact check on the other shots; approved files are verified against their hash manifest before and after each stage (`scripts/approval_manifest.py`).

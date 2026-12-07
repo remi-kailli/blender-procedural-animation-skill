@@ -1,7 +1,7 @@
 ---
 name: three-d-finishing
 description: "Use when finishing 3D films. Edit, mix, deliver."
-version: 0.1.0
+version: 0.2.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -39,6 +39,7 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 ### 1. Lock the technical contract
 - Write down dimensions, display/pixel aspect ratio, rational frame rate and any conversion policy.
 - Write down first/last frame, inclusive/exclusive bounds, timecode, handles and expected duration.
+- State frame count = frame rate × duration explicitly (for example a 5 s shot at 24 fps is 120 frames); a shorter render is not stretched or interpolated to fill it.
 - Define canvas, channels, alpha, bit depth, working space and display/output transform.
 - Define container, codec, profile, pixel format, bitrate or quality justified by the destination.
 - Define sound present/absent, sample rate, channels, sync and level criteria.
@@ -50,6 +51,9 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Check actual ranges, dimensions, frame rate and duration; do not rely on names alone.
 - Compare start/end and representative samples against the approved previews.
 - Identify the available passes and their semantics; a missing channel must not be invented.
+- Verify approved sources against their hash manifest before using them (`procedural-blender-animation/scripts/approval_manifest.py verify`); a changed approved file is a blocker, not an input.
+- Check rendered sequences for missing, empty, stale out-of-range or byte-identical runs of frames (`approval_manifest.py sequence`).
+- After an interruption, build the expected inventory per frame and output type, decode the existing files and establish their provenance (scene, scripts, settings) before reusing them; complete only missing or invalidated files, following the resume recipe in `references/workbench.md`. A folder name or a skip-existing option does not certify version consistency.
 **Output:** versioned inventory and accepted inputs, or a blocker sent to the owner.
 
 ### 3. Edit with continuity
@@ -58,6 +62,7 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Watch before and after each cut at delivery speed; distinguish intended break from defect.
 - Check handles, duplicate frames, flash frames, unintended black and start/end.
 - Any retime or interpolation likely to alter weight, contacts or acting goes back to the animation owner.
+- Tighten rhythm with in and out points on frames already rendered, not by retiming. Place each voice at (timeline frame of the voice start − film origin frame) / fps, declaring the origin instead of assuming the timeline starts at 1. Script the assembly so it rebuilds in one command after each re-render.
 **Output:** annotated edit with validated cuts and out-of-scope requests kept separate.
 
 ### 4. Composite without degrading the shots
@@ -67,13 +72,14 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Check straight/premultiplied alpha and edge handling before merging; test on several neutral backgrounds.
 - Preserve required alpha and passes in intermediates; do not confuse an opaque beauty with an alpha master.
 - Compare exposure, saturation, sharpness, grain and temporal stability across shots.
+- Text held across a cut keeps font, size, anchor and band over its whole range unless a transition is intended; inspect the frames just before and after the cut in the encoded file.
 - Do not modify approved materials, lights or look: send a request to the look owner.
 **Output:** consistent composite, traceable color pipeline, edges and temporal behavior checked.
 
 ### 5. Edit and mix the sound
 - Place authorized cues, voices, ambiences and music according to intent; note their source and timing.
 - Check attacks, transitions, fades, silences, sync, voice intelligibility and masking.
-- Measure levels, peaks and clipping according to the destination; do not impose a universal target.
+- Measure levels, sample peaks, true peaks and clipping according to the destination; do not impose a universal target. Re-measure on the decoded audio of the delivery file after lossy encoding, whose peaks can exceed the source mix.
 - Actually listen to the mix if an audio playback tool is available, at a reasonable level.
 - Record the passage listened to, version and conditions; without listening, write NOT_OBSERVED, never "sound validated".
 - Level measurements prove neither intelligibility nor the absence of perceptible artifacts.
@@ -81,20 +87,32 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 
 ### 6. Encode explicitly
 - Write to a new versioned output; do not overwrite sources or previous approvals.
+- Render at delivery resolution. A lower-resolution render is a labelled preview; upscaling it into a "HD" deliverable is fake detail unless the client approved that upscale.
+- Choose sampling from a measurement: render one representative frame at two or three sample counts, compare 1:1 crops, and keep the lowest setting with no visible difference; record time per frame.
+- Render frame sequences resumably with a per-frame manifest (file hash, settings fingerprint, source scene hash) so a resumed render skips only frames that truly match.
 - Record the effective settings: dimensions, frame rate, range, codec, pixel format, color and audio.
 - Explicitly define audio/video duration, end policy, padding or trim; avoid implicit truncation.
 - Discover the installed encoder's options through its help/documentation; do not invent a command.
 - Run a sample before the full export if cost or compatibility is uncertain.
+- When the file is shared (messaging, web), deliver a light web version next to the master, at the same resolution and duration, and verify its size and duration; keep the master intact.
 **Output:** a real encoded file and a log of the settings used.
 
 ### 7. Play back the delivered file, then hand off
 - Re-read the final file's metadata: dimensions, frame rate, duration, streams, channels and available color tags.
 - Decode/play start, end, every cut and risky passages; compare against the approved sources.
 - Check sync and drift over the duration, color rendering and alpha if required.
+- Decode the whole file once (all frames, no errors) and compare the decoded frame count with the contract.
+- Compare the first frame with the approved still it continues, and sample frames against approved previews: differences must stay inside the zones the stage was allowed to change.
 - To validate motion, provide real-speed playback; stills are not enough.
 - Playing samples does not prove the absence of defects in unobserved passages.
 - Have an independent critic review it; their check is read-only and does not replace the pilot's approval.
 **Output:** handoff with evidence, coverage, limits and the decision requested.
+
+### 8. Deliver the source scenes, if requested
+- One file per shot or sequence, from the version actually rendered: pack external data with `bpy.ops.file.pack_all()`, then `bpy.ops.wm.save_as_mainfile(filepath=..., copy=True, compress=True)` into a new output (both verified on Blender 5.3 by `procedural-blender-animation/scripts/blender_recipe_check.py`; `copy=True` leaves the open file's path unchanged).
+- Reopen the packed file in a separate Blender process before calling it self-contained: `"<blender_executable>" --background --factory-startup --disable-autoexec "<packed.blend>" --python-exit-code 2 --python "procedural-blender-animation/scripts/blender_scene_audit.py" -- --report "<new_report.json>" --expect-packed --expect-no-scripts --expect-fps <fps> --expect-frames <n> --expect-resolution <WxH>` reports external or missing files of every class Blender tracks (images, volumes, sounds, fonts, clips, Alembic/USD caches, libraries, disk caches), text blocks, Python drivers on any datablock, unbaked caches and the stored render settings, without running the file's scripts. `UNVERIFIED` (exit 1) means a fact could not be observed (frame sequences, Geometry Nodes bakes): check it by hand, it is not a pass. Packing textures does not make linked node groups or libraries local; check them.
+- Animation generated by scripts is baked so the file replays without them; state the software version, the animated range of each file against the range kept in the edit, camera switches, and that changes go through the scripts and a rebuild.
+- Store the delivery render settings in the delivered file, or document the command that overrides them; a file that opens at a reduced resolution percentage re-renders at the wrong size.
 
 ## Ownership and statuses
 - Finishing writer: edit, compositing graphs, sound session and explicitly assigned exports only.
@@ -108,11 +126,14 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - A passing numeric test is worth neither viewing nor listening; name the type of evidence.
 - A clean still frame demonstrates neither temporal stability nor a correct match cut.
 - A finishing fix must not conceal a wrong contact or an acting defect.
+- A sequence that "rendered" can still hide missing, empty or stale frames, or a stuck camera repeating the same image; check the inventory, not the folder size.
 
 ## Verification
 - [ ] Sources, writers, versions and output contract are explicit.
 - [ ] Cuts, canvas, ranges, alpha and color transforms have traceable evidence.
 - [ ] Audio measurements and actual listening are distinguished; no listening is invented.
 - [ ] The final file's metadata and samples were re-read after encoding.
+- [ ] Frame count, frame rate and duration agree with the contract; no undeclared upscale.
+- [ ] Approved sources verified intact; delivered scenes reopened and audited when they are part of the delivery.
 - [ ] Out-of-scope defects are sent back to their owners without modifying their files.
 - [ ] Independent handoff, coverage and limits prevent a false GO.

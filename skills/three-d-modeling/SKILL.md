@@ -1,7 +1,7 @@
 ---
 name: three-d-modeling
 description: "Use when building 3D meshes for a defined use."
-version: 0.1.0
+version: 0.2.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -33,6 +33,7 @@ Do not take ownership of the rig, the acting or camera choices.
 - Load `references/workbench.md` and prepare `templates/handoff.md`.
 - If there is no turnaround or clear character sheets, produce them first: `references/reference-sheets.md` (GPT Image pack anchored on a hero image, recurring defects to check) and `templates/gen_reference_pack.sh`.
 - If the client requires an exact likeness to a reference: load `references/likeness-matching.md` (projected 2D landmarks for interior relief, per-zone construction method, inherited constraints to release, image-to-3D route).
+- For sets, architecture, dressing, vegetation and hard-surface vehicles: load `references/environments-and-props.md` and the project's quality contract (`procedural-blender-animation/references/visual-quality-contract.md`).
 
 ## Inputs and Outputs
 - Inputs: form intent, authorized references, envelope and expected ranges of motion.
@@ -68,6 +69,7 @@ An authorized test deformation is not taking ownership of the rig.
 Distinguish rigid, soft and mixed surfaces according to use.
 Allocate density to curvature, deformation and details that are actually visible.
 Choose direct modeling, sculpting, procedural operations or retopology as needed.
+Scripted construction is not an obligation to build from primitives: compare an authorized detailed asset with a new build by silhouette, camera distance, provenance and integration cost. Bound the library search; if nothing fits, build to the same detail scales. Never accept a poor proxy as the final model of a main prop.
 Do not impose a full retopology or quads everywhere.
 **Output:** intermediate mesh and justification of the structural zones.
 **Gate:** the topology supports the intended use and downstream operations.
@@ -113,6 +115,9 @@ Without a consumer, declare compatibility as not observed, not guaranteed.
 - A simplified variant must be judged in its use, not just by its reduction ratio.
 - A successful outline overlay does not prove a face's likeness: interior relief (eye sockets, brow ridge, muzzle) only shows up with projected landmarks or compared crops.
 - Facial features built as rigid pieces placed on the head stick out of the face; carve or sculpt them into the head volume.
+- A facade or prop made of one bevelled box with a busy texture reads as a greybox: openings, reveals, trims and contact shadows must exist in geometry where the camera resolves them (check with a clay render).
+- Low-poly is a style or a labelled proxy, never the silent default of a high-fidelity order.
+- A boolean or generator re-evaluated on every frame makes animation slow and can change between frames: bake it before motion and compare geometry counts and bounds before and after.
 
 ## Verification
 - [ ] Use, dimensions, rights and reuse constraints are recorded.

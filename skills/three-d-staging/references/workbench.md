@@ -72,6 +72,17 @@ Output: short list of fixes ranked by effect on comprehension, then cost.
 - A thin object perpendicular to the motion (a hoop, a gate) is invisible from a camera at right angles to it. Test its orientation against the planned camera on a still before designing the move.
 - A shot opening on an empty set before the subject enters reads as dead time; check the first frames too.
 
+## Cinematic pass on a storyboard or animatic
+Run it on the current panels or cut, before any costly render; record results in `three-d-quality-review/templates/artistic-review.md`.
+- **Cause → effect:** for each beat, name the visible cause and the consequence; an effect with no cause, or a cause with no consequence, is flagged.
+- **Space:** a spatial diagram exists; screen directions, the action axis and landmarks hold across cuts, or the break is deliberate and readable.
+- **Eyelines:** each gaze points somewhere the viewer can follow; the next shot rewards it.
+- **Camera:** every move or angle change has a motive (reveal, follow, compare, redirect); shot sizes vary with the beats, not at random.
+- **Tempo:** the map shows lulls, escalation and a payoff; no stretch of equal intensity longer than the beat needs.
+- **Effects:** each one serves a story function and has room to be read (not hidden behind the subject, not cut before it lands).
+- **Thumbnail test:** the essential moments still read at thumbnail size.
+Each item gets PASS, REVISE or NOT_OBSERVED with the panel or timecode as evidence.
+
 ## Diagnostic tree
 - Is the action understood without explanation?
   - No: is its decisive event shown?
