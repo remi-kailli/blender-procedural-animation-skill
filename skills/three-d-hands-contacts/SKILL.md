@@ -1,7 +1,7 @@
 ---
 name: three-d-hands-contacts
 description: "Use when animating hands, grips and surface contacts."
-version: 0.1.0
+version: 0.2.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -47,6 +47,7 @@ Define surface, useful area, object reference frame, anchor, range and phases: a
 
 ### 5. Coordinate with the body
 Compare the anchor with the rig's reachable positions in the actual poses. Propose a pose, target, path or framing adaptation if needed; the relevant owner applies it. During a hold, carry the anchor in the moving surface's reference frame; do not arbitrarily lock the hand in world space.
+When the extremities have fixed lengths (a stylised design, short limbs), solve the prop's placement from what they can reach — move the handle, wheel or support to the reach envelope, with the pilot's agreement — rather than stretching limbs. If the design's extremity cannot grip (a mitten, a stump), a grip variant is a design change that the client approves on a still before animation.
 **Output:** confirmed feasibility and frozen interfaces for detailed animation.
 
 ### 6. Animate the transitions
@@ -75,6 +76,7 @@ Resolve paths from the installed skill; no Blender dependency is needed for the 
 - Correct world anchor: it becomes wrong if the object rotates and its transport is not computed.
 - Wrist smoothed after locking: can destroy the contact; do not apply a free spring to a support.
 - All fingers visible: this is not a requirement; natural occlusion is a defect only if it hurts readability or hides an unchecked risk.
+- Hands on a moving or rotating prop (steering wheel, lever, handrail on a vehicle): the anchor is expressed in that prop's frame and follows its rotation and its carrier's motion; probe clearance with the evaluated meshes (not only points) at every frame of the shot, since the carrier moves the whole interaction.
 
 ## Verification
 - [ ] Intent, morphology and reference frames of the current project respected.

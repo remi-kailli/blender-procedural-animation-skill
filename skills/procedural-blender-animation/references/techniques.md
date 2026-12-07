@@ -7,7 +7,7 @@ These techniques are options. Discover the project's actual tools and versions b
 - Define units, frame rate, reference frames, naming and rotation conventions in the project.
 - Keep separate outputs for variants and agents; record the source and parameters that produce each approved version.
 - If an existing function is reused, check its contract and dependencies before calling it. Do not invent a helper command.
-- Generic Blender invocation via `terminal`: `"<blender_executable>" --background --factory-startup --python "<build_script.py>"`. Resolve and verify paths before running; do not accidentally reset a production scene.
+- Generic Blender invocation via `terminal`: `"<blender_executable>" --background --factory-startup --disable-autoexec --python-exit-code 2 --python "<build_script.py>"` (a Python error then exits with code 2 instead of 0; scripts stored in an opened .blend are not run). Resolve and verify paths before running; do not accidentally reset a production scene.
 
 ## Geometry
 - Choose primitives, editable mesh, implicit surfaces or existing assets according to silhouette, deformations, precision and budget.
@@ -31,15 +31,9 @@ These techniques are options. Discover the project's actual tools and versions b
 - Target the affected frames while iterating, then run a regression covering the risks before delivery. Blocking checks come before the final render; non-blocking checks can run in parallel.
 - Calibrate thresholds and units to the project. Do not import a historical millimetre or angular tolerance.
 
-## Mechanical and physics-driven motion
-- For machines, vehicles or objects on paths, a deterministic integration (rolling along a curve, ballistic flight, motion on a surface of revolution) can be more art-directable and repeatable than a rigid-body solver. Choose according to the need for exactness and repetition.
-- When motion drives the layout, simulate first and place the receiving geometry (ramps, landing zones, obstacles) where the object actually arrives. Building the set first then forcing the trajectory produces visible cheats.
-- Identical moving objects can be exact time-shifted copies of one trajectory. If their release period equals the period of every periodic mechanism along the path, they cannot collide on shared paths by construction. Still check the exceptions: queues, end points and 2D surfaces, where shifted copies can cross; test every pair of shifts, not only neighbours.
-- In a periodic flow, any dwell (a stop, a wait for a mechanism) must be shorter than the period minus the time to clear the object's size; otherwise the next object runs into it.
-- Symptom: a speed spike at a junction between two segments. Cause: a position jump between the end of one segment and the start of the next. Diagnostic: print the finite-difference speed at every segment boundary. Validation: speed continuous across junctions.
-- The support orientation of a track (banking) can follow the apparent gravity (gravity plus centripetal acceleration), smoothed. A rotation-minimising frame drifts in twist along a helix. In very tight curves the apparent-gravity frame twists the geometry visibly: blend it toward the vertical there and check the render.
-- Every integration loop needs a time guard and an explicit error: an orbit that never decays or an object that stalls otherwise hangs the script silently.
-- Probes must evaluate the same geometry the build produces (including trimmed or removed parts); otherwise they report false collisions or miss real ones.
+## Mechanical motion, simulation and effects
+- Machines, vehicles, objects on paths, periodic flows and banking: `references/mechanical-motion.md`.
+- Forces, simulations, caches and effects (fire, smoke, rain, debris...): `references/fx-and-simulation.md`.
 
 ## Deformations and shape changes
 - For a slow visible transition, prefer a suitable continuous solution: joint, corrective, shape key or another controlled deformation.
@@ -82,9 +76,10 @@ These techniques are options. Discover the project's actual tools and versions b
 - Check peaks, clipping, silences and sync. Measurements do not prove listening quality; say so if no listening was done.
 
 ## Blender API drift
-- APIs change between major versions: check the actual version before reusing a script (for example layered actions with slots and channel bags, renamed sequencer collections, deprecated node toggles).
+- APIs change between major versions: check the actual version before reusing a script (for example layered actions with slots and channel bags, renamed sequencer collections, deprecated node toggles). On Blender 5.3, `action.fcurves` no longer exists for a keyed object; the F-curves are reached through `bpy_extras.anim_utils.action_get_channelbag_for_slot(action, anim_data.action_slot).fcurves` (asserted on 5.0 and later by the recipe `action_fcurves_access` of `scripts/blender_recipe_check.py`).
 - An empty Blender collection is falsy in Python: `a or b` fallbacks between an old and a new attribute name silently pick the wrong one. Test the attribute's existence, not its truth value.
 - Blender can encode video and audio through its sequencer when no external encoder is installed; verify the result as for any other encoder.
+- Re-run `scripts/blender_recipe_check.py` on a new Blender version before trusting the recipes this suite cites; it renders nothing and writes only to the work folder it is given.
 
 ## Non-regression
 Compare the components that were not supposed to change: transforms, parameters, assets, reference render or timing, depending on the risk. A zero difference on a few matrices does not prove a whole film is identical; choose checks proportionate to the change.

@@ -21,6 +21,7 @@ Feed it a character reference and a voice line; a small team of agents produces 
 - [The multi-agent pipeline](#the-multi-agent-pipeline)
 - [Quality bar: golden poses and the 12 principles](#quality-bar-golden-poses-and-the-12-principles)
 - [Limitations](#limitations)
+- [Visual quality contract, gates and checks](#visual-quality-contract-gates-and-checks)
 - [Installation](#installation)
 - [Repository layout](#repository-layout)
 - [License](#license)
@@ -33,8 +34,8 @@ This repository holds a family of **agent skills**: Markdown playbooks (`SKILL.m
 
 | Skill | Role |
 |---|---|
-| [`procedural-blender-animation`](skills/procedural-blender-animation) | **Pilot.** The production frame: brief, stages, quality gates, delegation contract, fast iteration method. |
-| [`three-d-modeling`](skills/three-d-modeling) | Building meshes from references: proportions, silhouette, likeness matching. |
+| [`procedural-blender-animation`](skills/procedural-blender-animation) | **Pilot.** The production frame: brief, visual quality contract, stages and gates, effects and mechanical motion, delegation contract, fast iteration method. |
+| [`three-d-modeling`](skills/three-d-modeling) | Building meshes from references: proportions, silhouette, likeness matching, sets and props with real construction detail. |
 | [`three-d-rigging`](skills/three-d-rigging) | Rigs and controls, built and validated procedurally. |
 | [`three-d-body-animation`](skills/three-d-body-animation) | Body acting: golden poses, weight, timing, overlap, locomotion. |
 | [`three-d-hands-contacts`](skills/three-d-hands-contacts) | Hands, grips and surface contacts: orientation, finger visibility, contact audit. |
@@ -247,6 +248,31 @@ Be honest about what this is and is not.
 
 ---
 
+## Visual quality contract, gates and checks
+
+Before building, the pilot skill turns the client's references into a **quality contract**: observable criteria (scale, macro/meso/micro detail, materials, lighting, composition, atmosphere, motion, delivery), a fidelity tier (high, stylized or labelled proxy), the source and licence of every asset, budgets, and gates in order: baseline still → integration still → motion clip / effect micro-clip → final. Approved milestones are hashed and stay untouched. The method lives in `skills/procedural-blender-animation/references/visual-quality-contract.md`, with companion guides for effects (`fx-and-simulation.md`), mechanical and vehicle motion (`mechanical-motion.md`) and set construction (`three-d-modeling/references/environments-and-props.md`).
+
+Small tools enforce the parts a machine can check. None of them judges how a film looks; the artistic review stays a separate, human-readable pass (`three-d-quality-review/templates/artistic-review.md`).
+
+| Tool (in `skills/procedural-blender-animation/scripts/`) | Checks | Needs |
+|---|---|---|
+| `quality_contract.py` | contract completeness: inspected references, non-vague criteria, provenance, gate order, temporal review owners, FX proof gates, frames = fps × duration | Python 3 |
+| `approval_manifest.py` | approved files unchanged (sha256, paths confined to the root); frame sequences complete, non-empty, padded as declared; reports possibly stale out-of-range frames and byte-identical runs (possible stuck renders) without failing on them | Python 3 |
+| `vehicle_motion_audit.py` | sampled rolling, slip, steering, acceleration spikes, spoke strobing | Python 3 |
+| `blender_scene_audit.py` | a .blend's delivery facts without running its scripts: missing/external files of every tracked class, packing, scripts, Python drivers on any datablock, cache bake state, frame range, fps, stored resolution, large unmodified boxes in camera; UNVERIFIED (not PASS) when a fact cannot be observed | Blender, headless, no render |
+| `blender_recipe_check.py` | the Blender API recipes the skills cite still behave as documented on your version | Blender, headless, no render |
+| `validate_suite.py` | skill files, frontmatter, links, orphan documents, Python syntax | Python 3 |
+
+Run the repository tests (standard library only; the Blender micro-fixture runs only when `BLENDER_EXECUTABLE` points to a Blender binary):
+
+```bash
+cd tests
+python -m unittest -v
+BLENDER_EXECUTABLE="/path/to/blender" python -m unittest test_blender_fixtures -v
+```
+
+---
+
 ## Installation
 
 1. Install [Blender](https://www.blender.org/) (tested with 5.3), Python 3, FFmpeg and optionally [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync).
@@ -270,6 +296,7 @@ A vision-capable model is strongly recommended: the whole loop relies on the age
 skills/                       the agent skills (load these)
   procedural-blender-animation/   pilot: workflow, quality gates, delegation contract
   three-d-*/                      specialist skills (modelling, rigging, body, hands, staging, lookdev, review, finishing)
+tests/                        stdlib tests: suite structure, doc/tool consistency, contract/manifest/vehicle tools, Blender micro-fixture
 examples/octet/               the Octet production code (worked example)
   src/                          robot.py (model + set), acting_seq1-4.py, anim.py, hands.py, rend.py, post.py...
   tools/                        pose solvers, contact probes, hand audit, framing search, encode script

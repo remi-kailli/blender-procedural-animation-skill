@@ -1,7 +1,7 @@
 ---
 name: three-d-lookdev
 description: "Use when developing 3D materials, light and render look."
-version: 0.1.0
+version: 0.2.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -43,6 +43,7 @@ Do not move the character or change the acting to solve a lighting problem.
 Describe the palette, value ranges, material families and scale of detail.
 Tie each choice to the intended read, the subjects and the delivery media.
 Distinguish sequence-wide constants from intentional per-shot variations.
+When the client supplies a more accomplished reference, inspect its images first and translate the gap into visible criteria: set geometry and richness, materials and texture scale, light and value hierarchy, compositing and depth. Rank the transpositions by gain and cost in the project's quality contract (`procedural-blender-animation/references/visual-quality-contract.md`). Keep the mood the client explicitly chose; never invent how the reference was made. For a detailed set, follow `references/workbench.md` §9-10.
 **Output:** bible with authorized reference images, observations and visible criteria.
 **Gate:** a comparison can be judged against these criteria, not just "looks nicer".
 
@@ -70,7 +71,8 @@ For light linking or any specific feature, confirm availability and behavior in 
 **Output:** documented lighting setup and per-shot exceptions.
 **Gate:** the subject and the dominant information read without moving the character.
 
-### 5. Test the render over time
+### 5. Test the render over time, when motion is in scope
+For a still deliverable, check the full frame and 1:1 crops at delivery resolution; do not make an animation to satisfy this step. When the project moves to motion, reopen the stability check: approval of the still does not replace it.
 Choose a clip covering reflections, thin edges, shadows and risky motion.
 Compare sampling, aliasing and denoising against non-denoised controls when available.
 Evaluate DOF and motion blur only if requested or explicitly proposed.
@@ -88,6 +90,7 @@ Do not assume the viewport and the final file share exactly the same display.
 **Gate:** no unintended shift in values, color, edges or transparency is observed.
 
 ### 7. Qualify and hand off
+Validate any global look change first on ONE before/after still: same frame, same camera, scene rebuilt from current sources (not an old render), compared at full size, with what changed, what is invisible and the cost of re-rendering the whole film.
 Measure a sample before a long render and have the pilot arbitrate quality vs. cost.
 Check consistency across representative shots without flattening intended variations.
 Deliver the look sources, authorized dependencies, settings and review evidence.
@@ -109,6 +112,12 @@ If no temporal playback or final output was examined, state it explicitly.
 - An exposure tweak can mask a material problem without solving it.
 - DOF and motion blur can hide a defect but can also remove the main information.
 - Do not move the subject, modify the camera or rewrite the animation without an interface agreement.
+- Switching view transform (for example to a filmic one) without re-balancing exposure turns a scene lit under another transform milky or overexposed: compare mean luminance and clipped-pixel share with the previous version on the same frame. A filmic transform also desaturates strong colours; compensate with saturation in scene-linear before the transform rather than abandoning it.
+- A look change judged on a reduced contact sheet hides global overexposure and lost texture: compare at full size, side by side.
+- Small fill lights near glossy surfaces show up as coloured discs in reflections: make them invisible to camera and glossy rays where the engine allows, and check a crop.
+- An oversized catch light or highlight burns into a flat patch and eats the detail it should reveal: check it on a 1:1 crop.
+- An effect or prop placed behind the subject or outside the frame is invisible: project its position into the shot camera before spending render time on it.
+- Emission, bloom and haze do not replace geometry or material detail: judge the frame with post and atmosphere off (`procedural-blender-animation/references/visual-quality-contract.md` §9).
 
 ## Verification
 - [ ] Bible ties palette, values, material and detail to criteria from the brief.

@@ -74,6 +74,22 @@ Test the actual output, not only its preview in the working application.
 If a delivery format or target display is not accessible, limit the conclusion to what was observed.
 Output: a manifest of settings and controls that makes any discrepancy traceable.
 
+## 9. Surfaces: scale, wear and response
+- Set texture scale physically: a plank, brick, tile or asphalt grain has a real size; check it against a known object at camera height.
+- Keep colour, roughness and relief as separate channels driven by the same story: wear and dirt collect where use, water and gravity put them (edges, bases, traffic paths, under sills and drips), not as one noise over everything.
+- Break repetition of tiled textures: two differently scaled and rotated samples blended by a low-frequency mask, plus per-object variation; check the result at camera height, where repetition shows.
+- Wet surfaces keep their dry material underneath (grain, joints, wear); vary wetness and localise standing water where it would collect. A uniformly mirror-like plane erases the material.
+- Glass needs depth: thickness or a frame, reflections, and something behind it (an interior, a backing with parallax). Refraction in front of an emissive display scrambles its content; a clear coat on the display often reads better.
+- Grade in scene-linear space: render linear EXR, grade before the view transform, and keep the EXR to correct exposure without re-rendering.
+
+## 10. Detailed set: prove the level on one frame
+1. Pick a representative framing from the references and its depth planes: foreground, midground, background. Decide which details must read at delivery resolution; concentrate richness in that frame instead of building a large simplified world.
+2. Separate the detail scales: masses and silhouettes, construction relief (openings, trims, insets), props and vegetation, then surface wear. Geometry the camera sees at meso scale is modelled (with `three-d-modeling`), not painted.
+3. Choose procedural construction and library assets by the quality actually visible; record licence, URL and file hash of every download. PBR surfaces and detailed props can complement scripted architecture without invalidating a procedural demonstration.
+4. Match sky, key light and practical sources to the chosen mood, and check on the image that each practical lights something. Document art-direction cheats (for example a sun disc offset from the key light's direction) instead of presenting them as physically exact.
+5. Render a draft, examine full frame and crops, fix composition and materials before raising samples. A clay render confirms real relief; object or triangle counts never prove image quality.
+6. Deliver the still and its reproducible scene, then wait for approval when the still is a milestone. Freeze it before the next stage (`procedural-blender-animation/references/visual-quality-contract.md` §7).
+
 ## Set extents and light placement
 - Low and grazing angles reveal the ends of the backdrop, the floor and the world. Check the set's extent through every camera, not only the wide shot.
 - Enlarging the set can bring lights close to a wall and create hot spots. Re-check light placement after any change of set scale.

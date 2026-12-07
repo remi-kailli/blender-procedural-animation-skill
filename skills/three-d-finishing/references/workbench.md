@@ -39,6 +39,14 @@ Use `terminal` to discover the versions/options of the available tools, then run
 
 After encoding, inspect the exact delivered file, not a proxy: metadata, decodability, start/end, every cut, dense passages and sync at start/middle/end. Compute the expected duration with a tool from the bounds and frame rate, then explain any difference via the rounding conventions. Check the full file when required; otherwise record the ranges not played.
 
+## Resume an interrupted render without mixing versions
+1. List the expected outputs: every frame number of the contracted range and every output type (beauty, passes, previews).
+2. For each existing file: decode it (a file that exists can be truncated), and read its manifest line: file hash, render settings fingerprint, hash of the scene that produced it, software version.
+3. Reuse a frame only if all of these match the current job; otherwise move it aside (never delete evidence) and re-render it.
+4. Include temporal dependencies when re-rendering part of a range: simulations, motion blur across the boundary, temporal denoising, compositing and sound effects tied to those frames.
+5. Run `procedural-blender-animation/scripts/approval_manifest.py sequence` on the result: missing or empty frames and padding collisions FAIL; out-of-range (possibly stale) files, wrongly padded files and byte-identical runs are only reported, so explain or remove each one yourself.
+6. Count interruption time separately from work and compute time in the report; announce a new media only after the encode of the complete sequence is decoded and checked.
+
 ## Verifying without the usual tools
 - Without a probing tool, the container structure can still be read (tracks, durations, frame count, resolution) by parsing the file directly.
 - Decode a few frames back from the delivered file (start, every cut, end) and compare them with the source frames: this catches offsets, missing frames and colour shifts.

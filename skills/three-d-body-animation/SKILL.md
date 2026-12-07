@@ -1,7 +1,7 @@
 ---
 name: three-d-body-animation
 description: "Use when animating body action and performance."
-version: 0.1.0
+version: 0.2.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -48,6 +48,7 @@ The work covers poses and how they evolve; it replaces neither rig construction 
 - Record the world/local/parent spaces, pivots and IK/FK modes used.
 - Note support targets, planned anchors and their associated spaces.
 - Build the wrist/IK contract before any handoff to hands; no channel has two authorities.
+- When animating a character from an approved still pose, the rig or controls used must reproduce that pose at the first frame (compare world matrices or the rendered still); a rig that cannot hold the approved pose is reported, not inherited.
 - Report rig defects with pose/frame/evidence rather than compensating in every key.
 **Gate:** no essential action relies on an unqualified capability or an unowned channel.
 
@@ -86,6 +87,7 @@ The work covers poses and how they evolve; it replaces neither rig construction 
 ### 7. Diagnose, then hand off
 - Load `references/workbench.md`; isolate pose, timing, spacing, camera, rig or contact defects.
 - For a loopable locomotion cycle, load `references/locomotion-cycles.md` (frozen phases, continuous loop seam, scrolling ground, loop and sliding checks).
+- For a character riding or driving something (vehicle, machine, mount), load `procedural-blender-animation/references/mechanical-motion.md`: the carrier's motion is mechanical, the rider's acting is a decision tied to its events.
 - Fix the top-priority cause, then re-watch the whole affected range at target speed.
 - Give the independent critic the media actually produced; distinguish stills from animated playback.
 - Read the actual tools of `three-d-hands-contacts` if available; do not invent their guarantees.
@@ -103,6 +105,8 @@ The work covers poses and how they evolve; it replaces neither rig construction 
 - A large 3D hand/face distance does not prove the face stays visible: check overlap in projection in the delivery camera, not just from front and side.
 - Do not fix a structural rig defect with opaque curve compensations.
 - Do not turn a critic's preference into a change without a mandate.
+- Continuous head or body noise is not acting: each look, turn or reaction answers an event the viewer can see (something happens, the character notices, decides, responds), with holds in between.
+- Forces need motivation: a pitch, sway or bounce comes from an acceleration, a bump or a decision, with a size that matches it; arbitrary bobbing reads as a toy.
 
 ## Verification
 - [ ] Every beat has an action, poses and a verified timed reading.

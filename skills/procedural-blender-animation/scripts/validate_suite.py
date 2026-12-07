@@ -1,8 +1,13 @@
-"""Validate the installed 3D skill suite, local links and Python syntax.
+"""Validate the installed 3D skill suite, local links, orphan documents and Python syntax.
 
 This is a documentation/integration check, not an animation-quality test.
-Only Python stdlib is required. SKILL.md YAML is checked by required fields
-and simple scalar patterns; creation-time skill validation handles YAML parsing.
+Every file under a skill's references/, templates/ or scripts/ must be named
+without ambiguity in the suite's Markdown (`<skill>/<path>`, `<path>` inside its
+own skill, a resolving Markdown link, or a bare name unique in its scope);
+otherwise it is reported as an orphan. A generic name such as workbench.md
+cited by another skill does not count. Only Python stdlib is required.
+SKILL.md YAML is checked by required fields and simple scalar patterns;
+creation-time skill validation handles YAML parsing.
 """
 from __future__ import annotations
 
@@ -19,9 +24,10 @@ NAMES = (
     'three-d-rigging', 'three-d-body-animation', 'three-d-hands-contacts',
     'three-d-lookdev', 'three-d-finishing', 'three-d-quality-review',
 )
-HISTORICAL = re.compile(r'\b(?:Octet|Kailli|KAILLI_SEQ|beta-maya-intro|acting_seq\d*|probe_B|LegCtl)\b|[A-Za-z]:[/\\]Users[/\\]', re.IGNORECASE)
-LOCAL_LINK = re.compile(r'`((?:references|templates|scripts|assets)/[^`\s]+\.(?:md|py|json|yaml))`')
-CROSS_LINK = re.compile(r'`((three-d-[a-z-]+|procedural-blender-animation)/(?:references|templates|scripts|assets)/[^`\s]+\.(?:md|py|json|yaml))`')
+HISTORICAL = re.compile(r'\b(?:Octet|Kailli|KAILLI_SEQ|beta-maya-intro|acting_seq\d*|probe_B|LegCtl|octet_vi)\b|kail\.li|[A-Za-z]:[/\\]Users[/\\]|/home/[a-z]', re.IGNORECASE)
+LOCAL_LINK = re.compile(r'`((?:references|templates|scripts|assets)/[^`\s]+\.(?:md|py|json|yaml|sh))[`\s]')
+CROSS_LINK = re.compile(r'`((three-d-[a-z-]+|procedural-blender-animation)/(?:references|templates|scripts|assets)/[^`\s]+\.(?:md|py|json|yaml|sh))[`\s]')
+SUPPORT_DIRS = ('references', 'templates', 'scripts', 'assets')
 
 
 def inspect_skill(name, folder, folders):
@@ -54,7 +60,8 @@ def inspect_skill(name, folder, folders):
         allowed = aliases.get(heading, (heading,))
         if not any(re.search(r'^##\s+' + re.escape(h) + r'\b', text, re.M | re.I) for h in allowed):
             problems.append('missing operational section ' + heading)
-    paths = sorted(p for p in folder.rglob('*') if p.is_file() and p.suffix in ('.md', '.py', '.json', '.yaml'))
+    paths = sorted(p for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts
+                   and p.suffix in ('.md', '.py', '.json', '.yaml'))
     link_count = 0
     for p in paths:
         content = p.read_text(encoding='utf-8-sig')
@@ -102,6 +109,44 @@ def inspect_skill(name, folder, folders):
             'links_checked': link_count, 'description_characters': len(description), 'problems': problems}
 
 
+def _is_referenced(path, skill, folders, corpus):
+    """True when some other Markdown file names this exact file without ambiguity.
+
+    Accepted forms: `<skill>/<rel>` anywhere in the suite; `<rel>` (e.g.
+    `references/workbench.md`) inside the same skill, unless qualified by another
+    skill name; a Markdown link that resolves to the file; the bare file name inside
+    the same skill when that name is unique in the skill, or anywhere when it is
+    unique in the whole suite. A generic name used by another skill never counts.
+    """
+    folder = folders[skill]
+    rel = path.relative_to(folder).as_posix()
+    target = path.resolve()
+    qualified = re.compile(r'(?<![\w-])' + re.escape(f'{skill}/{rel}') + r'(?!\w)')
+    local = re.compile(r'(?<![\w.-])' + re.escape(rel) + r'(?!\w)')
+    bare = re.compile(r'(?<![\w./-])' + re.escape(path.name) + r'(?!\w)')
+    same_name = [p for name, f in folders.items() for p in f.rglob(path.name)
+                 if p.is_file() and '__pycache__' not in p.parts]
+    unique_in_skill = sum(1 for p in same_name if folder in p.parents) == 1
+    unique_in_suite = len(same_name) == 1
+    for md, text in corpus.items():
+        if md == path:
+            continue
+        in_skill = folder in md.parents
+        if qualified.search(text):
+            return True
+        if in_skill:
+            for m in local.finditer(text):
+                owner = re.search(r'([\w-]+)/$', text[:m.start()])
+                if not owner or owner.group(1) not in folders or owner.group(1) == skill:
+                    return True
+        for link in re.findall(r'\[[^\]]*\]\(([^)#\s]+)', text):
+            if '://' not in link and (md.parent / link).resolve() == target:
+                return True
+        if bare.search(text) and ((in_skill and unique_in_skill) or unique_in_suite):
+            return True
+    return False
+
+
 def validate(root):
     folders = {}
     discovery_problems = []
@@ -114,12 +159,26 @@ def validate(root):
     if discovery_problems:
         return {'status': 'FAIL', 'discovery_problems': discovery_problems, 'skills_checked': 0}
     results = [inspect_skill(name, folders[name], folders) for name in NAMES]
+    corpus = {}
+    for name in NAMES:
+        for md in folders[name].rglob('*.md'):
+            corpus[md] = md.read_text(encoding='utf-8-sig')
+    for result, name in zip(results, NAMES):
+        folder = folders[name]
+        for p in sorted(folder.rglob('*')):
+            if not p.is_file() or '__pycache__' in p.parts:
+                continue
+            rel = p.relative_to(folder)
+            if not rel.parts or rel.parts[0] not in SUPPORT_DIRS:
+                continue
+            if not _is_referenced(p, name, folders, corpus):
+                result['problems'].append(f'orphan document {rel.as_posix()}: not named in any skill Markdown')
     errors = sum(len(x['problems']) for x in results)
     return {'status': 'PASS' if not errors else 'FAIL', 'skills_checked': len(results),
             'files_checked': sum(x['files_checked'] for x in results),
             'links_checked': sum(x['links_checked'] for x in results),
             'problems_count': errors, 'skills': results,
-            'scope': 'documents, required fields, literal local links, ownership documents and Python syntax; not animation quality'}
+            'scope': 'documents, required fields, literal local links, orphan documents, ownership documents and Python syntax; not animation quality'}
 
 
 def main(argv=None):

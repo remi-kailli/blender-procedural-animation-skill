@@ -1,7 +1,7 @@
 ---
 name: three-d-rigging
 description: "Use when building or validating animation rigs."
-version: 0.1.0
+version: 0.2.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -48,6 +48,7 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 - Describe world/object/parent/local spaces and the conversions at each boundary.
 - Test non-uniform, negative and inherited scales and shear in the evaluated chain.
 - Do not apply the transforms of an animated rig as an automatic remedy.
+- When rigging an asset already approved in a pose, or re-parenting parts of it, prove that the rig reproduces the approved pose: world matrices of every part before and after within a stated tolerance, or a still diff against the approved render. Re-parent with preserved world matrices (`procedural-blender-animation/references/visual-quality-contract.md` §7).
 **Gate:** reproducible diagnosis and an approved migration plan if the data changes.
 
 ### 3. Build the minimal sufficient interface
@@ -101,6 +102,7 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 - A stable anchor proves neither a believable contact surface nor the absence of visible sliding.
 - No distance, angle or frame-count threshold is universal.
 - A critique may identify an acting defect without authorizing the rigger to rewrite it.
+- An inherited rig that cannot hold the approved pose (wrong rest orientation, a constraint fighting the pose, a limb chain of different length) invalidates the approval; fix or replace it before animation instead of compensating per key.
 
 ## Verification
 - [ ] Need/capability/test matrix complete and known limits.
