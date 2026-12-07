@@ -40,12 +40,22 @@ Use `terminal` to discover the versions/options of the available tools, then run
 After encoding, inspect the exact delivered file, not a proxy: metadata, decodability, start/end, every cut, dense passages and sync at start/middle/end. Compute the expected duration with a tool from the bounds and frame rate, then explain any difference via the rounding conventions. Check the full file when required; otherwise record the ranges not played.
 
 ## Resume an interrupted render without mixing versions
-1. List the expected outputs: every frame number of the contracted range and every output type (beauty, passes, previews).
+1. Check the processes and their command lines before resuming: an old "running" status does not prove a render is still computing. List the expected outputs: every frame number of the contracted range and every output type (beauty, passes, previews); compare sets of frame numbers, not file counts or the last frame.
 2. For each existing file: decode it (a file that exists can be truncated), and read its manifest line: file hash, render settings fingerprint, hash of the scene that produced it, software version.
 3. Reuse a frame only if all of these match the current job; otherwise move it aside (never delete evidence) and re-render it.
 4. Include temporal dependencies when re-rendering part of a range: simulations, motion blur across the boundary, temporal denoising, compositing and sound effects tied to those frames.
 5. Run `procedural-blender-animation/scripts/approval_manifest.py sequence` on the result: missing or empty frames and padding collisions FAIL; out-of-range (possibly stale) files, wrongly padded files and byte-identical runs are only reported, so explain or remove each one yourself.
 6. Count interruption time separately from work and compute time in the report; announce a new media only after the encode of the complete sequence is decoded and checked.
+7. Define the ranges each fix invalidates. On ranges assumed unchanged, render a few witness frames from the new scene and compare them with the old ones, recording the difference and the justified tolerance; matching witnesses do not authorize reusing a range whose dependencies changed.
+8. Check the exact encoded file, for example `ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames:format=duration,size -of json "<output.mp4>"`, then decode it fully with `ffmpeg -v error -i "<output.mp4>" -map 0:v:0 -map "0:a?" -f null -`; discover the installed tools first and compute the expected count and duration from the contract.
+9. Review the boundaries between reused and re-rendered ranges on the final encode. Report "complete sequence", "encoded media", "verified URL" and "perceptual review done" separately: a technically successful resume validates neither motion nor sound.
+
+## Self-contained Blender project and external caches
+1. Inventory the dependencies actually consumed: images and tiles, volumes, sounds, fonts, clips, linked libraries, geometry caches, particle/cloth/fluid caches and Geometry Nodes bakes. Separate built-in resources, embedded data and external files; do not assume `pack_all()` covers every family.
+2. Ship the external dependencies needed with relative paths, frame range, hash and scene/settings provenance. For a simulation, check both the bake state and the files consumed. If a sequence or cache type cannot be audited exhaustively, name the missing coverage instead of declaring the project self-contained.
+3. Reopen the copy in a separate process with auto-run disabled. Check the identity of the loaded file before auditing: an empty `bpy.data.filepath` means no saved file is being examined. Use `--python-exit-code 2` so an audit script's exceptions are not hidden by a successful Blender exit.
+4. Check both the exit code and a fresh report for this version; a missing, stale or partial report proves nothing. Keep the dependency audit separate from actual replay. An audit that detects a Python driver must not run it to prove it exists.
+5. Report separately: textures packed, dependencies shipped, caches replayed, render reproduced and perceptual quality observed. None of these checks alone is a global validation.
 
 ## Verifying without the usual tools
 - Without a probing tool, the container structure can still be read (tracks, durations, frame count, resolution) by parsing the file directly.

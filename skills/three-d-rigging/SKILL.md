@@ -52,6 +52,8 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 **Gate:** reproducible diagnosis and an approved migration plan if the data changes.
 
 ### 3. Build the minimal sufficient interface
+- Load `references/control-rig-recipes.md` (skinned / rigid-parts / stretchy-segment architectures, rules for reliable IK, Blender pitfalls).
+- Skinned humanoid: `scripts/humanoid_control_rig.py -- in.blend out.blend [--map auto|ue|mixamo|map.json]` builds torso, IK legs with heel/ball roll, FK/IK arms with snapping; then `scripts/qualify_control_rig.py -- out.blend` (rest, IK, roll, plants, snapping, subframes, pole).
 - Separate animation controls, mechanisms and deformation; document the allowed channels.
 - Name each control by function; make pivots, limits and neutral values explicit.
 - Define switchable spaces and pose preservation during a space switch.
@@ -84,6 +86,7 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 **Gate:** each test has its source/version, range, sampling and reviewable evidence.
 
 ### 7. Deliver and hand off
+- To reuse the rig: a dedicated `.blend` asset (character + rig, neutral pose, packed images, `asset_mark`), build script, tests and a notice in the project (`references/control-rig-recipes.md` §5).
 - Save the editable source and required dependencies; reopen in the target environment.
 - Check the same cases after reopening, with no hidden session state.
 - Fill `templates/handoff.md` into the project's `handoff.md`, without overwriting other roles.
@@ -98,6 +101,13 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 - A clean neutral pose does not validate weights under twist or combined correctives.
 - A fixed elbow pole placed above or outside the shoulder throws the elbow sideways as soon as the hand swings forward and back ("T-pose" arm): no hand position fixes it. Place the pole behind the elbow in chest space, or expose it as an animatable channel, and test it on a full swing seen from the front.
 - Matching on a single frame can hide a pop between frames or at the subframe level.
+- IK/FK matching exact in position but off by several degrees: the limb does not bend on a true hinge. Align the roll of the FK and IK chains so that X is the measured bend axis, lock IK and FK on X, pass the result to the deformation through `*_out` children (see `references/control-rig-recipes.md`). Compare angles with min(a, 2π−a).
+- IK chain straight at rest (T-pose, hanging arm): the solver stays stretched and ignores the pole. Give the middle bone a small permanent pose rotation toward the pole (start state), never reset `MCH_` bones or bones carrying an IK, and choose `pole_angle` on a bent pose.
+- A 2-bone IK pops near full extension (~97 % and above): measure that pop separately, document it as a limit and keep the animation below it, rather than mistaking it for a pole defect.
+- Control rig on an imported skinned skeleton: non-deforming `CTRL_`/`MCH_` bones, deformation driven by constraints, weights and rest untouched; check the evaluated rest, then replay an approved animation through the controls and compare bones frame by frame.
+- Rigid-parts model parented to empties: unparent each empty (world matrix kept) and give it a `CHILD_OF` to its bone with `inverse_matrix = (arm.matrix_world @ bone.matrix_local)⁻¹`; the rest is unchanged and everything attached to the empties keeps working. Segment without a joint: `STRETCH_TO`, volume `VOLUME_XZX`.
+- Disable an animation with `animation_data.action = None`, never `animation_data_clear()`, which also removes the drivers (foot roll, IK/FK switch).
+- Rig tools in a text block (`use_module`) only activate with "Auto Run Python Scripts": say so, or provide the manual run.
 - A joint limit is not a substitute for an interface compatible with the action.
 - A stable anchor proves neither a believable contact surface nor the absence of visible sliding.
 - No distance, angle or frame-count threshold is universal.

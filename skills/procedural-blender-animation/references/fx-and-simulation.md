@@ -10,6 +10,8 @@ Load this when something must react to a force (wind, gravity, impact, heat) or 
 | Liquid: pouring, splashing, waves | simulate if the liquid is a subject | spray and droplets as ballistic particles; surface ripples as displacement |
 | Machines, vehicles, objects on known paths | deterministic integration (`references/mechanical-motion.md`) | — |
 Hand-made waves, sine noise or uniform scaling on something that should react to a force read as rigid and fake. A stylised effect is valid when the brief asks for it and the still and micro clip are approved in that style.
+- When a passive element is in the brief, propose simulation yourself (the client may not know the engine has it) rather than waiting to be asked.
+- Blender tools by need: cloth + force fields (Wind, Turbulence) for ribbons, flags, curtains, paper; a rigid body world for falling, toppling, bouncing objects; particles + force fields for dust, sparks, confetti; fluid domains (gas, liquid) for smoke, fire and pouring, at a real cost to justify; hair curves with dynamics or Geometry Nodes for hair and fur.
 
 ## 2. What makes each class credible
 | Class | Cause and source | Forces | Life cycle | Scale and timing cues | Interactions | Cheap tell |
@@ -30,7 +32,7 @@ Hand-made waves, sine noise or uniform scaling on something that should react to
 
 ## 4. Caches: deterministic, versioned, resumable
 - Bake to a versioned folder named with the effect, version, seed and frame range; never overwrite an approved cache. Record Blender version, seed and a hash of the settings.
-- Start the cache before the first frame of the shot (pre-roll) so the effect is established when the shot begins.
+- Start the cache before the first frame of the shot (pre-roll: a point cache start frame one or two seconds before the shot, negative if needed) so the effect is established when the shot begins.
 - Rebake after any change of geometry, collider placement, scale or frame range; a rebuild of the scene does not recompute an old cache.
 - Determinism check: bake twice (or on two machines) and compare samples at a few frames before relying on resumed renders.
 - Blender fluid caches have Replay, Modular and All types, and a Resumable option that writes extra data to resume baking (Blender manual). Choose deliberately and note it.
@@ -43,7 +45,7 @@ Hand-made waves, sine noise or uniform scaling on something that should react to
 
 ## 6. Proof ladder before any large budget
 1. **Unit test in an empty scene:** one emitter or object and one force, bake briefly, print measurements (displacement, spread, maximum jump per frame, lifetime). Sweep values in one run. Defaults often produce no visible effect; cloth mass is set per vertex in Blender (Vertex Mass), so total mass grows with resolution.
-2. **Probe in the real scene:** same measurements on the evaluated objects of the integrated scene, in the file the renderer opens.
+2. **Probe in the real scene:** same measurements on the evaluated objects of the integrated scene, in the file the renderer opens. For a quick motion read, render a fast-engine crop of the area as a sheet of consecutive frames (with volumes hidden).
 3. **Still proof:** one key frame at final look, reviewed against the reference at the same quality target as the rest of the shot.
 4. **Micro clip of about 3 s** at delivery frame rate and final look, watched in real time by the named reviewer, plus dense frames around birth and dissipation.
 5. Only then the full shot. Never tune a simulation by re-rendering full beauty frames.
@@ -52,8 +54,14 @@ Criteria at each step: visible at delivery size; no interpenetration with suppor
 ## 7. Tested Blender recipes (5.3; re-check on your version)
 `scripts/blender_recipe_check.py` exercises these on the local Blender without rendering.
 - Create force fields with the operator: `bpy.ops.object.effector_add(type='WIND', location=...)`, then `bpy.context.active_object`. A bare empty from `bpy.data.objects.new(name, None)` has no usable field (`field` was `None` on 5.3; the recipe `wind_effector` asserts "None or type NONE").
-- The Wind field pushes along the force object's local Z axis (Blender manual). Orient it, then verify the direction on a short test bake by printing displacement.
+- The Wind field pushes along the force object's local Z axis (Blender manual). Orient it (for example from a direction vector with `direction.to_track_quat('Z', 'Y')`), then verify the direction on a short test bake by printing displacement.
 - Bake in background: `with bpy.context.temp_override(scene=scene): bpy.ops.ptcache.free_bake_all(); bpy.ops.ptcache.bake_all(bake=True)`, then check `point_cache.is_baked`.
+- Pin cloth through a vertex group set as the pin (mass) group of the cloth settings.
+
+### Tuning cloth in wind
+- Sweep wind strength over orders of magnitude, not small steps: a light strip can stay still across the whole low range, float at a much higher value and stay taut beyond. Re-measure for every new scale, mass or resolution; never carry the numbers to another setup.
+- Flutter comes from low air damping; high air damping makes the strip align with the wind and freeze. Low bending stiffness gives a soft, twisting paper; gusts (field noise plus a strength varying over time) make it snap.
+- Turbulence and an oscillating wind direction can have little measurable effect on thin cloth: tune strength, mass and damping first.
 Anything else (gas domains, liquid meshing, Geometry Nodes simulation zones) must be checked in the official manual and API of the installed version and proven by its own micro-fixture before it is presented as a recipe.
 
 ## Pitfalls

@@ -42,7 +42,7 @@ Define rest shape, anticipation shape, contact and release according to the beat
 **Output:** held poses in the planned framing and a diagnostic view, with verifiable directions.
 
 ### 4. Establish the contact contract
-Define surface, useful area, object reference frame, anchor, range and phases: approach → establishment → hold → release. Choose tolerances according to scale and delivery. Separate intended contact, proximity and forbidden collision.
+Define surface, useful area, object reference frame, anchor, range and phases: approach → establishment → hold → release. Choose tolerances according to scale and delivery before judging the measurements; never widen them to let an observed interpenetration pass. Separate intended contact, proximity and forbidden collision. Compression can be accepted for a deformable material, but a prop passing through a rigid extremity needs a geometric fix or an explicit artistic waiver, not a contact PASS.
 **Output:** contact sheet and the responsibility of each control. Example values from the software tests are not production settings.
 
 ### 5. Coordinate with the body

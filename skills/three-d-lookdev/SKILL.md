@@ -43,7 +43,7 @@ Do not move the character or change the acting to solve a lighting problem.
 Describe the palette, value ranges, material families and scale of detail.
 Tie each choice to the intended read, the subjects and the delivery media.
 Distinguish sequence-wide constants from intentional per-shot variations.
-When the client supplies a more accomplished reference, inspect its images first and translate the gap into visible criteria: set geometry and richness, materials and texture scale, light and value hierarchy, compositing and depth. Rank the transpositions by gain and cost in the project's quality contract (`procedural-blender-animation/references/visual-quality-contract.md`). Keep the mood the client explicitly chose; never invent how the reference was made. For a detailed set, follow `references/workbench.md` §9-10.
+When the client supplies a more accomplished reference, inspect its images first and translate the gap into visible criteria: set geometry and richness, materials and texture scale, light and value hierarchy, compositing and depth. Examine motion and sound only when those media are in the mandate and actually accessible; the reference's source code is not a prerequisite for analysing its images. Rank the transpositions by gain and cost in the project's quality contract (`procedural-blender-animation/references/visual-quality-contract.md`). Keep the mood the client explicitly chose; never invent how the reference was made. For a detailed set, follow `references/workbench.md` §9-10.
 **Output:** bible with authorized reference images, observations and visible criteria.
 **Gate:** a comparison can be judged against these criteria, not just "looks nicer".
 
@@ -118,6 +118,10 @@ If no temporal playback or final output was examined, state it explicitly.
 - An oversized catch light or highlight burns into a flat patch and eats the detail it should reveal: check it on a 1:1 crop.
 - An effect or prop placed behind the subject or outside the frame is invisible: project its position into the shot camera before spending render time on it.
 - Emission, bloom and haze do not replace geometry or material detail: judge the frame with post and atmosphere off (`procedural-blender-animation/references/visual-quality-contract.md` §9).
+- Separate world lights from presentation fills: a sun, a street lamp or a physically motivated reflection does not follow the camera. A camera-driven rim or catch light is acceptable only as an explicit, approved choice; recompute it at each shot change and check the transitions. Parent a fill to a moving subject only when its role justifies it.
+- Set elements pushed by wind, impacts or gravity: choose simulation or approximation from the interactions the camera shows, and check a shared force direction, inertia and contacts before adding noise (`procedural-blender-animation/references/fx-and-simulation.md`).
+- For an NPR look (toon, pencil) without changing engine, re-shade in compositing from one render's passes (albedo, normal, depth, object index). Derive shading as denoised beauty ÷ albedo, never from raw, non-denoised light passes, which carry the noise into the stylised result.
+- Test a look or an animated effect on a short clip of a representative shot, not the whole film, and keep linear EXRs so exposure and grade can be corrected without re-rendering.
 
 ## Verification
 - [ ] Bible ties palette, values, material and detail to criteria from the brief.

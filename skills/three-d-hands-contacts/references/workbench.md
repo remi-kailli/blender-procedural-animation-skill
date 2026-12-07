@@ -23,6 +23,13 @@
 - Keep a reference to the object and its pose at the moment of the grip; describe the hand/object link according to what actually drives the motion.
 - For a handoff or a double contact, define the order of owners: avoid two competing, unarbitrated constraints.
 
+### Stylized grip with a rigid mitten
+1. If the design has no articulated fingers, propose a concave grip shape fitted to the prop instead of a solid volume that passes through it. Have the mesh change assigned to the right owner.
+2. Build the imprint in the grip's local frame from the prop's surface and a clearance suited to the scale; check normals, remaining thickness and the mitten's silhouette after the cut.
+3. Keep the rest shape outside the grip and test any substitution through approach, establishment and release: an imprint that appears instantly can pop even when the hold is correct.
+4. Carry mitten and prop in their shared moving frame, then probe hand surface → prop AND prop → hand, thumb included, over the full range and on subframes around the transitions.
+5. Compare before/after crops in the delivery camera with enough contrast. Describe the result as a rigid mitten with an imprint: a positive distance shows clearance at the tested points, not an articulated hand or a full physical grip.
+
 ## Contact as a state machine
 | Phase | What may change | What must stay clear |
 |---|---|---|

@@ -92,6 +92,10 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 
 ### 6b. Run the artistic pass separately
 - Fill `templates/artistic-review.md` against the references and the story: visual level per criterion, staging and cinematic language, effects credibility, motion and acting, with evidence for each line.
+- Give it to a fresh agent that did not author the work. When a first impression is wanted, show previous verdicts only after that agent's own viewing, and keep the first impression separate from the later comparison with the brief.
+- Find structural causes and unreadable intentions before proposing micro-fixes. Tell a storyboard weakness from an execution weakness; resolution, sampling or polish never cure a story or staging problem.
+- Base findings on sequences and timecodes, stating what is visible on frames, what is inferred from durations and what needs continuous playback or listening; candour does not license invented temporal perception.
+- Deliver a few rebuild priorities and the choices to discuss with the client before production resumes; a request for critique is not an implicit mandate to modify or re-render the film.
 - Report it beside, never inside, the technical audit: green probes, a passing contract linter or a decodable file are not artistic approval, and a beautiful frame does not cancel a failed probe.
 **Output:** an artistic verdict per criterion with evidence, independent of technical statuses.
 

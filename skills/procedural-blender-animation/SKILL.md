@@ -1,7 +1,7 @@
 ---
 name: procedural-blender-animation
 description: "Use when producing 3D animation. Brief, preview, verify."
-version: 1.3.0
+version: 1.4.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -47,6 +47,9 @@ Tool names in this suite (`terminal`, `read_file`, `search_files`, `skill_view`,
 - `references/mechanical-motion.md`: machines, vehicles, rolling, steering, slip, periodic flows.
 - `references/techniques.md`: implementation choices, checks and general technical pitfalls.
 - `references/agent-contract.md`: division of crafts, control ownership, handoffs, pilot integration practices.
+- `references/imported-characters.md`: third-party or client mesh/rig (intake audit, licence, shared skeleton, posing a rig with unknown local axes).
+- `references/fx-showcase.md`: technique showcase micro-shots (animated screen, material morph, assembly, bullet time, voxel teleport, volumetric light, style change from the passes of one render).
+- Reusable rig and motion (craft skills): `three-d-rigging/references/control-rig-recipes.md` + `three-d-rigging/scripts/` (humanoid control rig, qualification); `three-d-body-animation/references/mocap-locomotion.md` + `three-d-body-animation/scripts/` (capture measurement, retarget, walk/run/jump plan, contact probes).
 Load the references useful for the current work; their techniques are conditional, not a catalogue to apply in full.
 
 ## Procedure
@@ -59,7 +62,7 @@ Inspect every reference at full size and in crops before writing scene code; ana
 **Output:** a quality contract that passes the linter, agreed with the client where it changes scope.
 
 ### 3. Validate design and feasibility
-Define the action, key poses and necessary transitions. Choose the rig from the capabilities these actions require. Test ranges of motion, deformations, contacts and risky framings before full animation.
+Define the action, key poses and necessary transitions. A storyboard to approve before production is real illustrated boards (numbered shots, durations, action, expression, camera, transitions, motivated effects), not a text table or a collage of one old angle; count shots, frames and durations from one structured source, label drawings and proxies as previs, and wait for explicit approval before animation, final simulation or video render. Choose the rig from the capabilities these actions require. Test ranges of motion, deformations, contacts and risky framings before full animation.
 **Output:** readable poses and passed capability tests, or an explicit adaptation of the design.
 
 ### 4. Prove the look on stills, in order
@@ -71,11 +74,12 @@ Block so intention and duration can be judged. Design the overall motion and the
 **Output:** a complete, low-cost animated preview of the modified shot, at delivery speed.
 
 ### 6. Critique, then fix
-Examine still poses, real-time playback, slow motion and consecutive frames at risky moments. Keep the technical audit (probes, manifests, metadata) separate from the artistic review against the references and the story. Fix intention, weight, paths, contacts and framing first; embellishments must not hide these problems. A stage whose required criteria still fail is "delivered for review" or REVISE, never "OK" because the files exist.
+Examine still poses, real-time playback, slow motion and consecutive frames at risky moments. Keep the technical audit (probes, manifests, metadata) separate from the artistic review against the references and the story. Fix intention, weight, paths, contacts and framing first; embellishments must not hide these problems. A stage whose required criteria still fail is "delivered for review" or REVISE, never "OK" because the files exist. Check text margins on the whole encoded frame and the actual reading time of on-screen text before a costly render.
 **Output:** blocking defects resolved and remaining limitations documented.
 
 ### 7. Validate effects and the animated look
 Take each effect through the proof ladder of `references/fx-and-simulation.md`: unit test, scene probe, still at final look, then a micro clip of about 3 s watched in real time, before any large render. Check readability and temporal stability at delivery size. Do not impose a universal background, contrast, shader or colour treatment.
+- To change the look of an already rendered film (background, palette, lighting): render two variants plus the current look on the same still, in the film's exact camera and framing (otherwise the client compares framings, not looks), side by side and labelled; let the client choose; apply the choice to the whole film behind a switch (for example an environment variable) that keeps the old look reproducible; announce the re-render cost before launching.
 **Output:** effects and look approved on the micro clip, with measured cost.
 
 ### 8. Render, assemble and deliver
@@ -97,6 +101,12 @@ Load `references/agent-contract.md` before delegating or integrating several cra
 - Check representative poses in the planned framing before rendering the preview (silhouette, proportions, face, colour masses, readability); fix structural deviations or declare them, never hide them behind grain, outlines or effects.
 - Make the requested roles actually contribute and integrate their outputs; an assignment of personas or unintegrated files is not a proven chain.
 - Deliver the actual preview with criteria observed, defects and checks not performed, then stop for approval before costly finishing unless the brief pre-authorises the next stage.
+
+## Walk, run, jump: a reproducible chain
+1. Character: audit (`references/imported-characters.md`) or built model; qualified control rig (`three-d-rigging`). If the project will reuse the rig, save it as an asset with its script, tests and notes.
+2. Reference: a licensed capture of the requested gesture measured with `three-d-body-animation/scripts/cycle_fit.py`, or the typical values of `three-d-body-animation/references/mocap-locomotion.md`.
+3. Motion: retarget if the morphology is close; otherwise a procedural plan fed by the measurements, with a "measured → kept/changed → why" table fitted to the anatomy.
+4. Contact and extension probes, profile and camera contact sheets, an animated preview of a few seconds, then client approval before finishing. After a retarget, feet and toes of a different length can pierce the floor during push-off: measure the real mesh tip (end bones rarely match it) and raise the foot control by the measured deficit at heel, ball and tip.
 
 ## Efficiency without skipping validation
 - Group coherent changes and check the affected moments first.

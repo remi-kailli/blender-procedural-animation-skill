@@ -81,6 +81,14 @@ Output: a manifest of settings and controls that makes any discrepancy traceable
 - Wet surfaces keep their dry material underneath (grain, joints, wear); vary wetness and localise standing water where it would collect. A uniformly mirror-like plane erases the material.
 - Glass needs depth: thickness or a frame, reflections, and something behind it (an interior, a backing with parallax). Refraction in front of an emissive display scrambles its content; a clear coat on the display often reads better.
 - Grade in scene-linear space: render linear EXR, grade before the view transform, and keep the EXR to correct exposure without re-rendering.
+- Order of a linear grade: energy-preserving multi-scale glow, vignette, exposure, then saturation and contrast around a mid-grey pivot (about 0.18 in linear), and the view transform last. Grading a display-referred PNG with an inverse gamma is only an approximation and limits the grade.
+- EXR in Python: the `OpenEXR` package reads and writes channels directly; some OpenCV builds lack the EXR codec (check `cv2.haveImageReader`). To apply a view transform outside a render, load the EXR in Blender (`--factory-startup`, `bpy.data.images.load`), set `scene.view_settings` (view transform, look, exposure) and write it with `image.save_render(path, scene=scene)` as 16-bit PNG; compare several looks on the same frame.
+- Surface breakup: fine noise in roughness, a few low-frequency brighter patches and very fine dust in the colour. It stays discreet in a wide shot, so judge it on a 1:1 crop.
+
+### Light recipes
+- Value hierarchy: lower fill, bounce, wall lights and world intensity before adding key. Place rims per shot from the camera→subject axis (behind the subject, on either side) rather than one fixed rim for the whole film. Clear animated energy keys (`animation_data_clear`) before re-tuning an animated light.
+- Catch light in an eye or glossy face: a small area light near the camera, slightly on the key side, invisible to camera and diffuse rays (specular only), aimed at an area props do not hide. Its reflected luminance follows energy per area: shrink size and energy together for a sharp, unburnt point.
+- Light volumes (steam, haze): a box with a volume shader whose density is a radial falloff around a wavy axis × a vertical profile × thresholded noise, with shadow visibility off if it must not darken the set. Project its position into the camera (`world_to_camera_view`) and check occlusion by the subject before rendering.
 
 ## 10. Detailed set: prove the level on one frame
 1. Pick a representative framing from the references and its depth planes: foreground, midground, background. Decide which details must read at delivery resolution; concentrate richness in that frame instead of building a large simplified world.
