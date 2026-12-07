@@ -36,6 +36,10 @@ Keep the exact input and output if the tool is actually run. This audit covers *
 - An angular gap computed between two quaternions can exceed 180° when their signs differ: take min(a, 360° − a) before comparing against a threshold, otherwise the probe reports a false flip.
 - A probe whose value is exactly zero or absurd must be checked before being reported: it is more often the probe than the animation.
 
+- Run probes on every motion-blur sub-sample, not only on whole frames: a short interpenetration can fall between frames and still be rendered.
+- Probes and contact sheets cover different defects: a probe finds an interpenetration invisible in a thumbnail; a contact sheet shows twisted or messy geometry that no probe measures. Use both.
+- Group probe failures by object pair and time interval before fixing: a single systematic cause often explains dozens of failing frames.
+
 ## Reproducible ticket
 - Identifier, exact version, scene/shot, view, range and source/timeline frames.
 - Expected per the brief criterion; observed fact without vague judgment.
