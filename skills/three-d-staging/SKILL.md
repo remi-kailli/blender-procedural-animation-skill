@@ -116,6 +116,7 @@ Pass intents and constraints to the relevant owners, not imposed curves.
 - Do not mask an acting defect by rewriting the body without a mandate.
 - An effects catalogue with no protagonist intention is a demo reel, not a story; green tests do not make it cinematic.
 - When the client stops after the storyboard, produce no animatic or video before approval.
+- To reveal the whole subject after a tight insert, prefer a continuous pull-back of the same camera to a cut; a cut there reads as less fluid.
 
 ## Verification
 - [ ] Intent, art targets and readability criteria are made explicit.

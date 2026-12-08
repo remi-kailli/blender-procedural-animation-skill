@@ -128,6 +128,8 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - Passing tests, decodable media or an expensive render do not prove artistic quality.
 - A declared self-review does not become independent through a verbal change of role.
 - Repeating NOT_OBSERVED from stage to stage without naming who will observe it, and when, is a planning defect to report to the pilot.
+- Agents overrate their own look work (PASS on materials that still read waxy or plastic). Judge close-ups at full resolution yourself and give the client a verdict per element: progress made, and what still reads as CG.
+- A contact sheet (one frame every N plus full-resolution crops) is evidence of composition and defects, not of rhythm; report "real-time playback: NOT_OBSERVED" when only stills were seen.
 
 ## Verification
 - [ ] Independent critic identified, or the conflict is explicitly blocking for the independent review.

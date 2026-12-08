@@ -72,6 +72,14 @@ Output: short list of fixes ranked by effect on comprehension, then cost.
 - A thin object perpendicular to the motion (a hoop, a gate) is invisible from a camera at right angles to it. Test its orientation against the planned camera on a still before designing the move.
 - A shot opening on an empty set before the subject enters reads as dead time; check the first frames too.
 
+## Product commercial grammar
+- Structure that works: macro opening in the dark → whole product → slow-motion separation on the most desirable detail → readable overview → reassembly with an impact → end shot of at least 3 s with a reserved empty zone for titles.
+- Dynamism comes from speed ramps (real time → strong slow motion on the key detail → back to real time just before the impact), motion-control-style camera moves that accelerate fast and brake long and clean, a camera that travels with falling parts, sequential bottom-to-top assembly with micro-rebounds, particles at the launch and a rack focus. Study real commercials of the genre and name each borrowed device with its effect.
+- Integrate a speed ramp frame by frame (source time += rate at the half frame) and keep source time continuous across cuts, otherwise motion blur smears at the cut.
+- Continuous pull-back from an insert to the whole subject: interpolate the log of the framed height with a monotonic cubic and derive distance = height × focal / sensor height; dolly and zoom then read uniform, without overshoot.
+- Macro focus: cast toward the subject layers only (others ignored), or take the nearest hit of a small ray bundle for the front face, then smooth over about ±9 frames. A single central ray jumps between recessed and protruding parts.
+- "Light sweeping in the dark" opening: a glossy-only strip makes the travelling reflection and a soft spot the moving pool, both placed per frame relative to the camera target and linked to the subject; turn the main key fully off (a compressive view transform relights everything from a small fraction).
+
 ## Cinematic pass on a storyboard or animatic
 Run it on the current panels or cut, before any costly render; record results in `three-d-quality-review/templates/artistic-review.md`.
 - **Cause → effect:** for each beat, name the visible cause and the consequence; an effect with no cause, or a cause with no consequence, is flagged.

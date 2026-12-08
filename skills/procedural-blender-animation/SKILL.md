@@ -1,7 +1,7 @@
 ---
 name: procedural-blender-animation
 description: "Use when producing 3D animation. Brief, preview, verify."
-version: 1.4.0
+version: 1.5.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -36,6 +36,15 @@ Tool names in this suite (`terminal`, `read_file`, `search_files`, `skill_view`,
 - Environment discovered on the machine: software, versions, engines, hardware, encoders, and the real means of video playback and listening. Do not assume a path, a GPU or a historical install.
 - If the project exists: read its documentation and actual state before changing anything. Preserve approved versions and work unrelated to the request.
 - If information is missing: pick a reversible default and say so; ask only if the decision materially changes the result, the cost or the scope.
+
+## Intake: five essential questions
+Before building anything, ask only what the request and its attachments do not already answer, in a single form with a proposed default for each question:
+1. **Goal, format and length:** what should the viewer feel or do, and for which use? (default: inferred from the request; aspect ratio and length from that use)
+2. **Complete visual references** (subject from several angles, materials, mood)? If missing or partial, generate them (question 3), show them as one labelled board and wait for approval before modelling: they become the look lock.
+3. **Image generation model** available (which one, how it is accessed)? It produces references and photographic textures. Without one, work procedurally and from licensed libraries, ask the client for references, and state the realism ceiling this implies.
+4. **Realism level:** photoreal or stylised? It decides between procedural-only surfaces and photographic textures, and drives render cost.
+5. **Validation points:** a short excerpt (about 3 s) before the final render, or a full low-quality preview? (default: short excerpt first)
+Decide everything else (brand, sound, deliverables) by reversible default and write it in the brief. Record the answers in the project brief that every stage and agent reads, update it after each client feedback, and announce the planned pipeline (roles, order, stop points) before launching.
 
 ## Working documents
 - `templates/sequence-brief.md`: neutral brief and delegation contract.

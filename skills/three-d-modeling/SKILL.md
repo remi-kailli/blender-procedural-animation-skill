@@ -118,6 +118,10 @@ Without a consumer, declare compatibility as not observed, not guaranteed.
 - A facade or prop made of one bevelled box with a busy texture reads as a greybox: openings, reveals, trims and contact shadows must exist in geometry where the camera resolves them (check with a clay render).
 - Low-poly is a style or a labelled proxy, never the silent default of a high-fidelity order.
 - A boolean or generator re-evaluated on every frame makes animation slow and can change between frames: bake it before motion and compare geometry counts and bounds before and after.
+- A perfectly regular shape reads as CG at once (round slice, identical rings, flat puck). Break perfection where the camera resolves it: irregular contours, varying thickness, slanted cuts, asymmetry, distinct variants of a repeated piece.
+- A melting, sagging or draped material (molten layer, sheet, cloth at rest) is one continuous mesh: drips and edges are grown from the same grid, then thickened. Pieces stuck on top of a base sheet read as patched.
+- Drape a surface on its support by ray casting with a small minimum clearance, otherwise the support's relief pierces it.
+- Never put Subdivision Surface on a surface of revolution that converges to a high-valence pole: evaluation can take minutes per object and the render looks frozen. Raise the revolution resolution instead; find the culprit by timing evaluation object by object on the depsgraph.
 
 ## Verification
 - [ ] Use, dimensions, rights and reuse constraints are recorded.

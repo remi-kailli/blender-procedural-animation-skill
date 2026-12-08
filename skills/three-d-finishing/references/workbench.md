@@ -29,6 +29,12 @@ Criterion: intent readable at real speed and no unintended break in the examined
 - Check start/end, exposure changes and transparency passages; the absence of a problem on a still is not temporal validation.
 Criterion: full range compliant, clean edges on the examined cases, approved look preserved and absence of double transform demonstrated by the graph/settings and a visual comparison.
 
+### Titles over a 3D packshot
+- Compose titles in 2D over the rendered frames, not in the 3D scene. Fix the reserved empty zone in the brief (for example the subject on one side, the other side dark) and measure its luminance (mean and 99th percentile) on the render.
+- Have the 3D stage write a shared timeline file (fps, frame count, packshot start and end, cuts); a motion-design agent can then build logo, title sequence and compositing script in parallel, tested on a mock plate before the real frames exist.
+- To darken the title zone without touching set materials: duplicate the key, link the copy to the subject collection, and during the packshot transfer energy from the original (set) to the copy (subject only).
+- A fictional brand (name, tagline, palette) is a reversible default chosen by the pilot, stated to the client, and imitates no real brand.
+
 ## Sound: timing and listening
 Create a cue sheet: identifier, source/rights, timeline start/end, role, target sync, gain/automation and owner. Compare voice alone, then the mix; preserve the intent of pauses rather than filling every silence. Listen for attacks, transitions, sibilance, breaths, masking and encoding artifacts. Check sample clipping, peaks and the level metrics actually available separately; declare units, method and authorized target.
 

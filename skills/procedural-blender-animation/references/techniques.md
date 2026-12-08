@@ -8,6 +8,9 @@ These techniques are options. Discover the project's actual tools and versions b
 - Keep separate outputs for variants and agents; record the source and parameters that produce each approved version.
 - If an existing function is reused, check its contract and dependencies before calling it. Do not invent a helper command.
 - Generic Blender invocation via `terminal`: `"<blender_executable>" --background --factory-startup --disable-autoexec --python-exit-code 2 --python "<build_script.py>"` (a Python error then exits with code 2 instead of 0; scripts stored in an opened .blend are not run). Resolve and verify paths before running; do not accidentally reset a production scene.
+- An object that comes apart and reassembles: one animated empty per part, geometry as children. Freeze that interface (names, rest positions, camera rig, light names, colour management) and verify it with a script that compares the world matrices; any improved version of the object can then replace the previous one.
+- Keep staging re-applicable: a single script that takes any file with that interface and creates cameras, markers, light cues, added lights, effects and render settings. No manual edit of the staged file.
+- Use absolute paths in background scripts: a relative path resolves against the process working directory and writes files elsewhere.
 
 ## Geometry
 - Choose primitives, editable mesh, implicit surfaces or existing assets according to silhouette, deformations, precision and budget.
@@ -34,6 +37,7 @@ These techniques are options. Discover the project's actual tools and versions b
 - Inferring inside/outside from the normal of the nearest face is fragile in a concavity. On a closed mesh, complement the surface distance with a ray-parity test, discard degenerate hits and compare several directions near edges. Check both directions between the surfaces; the test certifies nothing about unsampled areas.
 - Target the affected frames while iterating, then run a regression covering the risks before delivery. Blocking checks come before the final render; non-blocking checks can run in parallel.
 - Calibrate thresholds and units to the project. Do not import a historical millimetre or angular tolerance.
+- Animated layers that separate and rejoin must never interpenetrate: bound their relative tilt by the free vertical gap, cancel spin near contact, and use vertical rebounds rather than scaling the supporting layers. Check with a per-layer BVH test on every frame around impacts.
 
 ## Mechanical motion, simulation and effects
 - Machines, vehicles, objects on paths, periodic flows and banking: `references/mechanical-motion.md`.
@@ -97,6 +101,8 @@ These techniques are options. Discover the project's actual tools and versions b
 - An empty Blender collection is falsy in Python: `a or b` fallbacks between an old and a new attribute name silently pick the wrong one. Test the attribute's existence, not its truth value.
 - Blender can encode video and audio through its sequencer when no external encoder is installed; verify the result as for any other encoder.
 - Re-run `scripts/blender_recipe_check.py` on a new Blender version before trusting the recipes this suite cites; it renders nothing and writes only to the work folder it is given.
+- Recent node APIs: connect Mix and Map Range sockets by name, not by index (indices shift with the data type). In background mode the view transform and look enums may list as `['NONE']` while assigning a known name still works: set by name and read the value back.
+- `use_nodes` on materials and worlds is deprecated in recent versions; isolate it behind a helper so the call can be dropped.
 
 ## Non-regression
 Compare the components that were not supposed to change: transforms, parameters, assets, reference render or timing, depending on the risk. A zero difference on a few matrices does not prove a whole film is identical; choose checks proportionate to the change.

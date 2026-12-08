@@ -64,6 +64,18 @@ Criteria at each step: visible at delivery size; no interpenetration with suppor
 - Turbulence and an oscillating wind direction can have little measurable effect on thin cloth: tune strength, mass and damping first.
 Anything else (gas domains, liquid meshing, Geometry Nodes simulation zones) must be checked in the official manual and API of the installed version and proven by its own micro-fixture before it is presented as a recipe.
 
+## 8. Settling stacked or resting objects
+Use when several separate pieces rest on each other (a stack, a pile, a layered assembly) and must touch credibly.
+- **Fix resting contacts with a settle simulation, not with offsets.** Lifting pieces to remove an overlap makes them float above their support, which the viewer notices at once.
+- **A full simulation of a detailed stack diverges:** pieces get ejected or flipped, cloth crumples into a ball, the top piece tilts. Do not simulate everything together and hope.
+- **Recipe that converges:** the top piece is not simulated; lower it by ray casting until it touches (2–3 support points, small tilt cap). Rigid pieces start only 1–2 mm above their rest pose, with translation locked to a few mm, high linear and angular damping, more solver iterations, zero collision margin and few frames. Thin flexible pieces are stiff cloth on a low-resolution proxy driving the detailed mesh (Surface Deform), for a few frames only: a slight sag under the load, not a crumple. Settle from bottom to top, supports as passive colliders.
+- **Fallback per piece:** if a piece drifts beyond a threshold (displacement or tilt), reject its result and place it by ray casting (lower until contact, tilt on three supports).
+- **Freeze the equilibrium:** apply the settled frame, then remove simulation modifiers, caches and the rigid body world so the scene stays static and its render cost unchanged. Keep each piece under its animated parent.
+- **Timebox the physics** (for example under an hour); past that, switch to the fallback rather than tuning further.
+- **Check both directions:** interpenetration below a threshold *and* maximum gap between each piece and its support; prove it with a side close-up before/after.
+- `BVHTree.overlap` reports intersecting *surfaces*, so a legitimate resting contact also shows up. Tolerate it by checking that the contact area only moved upward in the frame of the piece below, not by comparing triangle sets.
+- Keep the authored motion keyframed: physics settles the rest state; a fully simulated assembly or drop is unpredictable and hard to direct.
+
 ## Pitfalls
 - An effect without a visible cause reads as a showreel: steam comes from a visible drink, wind from a source, and all touched elements agree on its direction.
 - A catalogue of effects is not a story. Tie each effect to a discovery, threat, action or consequence (`three-d-staging`).

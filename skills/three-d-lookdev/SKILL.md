@@ -122,6 +122,13 @@ If no temporal playback or final output was examined, state it explicitly.
 - Set elements pushed by wind, impacts or gravity: choose simulation or approximation from the interactions the camera shows, and check a shared force direction, inertia and contacts before adding noise (`procedural-blender-animation/references/fx-and-simulation.md`).
 - For an NPR look (toon, pencil) without changing engine, re-shade in compositing from one render's passes (albedo, normal, depth, object index). Derive shading as denoised beauty ÷ albedo, never from raw, non-denoised light passes, which carry the noise into the stylised result.
 - Test a look or an animated effect on a short clip of a representative shot, not the whole film, and keep linear EXRs so exposure and grade can be corrected without re-rendering.
+- Procedural surfaces plateau short of photorealism on organic materials; the last step usually comes from photographic textures (scanned, licensed or generated). Keep the geometric relief and layer the photo albedo on it.
+- A generated or photographed texture must carry no lighting: ask for orthographic, flat diffuse light, no specular highlights, no shadows; reject or de-light any image with baked reflections, or its light fights the render's and the surface reads as CG again. Derive height, normal and roughness from the albedo; map whole cut faces with a planar projection and make tiling textures seamless for sides.
+- Small transparent elements on an already glossy surface (droplets, beads) stay invisible without a dedicated glossy-only light linked to them alone; disable their shadows when caustics are off, and size them for their on-screen scale or plan a close-up.
+- Compare view transforms (neutral, AgX, filmic) on the same frame before locking: on saturated subjects one transform can wash colours or shift them toward pink.
+- Link rim lights to the subject collection so they do not burn the set.
+- Do each lookdev step in a new versioned folder (copy of the previous sources, interface proved by a script) so staging plugs in unchanged.
+- A light volume (steam, smoke) that boils is driven by noise evolving too fast; aim for slow evolution and measure on-screen speed (optical flow on the volume rendered alone) before and after.
 
 ## Verification
 - [ ] Bible ties palette, values, material and detail to criteria from the brief.
