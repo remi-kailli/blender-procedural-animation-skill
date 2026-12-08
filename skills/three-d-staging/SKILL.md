@@ -15,6 +15,7 @@ metadata:
 Turn a brief into testable narrative and visual proposals.
 The pilot remains `procedural-blender-animation`; this specialty does not direct the whole production.
 Own the storyboard and the camera, not the body animation.
+Related: `three-d-mise-en-scene` turns this intent, beats and storyboard into measured framing, cuts, speed and retiming for the whole film (cameras, EDL, animatic, re-applicable staging script); staging keeps the intent.
 
 ## When to Use
 - Design a short story, a sequence, an intent or an art target.

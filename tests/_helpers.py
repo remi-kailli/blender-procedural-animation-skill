@@ -7,7 +7,7 @@ REPO = Path(__file__).resolve().parents[1]
 SKILLS = REPO / 'skills'
 PILOT = SKILLS / 'procedural-blender-animation'
 SUITE = ('procedural-blender-animation', 'three-d-body-animation', 'three-d-finishing',
-         'three-d-hands-contacts', 'three-d-lookdev', 'three-d-modeling',
+         'three-d-hands-contacts', 'three-d-lookdev', 'three-d-mise-en-scene', 'three-d-modeling',
          'three-d-quality-review', 'three-d-rigging', 'three-d-staging')
 
 

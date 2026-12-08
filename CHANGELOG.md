@@ -2,7 +2,13 @@
 
 All notable changes to the skill suite. Dates are commit or merge dates.
 
-## 2026-12-08 — Lessons from a product-commercial production
+## 2026-12-09 — Explicit agent workflow and the directing skill
+
+- **New skill `three-d-mise-en-scene` (directing):** one directing pass designs framing, cuts, speed ramps and retiming for the whole film, each with a named effect and a falsifiable prediction, then delivers an animatic, a re-applicable staging script and a shared timeline for titles. Mandatory for animated shots. Auditing an existing cut, variants and blind tests are optional, on client request. Scripts: `edl_check.py` (EDL rules, render map, `--export-timeline`), `measure_video.py`, `blind_pack.py` (optional); templates for events, EDL, staging script, director report and handoff.
+- **Pilot: agent workflow** (`references/agent-contract.md` § Agent workflow): intake → frozen form → parallel production (lookdev, physics settle, directing, titles) → animation → integration → independent review → finishing, with client approvals per phase; shape changes go back to the form phase and re-run physics. Role table extended with directing and resting-contact settling.
+- `three-d-staging` links to the directing skill (staging = intent, beats, storyboard; directing = measured framing, cuts and speed).
+- Tests: 101 (5 new for `edl_check.py`); `validate_suite.py` covers 10 skills.
+
 
 Generic lessons learned while producing a photoreal product commercial (exploded assembly, speed ramps, packshot with 2D titles) with several agents working in parallel.
 

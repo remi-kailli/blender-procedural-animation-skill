@@ -37,12 +37,15 @@ class Structure(unittest.TestCase):
         r = subprocess.run([sys.executable, str(VALIDATOR), '--skills-root', str(SKILLS)],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout[-3000:] + r.stderr)
-        self.assertEqual(json.loads(r.stdout)['skills_checked'], 9)
+        names = load_script(VALIDATOR).NAMES
+        self.assertEqual(json.loads(r.stdout)['skills_checked'], len(names))
+        # The validator's list may lag a newly added skill, never name an unknown one.
+        self.assertLessEqual(set(names), set(SUITE))
 
-    def test_exactly_the_nine_skills_no_router(self):
+    def test_exactly_the_suite_skills_no_router(self):
         found = sorted(p.parent.name for p in SKILLS.glob('*/SKILL.md'))
         self.assertEqual(found, sorted(SUITE))
-        self.assertEqual(len(list(SKILLS.rglob('SKILL.md'))), 9)
+        self.assertEqual(len(list(SKILLS.rglob('SKILL.md'))), len(SUITE))
 
     def test_frontmatter_conventions(self):
         for name in SUITE:
@@ -174,12 +177,16 @@ class ProcessConditions(unittest.TestCase):
         expectations = {
             'three-d-lookdev': [r'visual-quality-contract\.md', r'references/workbench\.md` §9-10'],
             'three-d-modeling': [r'references/environments-and-props\.md', r'(?i)poor proxy'],
-            'three-d-staging': [r'artistic-review\.md', r'(?i)tempo map', r'(?i)no animatic or video before approval'],
             'three-d-quality-review': [r'templates/artistic-review\.md', r'(?i)visual reading.*scene property'],
             'three-d-finishing': [r'approval_manifest\.py', r'blender_scene_audit\.py', r'(?i)fake detail'],
             'three-d-body-animation': [r'mechanical-motion\.md', r'(?i)noise is not acting'],
             'three-d-hands-contacts': [r"(?i)prop's frame", r'(?i)reach envelope'],
             'three-d-rigging': [r'(?i)reproduces the approved pose', r'(?i)preserved world matrices'],
+            'three-d-mise-en-scene': [r'(?i)mandatory on any animated shot', r'(?i)\*\*one\*\* staging',
+                                      r'(?i)re-applicable staging script', r'(?i)shared timeline',
+                                      r'references/blind-evaluation\.md` \(optional\)', r'three-d-staging'],
+            'three-d-staging': [r'artistic-review\.md', r'(?i)tempo map', r'(?i)no animatic or video before approval',
+                                r'three-d-mise-en-scene'],
         }
         for name, pats in expectations.items():
             self.assertMentions(SKILLS / name / 'SKILL.md', *pats)

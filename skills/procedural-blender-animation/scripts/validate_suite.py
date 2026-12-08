@@ -20,7 +20,7 @@ import sys
 
 
 NAMES = (
-    'procedural-blender-animation', 'three-d-staging', 'three-d-modeling',
+    'procedural-blender-animation', 'three-d-staging', 'three-d-mise-en-scene', 'three-d-modeling',
     'three-d-rigging', 'three-d-body-animation', 'three-d-hands-contacts',
     'three-d-lookdev', 'three-d-finishing', 'three-d-quality-review',
 )

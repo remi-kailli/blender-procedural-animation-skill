@@ -40,6 +40,7 @@ This repository holds a family of **agent skills**: Markdown playbooks (`SKILL.m
 | [`three-d-body-animation`](skills/three-d-body-animation) | Body acting: golden poses, weight, timing, overlap, locomotion. |
 | [`three-d-hands-contacts`](skills/three-d-hands-contacts) | Hands, grips and surface contacts: orientation, finger visibility, contact audit. |
 | [`three-d-staging`](skills/three-d-staging) | Story beats, staging, cameras and cutting. |
+| [`three-d-mise-en-scene`](skills/three-d-mise-en-scene) | Measured directing for the whole film: framing, cuts, speed ramps and retiming, each with a named effect; animatic, re-applicable staging script and shared timeline. Variants and blind tests on request. |
 | [`three-d-lookdev`](skills/three-d-lookdev) | Materials, lighting, contrast and the render look. |
 | [`three-d-quality-review`](skills/three-d-quality-review) | Evidence-based review: inspect, measure, gate. |
 | [`three-d-finishing`](skills/three-d-finishing) | Edit, sound mix, encode and delivery. |
@@ -295,7 +296,7 @@ A vision-capable model is strongly recommended: the whole loop relies on the age
 ```text
 skills/                       the agent skills (load these)
   procedural-blender-animation/   pilot: workflow, quality gates, delegation contract
-  three-d-*/                      specialist skills (modelling, rigging, body, hands, staging, lookdev, review, finishing)
+  three-d-*/                      specialist skills (modelling, rigging, body, hands, staging, directing, lookdev, review, finishing)
 tests/                        stdlib tests: suite structure, doc/tool consistency, contract/manifest/vehicle tools, Blender micro-fixture
 examples/octet/               the Octet production code (worked example)
   src/                          robot.py (model + set), acting_seq1-4.py, anim.py, hands.py, rend.py, post.py...
