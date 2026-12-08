@@ -6,10 +6,12 @@ This contract governs collaboration, not the style of the result. The current br
 | Need | Craft skill | Default ownership |
 |---|---|---|
 | Design, storyboard, framing and animatic | three-d-staging | Shot breakdown and working cameras |
+| Measured directing: framing, cuts, speed and retiming for the whole film | three-d-mise-en-scene | Cameras, cuts, timeline and the re-applicable staging script |
 | Silhouette, surfaces, topology, asset preparation | three-d-modeling | Source geometry and mesh conventions |
 | Joints, controls and deformations | three-d-rigging | Rig, constraints, drivers, interfaces |
 | Body acting, weight, paths and rhythm | three-d-body-animation | Root, body and limb animation |
 | Gestures, grips, fingers and contacts | three-d-hands-contacts | Fingers and interaction contract; wrist/IK only when explicitly assigned |
+| Resting contacts between separate pieces (settle simulation) | procedural-blender-animation (`references/fx-and-simulation.md` §8) | Settled rest poses on frozen shapes |
 | Palette, materials, lighting, render look | three-d-lookdev | Shaders, lights and agreed look parameters |
 | Editing, compositing, sound and export | three-d-finishing | Assembly and derived media |
 | Independent critique and non-regression | three-d-quality-review | Read-only report, no fixing by default |
