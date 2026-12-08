@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to the skill suite. Dates are commit or merge dates.
+
+## 2026-12-08 — Lessons from a product-commercial production
+
+Generic lessons learned while producing a photoreal product commercial (exploded assembly, speed ramps, packshot with 2D titles) with several agents working in parallel.
+
+**Pilot (`procedural-blender-animation`, v1.5.0)**
+- New **intake: five essential questions** asked in one form before building, each with a default: goal/format/length; complete visual references (generated and approved as the look lock when missing); available image-generation model; realism level; validation points (short excerpt vs. full preview). Everything else is a reversible default recorded in the brief, and the planned pipeline is announced before launch.
+- `fx-and-simulation.md`: new section **Settling stacked or resting objects**: settle simulation instead of offsets, why a full simulation of a detailed stack diverges, a recipe that converges (ray-cast top piece, small locked rigid drops, stiff proxy cloth), per-piece fallback, freezing the equilibrium, timeboxing, two-way contact checks (interpenetration and gap), `BVHTree.overlap` caveat.
+- `techniques.md`: frozen part interface for assemblies, re-applicable staging script, absolute paths in background scripts, non-interpenetrating animated layers, node API drift (Mix / Map Range sockets by name, view-transform enums in background mode, `use_nodes` deprecation).
+- `agent-contract.md`: preparing a parallel dispatch, resuming the same agent to iterate, monitoring long computations of running agents, shared-GPU discipline, final render only after an approved animated preview.
+
+**Craft skills**
+- `three-d-modeling`: break geometric perfection, single-mesh drapes, ray-cast draping with clearance, Subdivision Surface cost on high-valence poles.
+- `three-d-lookdev`: photographic textures without baked light (prompting, de-lighting, derived maps), droplets on glossy surfaces, comparing view transforms on saturated subjects, rim lights linked to the subject, versioned lookdev steps, boiling volumes.
+- `three-d-staging`: continuous pull-back instead of a cut to reveal the whole subject; workbench section **Product commercial grammar** (structure, speed ramps, motion-control camera profiles, ramp integration across cuts, log-height pull-back, macro focus, light sweep in the dark).
+- `three-d-finishing`: titles over a 3D packshot (reserved zone measured on the render, shared timeline file, darkening the title zone without touching set materials, fictional-brand defaults).
+- `three-d-quality-review`: agents overrate their own look work (per-element verdicts), contact sheets prove composition, not rhythm.
+
+## 2026-12-07 — Generic lessons ported from the installed suite
+
+Project-agnostic content that existed only in an installed (French) copy, translated and merged without duplicating #1 / #2.
+- Pilot: imported characters (intake audit, licence, shared skeleton, rigs with unknown local axes), FX showcase recipes (`fx-showcase.md`), walk/run/jump chain, look-change workflow, Blender inspection and pass pitfalls, cloth-in-wind tuning.
+- `three-d-body-animation`: `mocap-locomotion.md` and nine gait / retarget / probe scripts with generic CLI arguments.
+- `three-d-rigging`: control-rig recipes, `humanoid_control_rig` and `qualify_control_rig`.
+- Finishing, lookdev, quality-review, hands-contacts: missing pitfalls and steps.
+
+## 2026-12-07 — Cinematic quality gates and audits (#2)
+
+- **Visual quality contract** (`visual-quality-contract.md`, templates and a passing example): observable criteria, fidelity tier, asset provenance, budgets, gates in order (baseline still → integration still → motion / effect micro-clip → final).
+- New guides: `fx-and-simulation.md` (when to simulate, credibility per effect class, caches, proof ladder, tested recipes), `mechanical-motion.md`, `three-d-modeling/references/environments-and-props.md`, `three-d-quality-review/templates/artistic-review.md`.
+- New tools in `procedural-blender-animation/scripts/`: `quality_contract.py`, `approval_manifest.py`, `vehicle_motion_audit.py`, `blender_scene_audit.py`, `blender_recipe_check.py`; `validate_suite.py` extended (leak detection of project names and personal paths).
+- Test suite (standard library, optional Blender micro-fixtures): 96 tests.
+
+## 2026-12-07 — Lessons from a physics-driven film (#1)
+
+- `techniques.md`: mechanical and physics-driven motion (simulate then place the set, time-shifted copies, dwell vs. period, junction speed spikes, apparent-gravity banking, loop time guards, probes on built geometry), film-time → sim-time edit map with sub-frame keys, Blender API drift, sync and loudness checks for synthesised sound.
+- Staging: follow-camera and empty-frame pitfalls, thin objects seen edge-on.
+- Lookdev: set extents per camera, light hot spots after a set-scale change.
+- Finishing: verifying a delivery without the usual probing tools.
+- Quality review: probe motion-blur sub-samples, combine probes and contact sheets, group failures before fixing.

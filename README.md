@@ -302,6 +302,7 @@ examples/octet/               the Octet production code (worked example)
   tools/                        pose solvers, contact probes, hand audit, framing search, encode script
   build/                        end poses used to chain sequences
 docs/COMPATIBILITY.md         Hermes tool names → Claude Code / other agents
+CHANGELOG.md                  dated summary of what changed in the suite
 media/                        final film, preview GIF, key frames, the 2D references, decor contrast test
 ```
 
