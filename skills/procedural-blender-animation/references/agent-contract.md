@@ -18,6 +18,24 @@ This contract governs collaboration, not the style of the result. The current br
 
 A role is not necessarily a separate process. For simple work, the same agent can load several skills in turn. An independent critic role remains useful for risky milestones; do not multiply agents without clear dependencies.
 
+## Agent workflow
+Run the production in these phases. Activate only the roles the project needs (no rig for a rigid product, no title design without a brand); a role can be a sub-agent or the same agent loading the craft skill. Each parallel role works in its own folder on a copy of the frozen inputs.
+
+| Phase | Roles | Parallel | Output | Client approval |
+|---|---|---|---|---|
+| 0. Intake | Pilot | — | Brief (intake questions), references generated when missing | References = look lock |
+| 1. Form | Modeling (+ rigging for characters) | — | **Frozen shapes** and frozen scene interface (names, rest positions, camera rig, lights, colour management) checked by a script; commit | Clay or blockout still |
+| 2. Production | **Lookdev** (surfaces, textures, light) · **Physics** (settle resting contacts on the frozen shapes) · **Directing** (`three-d-mise-en-scene`: one directing pass for the whole film, cameras, cuts, rhythm, animatic, re-applicable staging script, shared timeline) · **Titles / brand** when the brief has a brand (`three-d-finishing`) | All four in parallel | Look stills · settled scene · approved animatic · titles and compositing script | Look stills · animatic |
+| 3. Animation | Body and hands animation for characters; for objects it is part of the staging script | After the animatic | Animated preview | — |
+| 4. Integration | Pilot | — | Final scene = settled shapes + surfaces + staging script, then checks (interpenetration, framing, focus, cost per frame) | Short excerpt or full preview (intake question 5) |
+| 5. Review | Independent critic (`three-d-quality-review`) | Read-only, at every milestone | Per-element verdicts, located defects | — |
+| 6. Finishing | Final render, titles, encode, delivery (`three-d-finishing`) | — | Delivered media and sources | Delivery |
+
+- Any production role that needs to change shapes sends the request back to phase 1; the shapes are frozen again and physics is re-run, so no settle is done on outdated geometry.
+- Directing is mandatory for any animated shot: cameras, framing and rhythm are designed by that role, not set by eye by the pilot. It produces one staging for the whole film; comparing variants or a blind test is optional, only when the client asks to compare versions.
+- The staging script is applied to the latest approved look at integration, so lookdev can keep improving until phase 4 without redoing the staging.
+- The pilot reviews every delivery itself before showing it to the client, and passes client feedback verbatim to the role that produced the part.
+
 ## Project folder and task contract
 Choose a lightweight, project-specific convention to keep:
 - the versioned brief;

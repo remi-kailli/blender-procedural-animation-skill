@@ -104,22 +104,7 @@ Load `references/agent-contract.md` before delegating or integrating several cra
 - Avoid concurrent renders on the same GPU without a measurement showing a benefit; CPU preparation and writing can proceed in parallel.
 
 ## Agent workflow
-Run the production in these phases. Activate only the roles the project needs (no rig for a rigid product, no title design without a brand); a role can be a sub-agent or the same agent loading the craft skill. Each parallel role works in its own folder on a copy of the frozen inputs.
-
-| Phase | Roles | Parallel | Output | Client approval |
-|---|---|---|---|---|
-| 0. Intake | Pilot | — | Brief (intake questions), references generated when missing | References = look lock |
-| 1. Form | Modeling (+ rigging for characters) | — | **Frozen shapes** and frozen scene interface (names, rest positions, camera rig, lights, colour management) checked by a script; commit | Clay or blockout still |
-| 2. Production | **Lookdev** (surfaces, textures, light) · **Physics** (settle resting contacts on the frozen shapes) · **Mise en scène** (`three-d-mise-en-scene`: one directing pass for the whole film, cameras, cuts, rhythm, animatic, re-applicable staging script, shared timeline) · **Titles / brand** when the brief has a brand (`three-d-finishing`) | All four in parallel | Look stills · settled scene · approved animatic · titles and compositing script | Look stills · animatic |
-| 3. Animation | Body and hands animation for characters; for objects it is part of the staging script | After the animatic | Animated preview | — |
-| 4. Integration | Pilot | — | Final scene = settled shapes + surfaces + staging script, then checks (interpenetration, framing, focus, cost per frame) | Short excerpt or full preview (intake question 5) |
-| 5. Review | Independent critic (`three-d-quality-review`) | Read-only, at every milestone | Per-element verdicts, located defects | — |
-| 6. Finishing | Final render, titles, encode, delivery (`three-d-finishing`) | — | Delivered media and sources | Delivery |
-
-- Any production role that needs to change shapes sends the request back to phase 1; the shapes are frozen again and physics is re-run, so no settle is done on outdated geometry.
-- Mise en scène is mandatory for any animated shot: cameras, framing and rhythm are designed by that role, not set by eye by the pilot. It produces one staging for the whole film; comparing variants or a blind test is optional, only when the client asks to compare versions.
-- The staging script is applied to the latest approved look at integration, so lookdev can keep improving until phase 4 without redoing the staging.
-- The pilot reviews every delivery itself before showing it to the client, and passes client feedback verbatim to the role that produced the part.
+Run production in phases: intake → frozen form → parallel production (lookdev, physics settle, directing, titles) → animation → integration → independent review → finishing, with client approvals at the references, look stills, animatic, preview and delivery. The phase table, parallelism and rules are in `references/agent-contract.md` § Agent workflow. Directing (`three-d-mise-en-scene`) is mandatory for any animated shot and is done once for the whole film; shape changes go back to the form phase and physics is re-run.
 
 ## Short pipeline tests
 - When the client wants a quick check of the chain, produce a micro-shot at the requested duration with one readable action and the minimum number of shots. Do not turn the trial into a full production.
