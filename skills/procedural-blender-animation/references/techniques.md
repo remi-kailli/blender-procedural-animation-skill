@@ -76,6 +76,7 @@ These techniques are options. Discover the project's actual tools and versions b
 - Measure a representative sample; choose engine, device and settings according to the required quality and the discovered machine.
 - Explicitly define resolution, frame rate, range, colour management and destination.
 - Do not run two heavy GPU jobs concurrently without a measured benefit. Use the available process tracking for long jobs, without needless polling.
+- Background renders can fall back silently to the CPU (often 10x slower or more): select the GPU device type and devices explicitly in the script, set the scene device, and log the device and time per frame. For a bench of several stills, enable persistent data to reuse the scene between frames.
 - An image sequence makes resuming easier; check completeness, order and the absence of stale frames after a change.
 - For a partial re-render, include temporal dependencies: simulation, blur, denoising, compositing and the audio effects concerned.
 - Encode with settings suited to the recipient. Check duration, frame rate, size, playback and sync on the encoded file.
@@ -102,6 +103,7 @@ These techniques are options. Discover the project's actual tools and versions b
 - Blender can encode video and audio through its sequencer when no external encoder is installed; verify the result as for any other encoder.
 - Re-run `scripts/blender_recipe_check.py` on a new Blender version before trusting the recipes this suite cites; it renders nothing and writes only to the work folder it is given.
 - Recent node APIs: connect Mix and Map Range sockets by name, not by index (indices shift with the data type). In background mode the view transform and look enums may list as `['NONE']` while assigning a known name still works: set by name and read the value back.
+- `Collection.collection_objects` (per-object light-linking state) does not support lookup by name; iterate it. To keep a light off some objects of a collection, the simplest robust way is a receiver collection that holds only the objects to light.
 - `use_nodes` on materials and worlds is deprecated in recent versions; isolate it behind a helper so the call can be dropped.
 
 ## Non-regression

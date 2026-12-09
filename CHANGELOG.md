@@ -2,6 +2,16 @@
 
 All notable changes to the skill suite. Dates are commit or merge dates.
 
+## 2026-12-09 — Lessons from a photoreal product film (look, settling, finishing)
+
+- `three-d-lookdev`: plastic/wax diagnosis order on a fixed crop beside the reference; nearly equal subsurface radii (per-channel radii shift thin parts toward wax); never set a colour from reference-photo pixels; wet look from one sharp highlight, not a coat; re-check close-up materials in every shot; thin organic sheets as several separate pieces with ribs, veins and overhanging edges.
+- `fx-and-simulation.md` (settling): dense contact check on every vertex after placement; when more clearance does not change the penetration, the fix misses the fault (short search range, wrong shell of a solidified sheet); order drape, place, check, press.
+- `techniques.md`: force the GPU explicitly in background renders (silent CPU fallback) and use persistent data for still benches; `collection_objects` has no name lookup, use an inclusion receiver collection for light linking.
+- `agent-contract.md`: merge parallel roles with a three-way merge against the common base, then rebuild and re-check.
+- `three-d-mise-en-scene`: staging scripts that duplicate lights must keep lookdev light linking; check one final-quality frame per shot.
+- `three-d-finishing`: per-frame photographic layer (lens, halation, vignetting, shadow-weighted grain) and grade options (print-film emulation, moderate local contrast, reference colour transfer at half strength with statistics computed once); grain weighs on web encodes.
+- `three-d-quality-review`: final-quality control frame per shot before a long render; identical before/after crops mean the fix targets the wrong cause.
+
 ## 2026-12-09 — Explicit agent workflow and the directing skill
 
 - **New skill `three-d-mise-en-scene` (directing):** one directing pass designs framing, cuts, speed ramps and retiming for the whole film, each with a named effect and a falsifiable prediction, then delivers an animatic, a re-applicable staging script and a shared timeline for titles. Mandatory for animated shots. Auditing an existing cut, variants and blind tests are optional, on client request. Scripts: `edl_check.py` (EDL rules, render map, `--export-timeline`), `measure_video.py`, `blind_pack.py` (optional); templates for events, EDL, staging script, director report and handoff.

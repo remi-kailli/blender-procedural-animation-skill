@@ -74,6 +74,9 @@ Use when several separate pieces rest on each other (a stack, a pile, a layered 
 - **Timebox the physics** (for example under an hour); past that, switch to the fallback rather than tuning further.
 - **Check both directions:** interpenetration below a threshold *and* maximum gap between each piece and its support; prove it with a side close-up before/after.
 - `BVHTree.overlap` reports intersecting *surfaces*, so a legitimate resting contact also shows up. Tolerate it by checking that the contact area only moved upward in the frame of the piece below, not by comparing triangle sets.
+- **Check contacts on every vertex, not on a sample.** A piece placed from a few thousand sampled points lets a crest of the support slip between two samples and end up inside the piece above. Run a dense check after placement.
+- **If raising the clearance does not change the measured penetration depth, the fix does not reach the fault.** Typical causes: the correction only pushes points that are still near the surface (its search range is shorter than the penetration), or, on a thickened (solidified) sheet, it is driven by the wrong shell and pushes the other one in. The shell that touches the support must govern the lift.
+- **Order for layered stacks with flexible sheets:** drape the sheets, place the pieces resting on them, run a dense contact check, then press the sheets out of the pieces above.
 - Keep the authored motion keyframed: physics settles the rest state; a fully simulated assembly or drop is unpredictable and hard to direct.
 
 ## Pitfalls

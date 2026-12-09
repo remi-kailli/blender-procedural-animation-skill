@@ -34,6 +34,7 @@ Run the production in these phases. Activate only the roles the project needs (n
 - Any production role that needs to change shapes sends the request back to phase 1; the shapes are frozen again and physics is re-run, so no settle is done on outdated geometry.
 - Directing is mandatory for any animated shot: cameras, framing and rhythm are designed by that role, not set by eye by the pilot. It produces one staging for the whole film; comparing variants or a blind test is optional, only when the client asks to compare versions.
 - The staging script is applied to the latest approved look at integration, so lookdev can keep improving until phase 4 without redoing the staging.
+- Merging parallel roles: each role edits its own copy of the sources, so merge them with a three-way merge against the common base, resolve conflicts explicitly, rebuild the scene, then re-run the interpenetration and interface checks before anything else uses it.
 - The pilot reviews every delivery itself before showing it to the client, and passes client feedback verbatim to the role that produced the part.
 
 ## Project folder and task contract

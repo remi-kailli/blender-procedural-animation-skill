@@ -74,6 +74,8 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Compare exposure, saturation, sharpness, grain and temporal stability across shots.
 - Text held across a cut keeps font, size, anchor and band over its whole range unless a transition is intended; inspect the frames just before and after the cut in the encoded file.
 - Do not modify approved materials, lights or look: send a request to the look owner.
+- Photographic finishing layer, applied per frame in this order: lens (slight softness, lateral chromatic aberration growing toward the corners, wide faint bloom of highlights, warm halation around strong highlights, natural vignetting), then grain (stronger in shadows and in blue, slightly larger than a pixel, new seed every frame). It removes the too-clean CG feel but does not fix a material that reads as plastic; fix surfaces first.
+- Grade options, compared on the same frame: print-film emulation (soft highlight shoulder, slightly cool shadows, compressed saturation) reads as the most photographic; local contrast adds surface relief but hardens edges when pushed; matching a reference photo works by transferring colour statistics (mean and spread per channel in a perceptual space, subject pixels only) at about half strength, since full strength shifts hues. Compute the statistics once on a fixed frame and apply the same transform to every frame, or the colour pumps.
 **Output:** consistent composite, traceable color pipeline, edges and temporal behavior checked.
 
 ### 5. Edit and mix the sound
@@ -95,7 +97,7 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Explicitly define audio/video duration, end policy, padding or trim; avoid implicit truncation.
 - Discover the installed encoder's options through its help/documentation; do not invent a command.
 - Run a sample before the full export if cost or compatibility is uncertain.
-- When the file is shared (messaging, web), deliver a light web version next to the master, at the same resolution and duration, under any requested size limit and with its index at the start of the file for progressive playback (for MP4, `+faststart`); verify its size and duration with a probing tool and keep the master intact.
+- When the file is shared (messaging, web), deliver a light web version next to the master, at the same resolution and duration, under any requested size limit and with its index at the start of the file for progressive playback (for MP4, `+faststart`); verify its size and duration with a probing tool and keep the master intact. Film grain is costly to compress: a grainy master can be ten times heavier than its web version; check a still of the web version for blocking and banding.
 **Output:** a real encoded file and a log of the settings used.
 
 ### 7. Play back the delivered file, then hand off

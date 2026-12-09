@@ -85,6 +85,7 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - Check metadata and samples of the exact encoded file, not just its source preview.
 - Check text legibility with its real margins and on-screen duration at delivery size; an enlarged contact sheet validates neither a line shown too briefly nor text touching the edge.
 - To qualify style stability, separate constant-style segments, intended transitions and camera moves; a low mean difference on a freeze proves neither the absence of local flicker nor the stability of the whole film.
+- Before a long final render, require one final-quality control frame per shot after integration: material, light and staging interactions often appear only in the assembled shot.
 - Compare against approved stills and earlier approved versions: differences outside the zones the stage was allowed to change are regressions until explained.
 - For sound: distinguish sync, level/clipping measurements and actual listening.
 - Without listening available, state NOT_OBSERVED; never infer intelligibility from measurements alone. A rise in level around a cue confirms an energy change, not the right musical hit or the absence of an audible click. Give the human reviewer a complete preview with the timecodes to check, and record their answer, instead of piling up excerpts that miss the cuts.
@@ -129,6 +130,7 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - A declared self-review does not become independent through a verbal change of role.
 - Repeating NOT_OBSERVED from stage to stage without naming who will observe it, and when, is a planning defect to report to the pilot.
 - Agents overrate their own look work (PASS on materials that still read waxy or plastic). Judge close-ups at full resolution yourself and give the client a verdict per element: progress made, and what still reads as CG.
+- A fix whose before/after crops of the same frame are identical targets the wrong cause; do not accept it, ask for the cause.
 - A contact sheet (one frame every N plus full-resolution crops) is evidence of composition and defects, not of rhythm; report "real-time playback: NOT_OBSERVED" when only stills were seen.
 
 ## Verification

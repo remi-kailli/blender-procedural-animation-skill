@@ -130,6 +130,13 @@ If no temporal playback or final output was examined, state it explicitly.
 - Do each lookdev step in a new versioned folder (copy of the previous sources, interface proved by a script) so staging plugs in unchanged.
 - A light volume (steam, smoke) that boils is driven by noise evolving too fast; aim for slow evolution and measure on-screen speed (optical flow on the volume rendered alone) before and after.
 
+- A material that reads as plastic or wax: diagnose in this order, one change at a time on a fixed crop next to the same crop of the reference: silhouette and scale, visible repetitions, contacts, roughness and specular response, and only then texture and subsurface. Most of the gain comes from the first steps.
+- Subsurface radii that differ strongly per channel shift the hue of thin parts (edges, drips, rims) toward the channel that scatters least, which reads as wax. Keep the radii nearly equal, carry the tint in the base colour, and keep the subsurface scale below the real thickness of the thinnest parts.
+- Do not set a colour by sampling pixels of a reference photo: a pixel includes the capture lighting and exposure, so the sampled value is shifted (often too red or too pale). Adjust by small offsets judged by eye side by side with the reference.
+- A wet or greasy surface reads from one sharp, well-placed specular highlight, not from a clear coat over the whole object; a uniform coat reads as varnish.
+- A material approved in a close-up must be re-checked in every shot that shows it: a wider lens, another light balance or a staging light can turn a saturated colour pale or shift its hue. If a lighting fix leaves the before/after crop unchanged, the cause is in the material; correct it there for those shots and record the change.
+- Thin organic sheets (leaves, folded layers) read as plastic when built as one smooth continuous sheet: model several separate pieces with a thick pale rib, raised veins, uneven torn or ruffled edges that overhang and fall, then add moderate translucency visible against the light.
+
 ## Verification
 - [ ] Bible ties palette, values, material and detail to criteria from the brief.
 - [ ] Tests isolate variables and declare exposure, lighting and view transform.
