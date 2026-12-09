@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the skill suite. Dates are commit or merge dates.
+All notable changes to the skill suite. Dates are commit or merge dates. Published versions are listed under GitHub Releases.
 
 ## 2026-12-09 — Lessons from a photoreal product film (look, settling, finishing)
 
@@ -19,6 +19,7 @@ All notable changes to the skill suite. Dates are commit or merge dates.
 - `three-d-staging` links to the directing skill (staging = intent, beats, storyboard; directing = measured framing, cuts and speed).
 - Tests: 101 (5 new for `edl_check.py`); `validate_suite.py` covers 10 skills.
 
+## 2026-12-08 — Lessons from a photoreal product commercial
 
 Generic lessons learned while producing a photoreal product commercial (exploded assembly, speed ramps, packshot with 2D titles) with several agents working in parallel.
 
