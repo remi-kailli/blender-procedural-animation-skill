@@ -159,6 +159,25 @@ Key techniques for characters, as applied in the Octet example (the product tech
 
 The pilot runs every production in phases. Only the roles a project needs are activated (no rig for a rigid product, no titles without a brand); each parallel role works in its own folder on a copy of the frozen inputs, and the pilot reviews every delivery before the client sees it.
 
+```mermaid
+flowchart TD
+    A["0 · Intake<br/>brief + references"] -->|"✔ client: references"| B["1 · Form<br/>frozen shapes + scene interface"]
+    B -->|"✔ client: blockout still"| P
+    subgraph P["2 · Production, in parallel"]
+        direction LR
+        C1["Lookdev<br/>look"]
+        C2["Physics<br/>resting contacts"]
+        C3["Directing<br/>cameras, cuts, rhythm"]
+        C4["Titles<br/>if a brand"]
+    end
+    P -->|"✔ client: look stills + animatic"| D["3 · Animation<br/>body and hands for characters"]
+    D --> E["4 · Integration<br/>assembly + automatic checks"]
+    E -->|"✔ client: excerpt or preview"| F["6 · Finishing<br/>final render, grade, titles, sound, encode"]
+    F -->|"✔ client"| G(["Delivery"])
+```
+
+**5 · Independent review** (read-only critic) checks every milestone. A shape change in phase 2 goes back to phase 1, and physics is re-run on the new shapes. For a rigid product, phase 3 is part of the directing script.
+
 | Phase | Roles | Client approval |
 |---|---|---|
 | 0. Intake | Pilot: five essential questions (goal and format, references, image model for references and textures, realism level, validation points) | References = look lock |
@@ -222,48 +241,32 @@ An expert-critic agent grades the preview against the 12 principles, the hand ch
 - places every voice with `adelay` so the lip sync stays frame-accurate;
 - encodes the master in H.264 at CRF 15, plus a light web version.
 
-### 8. The sequence loop and its budgets
+### 8. The character animation loop (phase 3)
 
-For each voice sequence, the pilot orchestrated specialised sub-agents with explicit time budgets. Speed matters: *spending hours on a 5-second shot is a failure*.
+On a character film, phase 3 of the workflow runs once per voice sequence. On Octet it looked like this (cameras came from the directing pass; the final render belongs to finishing):
 
-```text
- voice line + brief
-        │
-        ▼
- ┌──────────────┐      ┌──────────────┐
- │ Poses agent  │      │ Hands agent  │   (in parallel)
- │ golden poses │      │ shapes, wrist│
- │ camera, light│      │ aim, contacts│
- └──────┬───────┘      └──────┬───────┘
-        └─────────┬───────────┘
-                  ▼
-        quick pose review (stills)  ──► NO-GO: fix pose
-                  │ GO
-                  ▼
-           Animator agent  (in-betweens, lip sync, low-quality animated preview)
-                  │
-                  ▼
-           Critic agent    (12 principles, hands, contrast → P1/P2/P3 plan)
-                  │
-                  ▼
-           Finisher agent  (P1 + cheap P2, the ONLY final render, encode)
-                  │
-                  ▼
-           Editor pass     (rhythm across the whole film, final montage)
-```
+| Step | Agent | Output |
+|---|---|---|
+| 1 | Poses ∥ Hands, in parallel | Golden poses in the shot camera · hand shapes, wrist aim, contacts |
+| 2 | Pilot | Quick pose review on stills: GO, or fix the pose |
+| 3 | Animator | In-betweens, lip sync, low-quality animated preview |
+| 4 | Critic | Grade against the 12 principles, hands and contrast; P1/P2/P3 plan |
+| 5 | Fixer | P1 and cheap P2 fixes, new preview |
+
+On a simple character this loop should stay short: on Octet, spending hours on a 5-second sequence was a sign that something was wrong. Photoreal look work is a different story and is budgeted in the look phase.
 
 Budgets used for Octet (each brief sets its own):
 
 | Stage | Budget |
 |---|---|
 | Preparation (voice, visemes, end pose of previous sequence, brief) | ~5 min |
-| Golden poses + camera + light ‖ Hands | ~20 min |
+| Golden poses ‖ Hands | ~20 min |
 | Pose review on stills | ~3 min |
 | Animation + preview | ~20–25 min |
 | Critique | ~4–6 min |
-| Fixes + final render + encode | ~25–40 min |
+| Fixes, then final render + encode (Octet) | ~25–40 min |
 
-Lessons that shaped this design:
+Lessons that shaped this loop:
 - **Sub-agents are slow when they over-verify.** Full-film probes, 100-frame previews and repeated rebuilds dominated the run time. The "fast method" limits previews to a few key frames, probes only the frames that changed, and caps iteration rounds.
 - **Hands need a specialist.** Generalist agents repeatedly produced upside-down hands, thumbs sticking up like horns, fingers vanishing into sleeves, and 166° wrist flips in a single frame. A dedicated hands agent with a single hand convention and a wrist-aim solver fixed this class of bug for the whole film.
 - **Critique on stills before animating.** It catches reach problems (arms too short to reach the mouth) when they are still cheap to fix.
