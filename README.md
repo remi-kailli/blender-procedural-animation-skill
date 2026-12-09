@@ -5,11 +5,16 @@
 Give it a brief and references (and a voice line for a character). A small team of agents freezes the shapes, then works in parallel on the look, the physics, the directing and the titles, before integrating, reviewing and delivering the film. Two productions made with the suite so far: a toy-like character short, and a photoreal product commercial.
 
 <p align="center">
+  <img src="media/octet_preview.gif" alt="Octet, the Kailli assistant: 15 s character short produced with this suite" width="600">
+</p>
+
+<p align="center"><b><a href="media/octet_final.mp4">▶ Watch the Octet character short (15 s, 1080p, French voice)</a></b></p>
+
+<p align="center">
   <img src="media/maison_braise_preview.gif" alt="Maison Braise: 17.5 s photoreal burger commercial produced with this suite" width="600">
 </p>
 
-<p align="center"><b><a href="media/maison_braise_ad.mp4">▶ Watch the Maison Braise commercial (17.5 s, 1080p, English voice-over)</a></b><br>
-<a href="media/octet_final.mp4">▶ Watch the Octet character short (15 s, 1080p, French voice)</a></p>
+<p align="center"><b><a href="media/maison_braise_ad.mp4">▶ Watch the Maison Braise commercial (17.5 s, 1080p, English voice-over)</a></b></p>
 
 ---
 
