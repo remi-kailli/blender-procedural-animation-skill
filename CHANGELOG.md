@@ -2,6 +2,11 @@
 
 All notable changes to the skill suite. Dates are commit or merge dates. Published versions are listed under GitHub Releases.
 
+## 2026-12-09 — README: second showcase and current workflow
+
+- README presents the suite for both character shorts and photoreal product films, with the **Maison Braise** commercial (fictional brand, 17.5 s, English voice-over): preview GIF, video, key frames, production figures and the lessons it taught.
+- New section **The agent workflow** (phases 0–6 and approvals); the Octet pipeline is now its character example. Skill table, limitations (characters / photoreal products / both), tool list (directing scripts, leak detection), test count, install prompt, layout, versions and licence updated.
+
 ## 2026-12-09 — Lessons from a photoreal product film (look, settling, finishing)
 
 - `three-d-lookdev`: plastic/wax diagnosis order on a fixed crop beside the reference; nearly equal subsurface radii (per-channel radii shift thin parts toward wax); never set a colour from reference-photo pixels; wet look from one sharp highlight, not a coat; re-check close-up materials in every shot; thin organic sheets as several separate pieces with ribs, veins and overhanging edges.

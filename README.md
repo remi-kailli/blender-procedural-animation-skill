@@ -1,29 +1,32 @@
 # Blender Procedural Animation Skill
 
-**An agent skill that lets an LLM agent direct, build, animate, review and deliver short 3D animated films in Blender, entirely through Python: no GUI, no keyframing by hand.**
+**Agent skills that let an LLM agent direct, build, animate, review and deliver short 3D films in Blender, entirely through Python: no GUI, no keyframing by hand.**
 
-Feed it a character reference and a voice line; a small team of agents produces the poses, the animation, the camera work, the lip sync, the critique and the final edit.
+Give it a brief and references (and a voice line for a character). A small team of agents freezes the shapes, then works in parallel on the look, the physics, the directing and the titles, before integrating, reviewing and delivering the film. Two productions made with the suite so far: a toy-like character short, and a photoreal product commercial.
 
 <p align="center">
-  <img src="media/octet_preview.gif" alt="Octet, the Kailli assistant: 15 s short produced with this skill" width="640">
+  <img src="media/maison_braise_preview.gif" alt="Maison Braise: 17.5 s photoreal burger commercial produced with this suite" width="600">
 </p>
 
-<p align="center"><b><a href="media/octet_final.mp4">▶ Watch the full 15-second film (MP4, 1080p, with sound)</a></b></p>
+<p align="center"><b><a href="media/maison_braise_ad.mp4">▶ Watch the Maison Braise commercial (17.5 s, 1080p, English voice-over)</a></b><br>
+<a href="media/octet_final.mp4">▶ Watch the Octet character short (15 s, 1080p, French voice)</a></p>
 
 ---
 
 ## Contents
 
 - [What it is](#what-it-is)
+- [Results: the Maison Braise commercial](#results-the-maison-braise-commercial)
 - [Results: the Octet film](#results-the-octet-film)
 - [How it works](#how-it-works)
-- [Production workflow, step by step](#production-workflow-step-by-step)
-- [The multi-agent pipeline](#the-multi-agent-pipeline)
+- [The agent workflow](#the-agent-workflow)
+- [Example: the Octet production, step by step](#example-the-octet-production-step-by-step)
 - [Quality bar: golden poses and the 12 principles](#quality-bar-golden-poses-and-the-12-principles)
 - [Limitations](#limitations)
 - [Visual quality contract, gates and checks](#visual-quality-contract-gates-and-checks)
 - [Installation](#installation)
 - [Repository layout](#repository-layout)
+- [Versions](#versions)
 - [License](#license)
 
 ---
@@ -34,20 +37,64 @@ This repository holds a family of **agent skills**: Markdown playbooks (`SKILL.m
 
 | Skill | Role |
 |---|---|
-| [`procedural-blender-animation`](skills/procedural-blender-animation) | **Pilot.** The production frame: brief, visual quality contract, stages and gates, effects and mechanical motion, delegation contract, fast iteration method. |
-| [`three-d-modeling`](skills/three-d-modeling) | Building meshes from references: proportions, silhouette, likeness matching, sets and props with real construction detail. |
+| [`procedural-blender-animation`](skills/procedural-blender-animation) | **Pilot.** The production frame: five-question intake, brief, visual quality contract, the agent workflow and its approval gates, effects, physics settling and mechanical motion, delegation contract, fast iteration method. |
+| [`three-d-modeling`](skills/three-d-modeling) | Building meshes from references: proportions, silhouette, likeness matching, sets, props and products with real construction detail and a frozen part interface. |
 | [`three-d-rigging`](skills/three-d-rigging) | Rigs and controls, built and validated procedurally. |
 | [`three-d-body-animation`](skills/three-d-body-animation) | Body acting: golden poses, weight, timing, overlap, locomotion. |
 | [`three-d-hands-contacts`](skills/three-d-hands-contacts) | Hands, grips and surface contacts: orientation, finger visibility, contact audit. |
-| [`three-d-staging`](skills/three-d-staging) | Story beats, staging, cameras and cutting. |
+| [`three-d-staging`](skills/three-d-staging) | Intent, story beats, storyboard, cameras and cutting; product-commercial grammar. |
 | [`three-d-mise-en-scene`](skills/three-d-mise-en-scene) | Measured directing for the whole film: framing, cuts, speed ramps and retiming, each with a named effect; animatic, re-applicable staging script and shared timeline. Variants and blind tests on request. |
-| [`three-d-lookdev`](skills/three-d-lookdev) | Materials, lighting, contrast and the render look. |
-| [`three-d-quality-review`](skills/three-d-quality-review) | Evidence-based review: inspect, measure, gate. |
-| [`three-d-finishing`](skills/three-d-finishing) | Edit, sound mix, encode and delivery. |
+| [`three-d-lookdev`](skills/three-d-lookdev) | Materials, lighting, contrast and the render look, from stylised to photoreal (photographic textures, anti-plastic diagnosis, light linking). |
+| [`three-d-quality-review`](skills/three-d-quality-review) | Independent, evidence-based review: inspect, measure, gate, per-element verdicts. |
+| [`three-d-finishing`](skills/three-d-finishing) | Edit, titles over 3D, photographic finishing layer and grade, sound mix, encode and delivery. |
 
-The skills are **project-agnostic**: they hold the method (stages, gates, questions to answer, evidence to collect) and contain no character, palette, pose, timing value or tolerance from the Octet film. The pilot even ships a validator (`scripts/validate_suite.py`) that flags project names or personal paths leaking into the skills. The Octet project in [`examples/octet`](examples/octet) shows what the method produces in practice.
+The skills are **project-agnostic**: they hold the method (stages, gates, questions to answer, evidence to collect) and contain no character, product, palette, pose, timing value or tolerance from the example films. The pilot even ships a validator (`scripts/validate_suite.py`) that flags project names or personal paths leaking into the skills. The two films below show what the method produces in practice; the Octet production code is in [`examples/octet`](examples/octet).
 
 ---
+
+## Results: the Maison Braise commercial
+
+**Maison Braise** is a fictional luxury burger brand, invented for this test. The brief: a short, mouth-watering, photoreal ad where the burger flies apart layer by layer, then stacks back together, ending on a titled packshot. Everything on screen is rendered in Blender Cycles; there is no generative image or video pass on the film.
+
+<table>
+<tr>
+<td><img src="media/frames_maison_braise/1.jpg" width="240"></td>
+<td><img src="media/frames_maison_braise/2.jpg" width="240"></td>
+<td><img src="media/frames_maison_braise/3.jpg" width="240"></td>
+<td><img src="media/frames_maison_braise/4.jpg" width="240"></td>
+</tr>
+<tr>
+<td><img src="media/frames_maison_braise/5.jpg" width="240"></td>
+<td><img src="media/frames_maison_braise/6.jpg" width="240"></td>
+<td><img src="media/frames_maison_braise/7.jpg" width="240"></td>
+<td><img src="media/frames_maison_braise/8.jpg" width="240"></td>
+</tr>
+</table>
+
+How it was made:
+- **Procedural product.** Every layer (buns, patties, melted cheese, lettuce leaves, tomato, onion, bacon) is a separate object built by script, with photographic textures layered over procedural relief and a frozen interface (names, rest positions, camera rig, lights) so the other roles can work in parallel.
+- **Physics only for the rest pose.** The layers are settled on each other once (no floating, no interpenetration) and frozen; the burst and the re-stack are keyframed so they stay directable.
+- **One directing pass** for the whole film (macro inserts, speed ramps, the impact of the top bun, a continuous pull-back to the packshot), delivered as a script re-applied to every new version of the look.
+- **Look iterations on stills**, one change at a time beside the reference, then a final-quality control frame per shot before the long render.
+- **Finishing:** a per-frame film-print grade and lens/grain layer, 2D titles placed in a zone measured on the render, master and web encodes.
+
+**Production figures** (Blender 5.3, Cycles, 1920×1080, 24 fps, one RTX 3070 8 GB):
+
+| | |
+|---|---|
+| Film | 17.5 s, 420 frames, 8 shots plus a packshot |
+| Render time | ~20 s per frame, ~2 h 10 for the final film |
+| Contact check | 261 animated frames, 0 interpenetration between layers |
+| Web delivery | 12 MB (H.264, from a 163 MB master) |
+
+What this production taught the skills (all now written generically in them):
+- **Shape, scale and contacts before textures.** Most of the "plastic" look came from geometry (one smooth lettuce sheet, layers floating or intersecting), not from the materials.
+- **Near-equal subsurface radii.** Very different per-channel radii shift thin edges toward wax; the tint belongs in the base colour.
+- **Never pick a colour from photo pixels**: they include the photographer's light. Small offsets judged by eye beside the reference work better.
+- **A full physics simulation of a detailed stack diverges.** A stiff proxy cloth plus a ray-cast fallback converges; then freeze the result and check contacts on every vertex.
+- **Re-check approved materials in every shot.** A close-up look can turn pale in a wide shot or be re-lit flat by a staging light.
+- **Agents overrate their own look work**: the pilot judges full-resolution crops itself, element by element.
+- **Filters do not fix a material.** Grain, lens effects and grading make the image feel photographed, but a fake surface stays fake.
 
 ## Results: the Octet film
 
@@ -90,7 +137,7 @@ The skills are **project-agnostic**: they hold the method (stages, gates, questi
 
 Everything is **code**. Each asset, pose and camera move is a Python script run by Blender in background mode (`blender -b --factory-startup -P robot.py`). The agent never clicks in a UI; it writes code, renders, **looks at the renders with its own vision**, measures, and iterates.
 
-Key techniques, as applied in the Octet example. The skills describe the *method* generically; the concrete choices below (SDF blends, Rhubarb, warm/cool palette, tolerances) were decisions of this project, not rules of the skill.
+Key techniques for characters, as applied in the Octet example (the product techniques are summarised above). The skills describe the *method* generically; the concrete choices below (SDF blends, Rhubarb, warm/cool palette, tolerances) were decisions of this project, not rules of the skill.
 
 - **Procedural modelling from references.** The character is built from simple primitives, SDF-style blends and remeshes, sized from measurements taken on a turnaround image (for example "robot is 0.86 units tall, measured in px on the front view").
 - **Pose-to-pose animation in data.** Golden poses are quaternion targets per joint. In-betweens come from eased interpolation plus damped springs for overlap (elbow +2 frames, wrist +4, antenna, body), baked to F-curves with NumPy.
@@ -103,7 +150,27 @@ Key techniques, as applied in the Octet example. The skills describe the *method
 
 ---
 
-## Production workflow, step by step
+## The agent workflow
+
+The pilot runs every production in phases. Only the roles a project needs are activated (no rig for a rigid product, no titles without a brand); each parallel role works in its own folder on a copy of the frozen inputs, and the pilot reviews every delivery before the client sees it.
+
+| Phase | Roles | Client approval |
+|---|---|---|
+| 0. Intake | Pilot: five essential questions (goal and format, references, image model for references and textures, realism level, validation points) | References = look lock |
+| 1. Form | Modeling (+ rigging for characters): **frozen shapes** and a frozen scene interface checked by a script | Clay or blockout still |
+| 2. Production, in parallel | **Lookdev** · **Physics** (settle resting contacts) · **Directing** (one pass for the whole film: cameras, cuts, rhythm, animatic, re-applicable staging script) · **Titles** when there is a brand | Look stills · animatic |
+| 3. Animation | Body and hands for characters; part of the staging script for objects | — |
+| 4. Integration | Pilot: settled shapes + look + staging, then interpenetration, framing, focus and cost checks | Short excerpt or full preview |
+| 5. Review | Independent critic, read-only, at every milestone | — |
+| 6. Finishing | Final render, grade, titles, sound, encode, delivery | Delivery |
+
+A shape change goes back to phase 1 and physics is re-run; the staging script is re-applied to the latest approved look, so lookdev can keep improving until integration. Details: [`agent-contract.md`](skills/procedural-blender-animation/references/agent-contract.md) § Agent workflow.
+
+---
+
+## Example: the Octet production, step by step
+
+The character variant of the workflow, as run on Octet.
 
 ### 1. Character reference (image generation)
 
@@ -150,11 +217,9 @@ An expert-critic agent grades the preview against the 12 principles, the hand ch
 - places every voice with `adelay` so the lip sync stays frame-accurate;
 - encodes the master in H.264 at CRF 15, plus a light web version.
 
----
+### 8. The sequence loop and its budgets
 
-## The multi-agent pipeline
-
-The pilot skill orchestrates specialised sub-agents with explicit time budgets. Speed matters: *spending hours on a 5-second shot is a failure*.
+For each voice sequence, the pilot orchestrated specialised sub-agents with explicit time budgets. Speed matters: *spending hours on a 5-second shot is a failure*.
 
 ```text
  voice line + brief
@@ -238,12 +303,23 @@ These values suit a small, bouncy toy robot at 24 fps; another character or styl
 
 Be honest about what this is and is not.
 
+**Characters**
+
 - **Simple shapes only.** The method shines on stylised, toy-like characters built from rounded primitives: robots, mascots, vinyl or clay figures. Realistic humans, detailed anatomy, faces with skin deformation, hair, cloth or fur are out of reach of a purely procedural build.
 - **Rigid hands.** Hands are rigid meshes (open, pointing, fist, relaxed), swapped on fast frames, not articulated finger rigs. That is enough for a mascot, not for nuanced hand acting.
 - **Screen face.** Expressions and lip sync are easy because the face is an LED screen of 2D shapes. A sculpted mouth would need a real facial rig.
 - **Short arms, limited reach.** The poses are constrained by the character's proportions. The solver can prove that a pose is impossible (for example a hand in front of the mouth), but it cannot invent a better anatomy.
 - **Time and compute.** About 1–1.5 h of agent time per 5 s sequence, plus GPU renders (~15 min per sequence on an RTX 3070). This is not real-time and not "one prompt → film".
-- **A human director is still needed.** The best fixes in this project came from the director's notes: "high-angle shot, not low-angle", "the hand doesn't touch the mug", "the background is too close to the robot's colours", "too many light effects". The agents execute and self-critique well, but taste and intent come from a human.
+
+**Photoreal products**
+- **Still CG in macro.** Organic materials (leaves, melted cheese) improve a lot with photographic textures and careful shapes, but in extreme close-up they can still read as CG; a specialised CG artist would go further.
+- **Many look iterations.** Photorealism took several rounds of stills and long agent runs; budget days, not hours, and approve look stills before animating.
+- **Physics is for rest poses.** Full simulations of detailed stacks are unstable; the suite settles and freezes, and keyframes the motion.
+- **Render cost.** ~20 s per 1080p frame on one 8 GB GPU; a 17.5 s film is a few hours of rendering per full pass.
+- **Known residual defects are reported, not hidden.** The automatic checks still flag a few frames where an element touches the frame edge and some focus misses in exploded shots of the delivered ad.
+
+**Both**
+- **A human director is still needed.** The best fixes came from the director's notes (on Octet: "high-angle shot, not low-angle", "the hand doesn't touch the mug", "the background is too close to the robot's colours", "too many light effects"; on the ad: "one single continuous slice of cheese", "no cut, a continuous pull-back"). Appetite appeal and rhythm are judged by a human. The agents execute and self-critique well, but taste and intent come from a human.
 - **Vision is a weak judge of motion.** Agents check stills and contact sheets. Subtle timing problems (a pop, a 1-frame flip hidden by motion blur) can slip through, which is why numerical probes such as rotation per frame and contact distance back up the eyes.
 - **Brittle example code.** The Octet scripts are a real production log: they work, but they are tuned to that character, set and Blender 5.3. Read them as worked examples, not as a library.
 
@@ -262,9 +338,11 @@ Small tools enforce the parts a machine can check. None of them judges how a fil
 | `vehicle_motion_audit.py` | sampled rolling, slip, steering, acceleration spikes, spoke strobing | Python 3 |
 | `blender_scene_audit.py` | a .blend's delivery facts without running its scripts: missing/external files of every tracked class, packing, scripts, Python drivers on any datablock, cache bake state, frame range, fps, stored resolution, large unmodified boxes in camera; UNVERIFIED (not PASS) when a fact cannot be observed | Blender, headless, no render |
 | `blender_recipe_check.py` | the Blender API recipes the skills cite still behave as documented on your version | Blender, headless, no render |
-| `validate_suite.py` | skill files, frontmatter, links, orphan documents, Python syntax | Python 3 |
+| `validate_suite.py` | skill files, frontmatter, links, orphan documents, Python syntax, leaks of project names or personal paths | Python 3 |
 
-Run the repository tests (standard library only; the Blender micro-fixture runs only when `BLENDER_EXECUTABLE` points to a Blender binary):
+The directing skill adds `edl_check.py` (cut list rules, render map, shared timeline export), `measure_video.py` (framing, motion and black-frame measures on a video) and `blind_pack.py` (optional blind comparison of versions), in `skills/three-d-mise-en-scene/scripts/`.
+
+Run the repository tests (101 tests, standard library only; the Blender micro-fixture runs only when `BLENDER_EXECUTABLE` points to a Blender binary):
 
 ```bash
 cd tests
@@ -285,7 +363,7 @@ BLENDER_EXECUTABLE="/path/to/blender" python -m unittest test_blender_fixtures -
    cp -r skills/* ~/.claude/skills/
    ```
    Using Claude Code, Codex or another agent? The skills name Hermes tools (`terminal`, `skill_view`, `vision_analyze`…). See **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)** for the equivalent of each tool.
-3. Ask your agent something like: *"Here is a character sheet and a voice line, make a 5-second Blender animation of this character saying it."* The pilot skill `procedural-blender-animation` takes it from there.
+3. Ask your agent something like: *"Here is a character sheet and a voice line, make a 5-second Blender animation of this character saying it."* or *"Make a short photoreal product ad in Blender where this burger explodes into its layers and reassembles."* The pilot skill `procedural-blender-animation` asks a few intake questions and takes it from there.
 
 A vision-capable model is strongly recommended: the whole loop relies on the agent looking at its own renders.
 
@@ -296,7 +374,7 @@ A vision-capable model is strongly recommended: the whole loop relies on the age
 ```text
 skills/                       the agent skills (load these)
   procedural-blender-animation/   pilot: workflow, quality gates, delegation contract
-  three-d-*/                      specialist skills (modelling, rigging, body, hands, staging, directing, lookdev, review, finishing)
+  three-d-*/                      craft skills (modeling, rigging, body, hands, staging, directing, lookdev, review, finishing)
 tests/                        stdlib tests: suite structure, doc/tool consistency, contract/manifest/vehicle tools, Blender micro-fixture
 examples/octet/               the Octet production code (worked example)
   src/                          robot.py (model + set), acting_seq1-4.py, anim.py, hands.py, rend.py, post.py...
@@ -304,10 +382,16 @@ examples/octet/               the Octet production code (worked example)
   build/                        end poses used to chain sequences
 docs/COMPATIBILITY.md         Hermes tool names → Claude Code / other agents
 CHANGELOG.md                  dated summary of what changed in the suite
-media/                        final film, preview GIF, key frames, the 2D references, decor contrast test
+media/                        both films, preview GIFs, key frames, Octet's 2D references, decor contrast test
 ```
 
 See [`examples/octet/README.md`](examples/octet/README.md) for how the example scripts fit together.
+
+---
+
+## Versions
+
+Published versions and their notes are under [GitHub Releases](https://github.com/remi-kailli/blender-procedural-animation-skill/releases); the dated history of every change is in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -318,6 +402,7 @@ The **code and skills** (everything under `skills/` and `examples/`, plus the do
 The **graphic and brand assets are not covered by the MIT license**. They belong to Rémi Carbonne / [Kailli](https://kail.li/en), all rights reserved:
 - the Octet character (design, name, character sheets, turnaround and reference images in `media/references/`);
 - the Kailli name and logo;
+- the Maison Braise brand (fictional), its logo, titles and the commercial;
 - the films, renders and frames in `media/`;
 - the voice recordings.
 
