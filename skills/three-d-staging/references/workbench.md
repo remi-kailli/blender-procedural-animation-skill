@@ -73,16 +73,16 @@ Output: short list of fixes ranked by effect on comprehension, then cost.
 - A shot opening on an empty set before the subject enters reads as dead time; check the first frames too.
 
 ## Product commercial grammar
-- Structure that works: macro opening in the dark → whole product → slow-motion separation on the most desirable detail → readable overview → reassembly with an impact → end shot of at least 3 s with a reserved empty zone for titles.
-- Dynamism comes from speed ramps (real time → strong slow motion on the key detail → back to real time just before the impact), motion-control-style camera moves that accelerate fast and brake long and clean, a camera that travels with falling parts, sequential bottom-to-top assembly with micro-rebounds, particles at the launch and a rack focus. Study real commercials of the genre and name each borrowed device with its effect.
+- Structure: choose the event that reveals the product's value (use, reaction, light, assembly, comparison) and derive order, shot sizes and hold times from it. No fixed sequence is a default. The end shot reserves an empty zone for titles, and its duration comes from the measured reading time.
+- Dynamism can come from a speed ramp around the key moment, camera moves that accelerate fast and brake long and clean, a camera that travels with the action, or a rack focus. Use a device for a named effect, not all of them by default. Study real commercials of the genre and name each borrowed device with its effect.
 - Integrate a speed ramp frame by frame (source time += rate at the half frame) and keep source time continuous across cuts, otherwise motion blur smears at the cut.
 - Continuous pull-back from an insert to the whole subject: interpolate the log of the framed height with a monotonic cubic and derive distance = height × focal / sensor height; dolly and zoom then read uniform, without overshoot.
 - Macro focus: cast toward the subject layers only (others ignored), or take the nearest hit of a small ray bundle for the front face, then smooth over a few neighbouring frames. A single central ray jumps between recessed and protruding parts.
 - "Light sweeping in the dark" opening: a glossy-only strip makes the travelling reflection and a soft spot the moving pool, both placed per frame relative to the camera target and linked to the subject; turn the main key fully off (a compressive view transform relights everything from a small fraction).
-- A tall exploded object in a horizontal frame: a crane move along the parts, each filling a good share of the width, reads better than a static wide shot where the stack occupies a sliver of the image.
-- Parts that brush past the camera: keep the exploded subject visible behind them, since isolated on black they lose scale and look like plastic. Bend and twist them if the material is flexible, check collisions and camera distance along the whole path, and prefer one readable pass to two very brief ones.
+- A tall subject in a horizontal frame (tower, bottle, exploded view): a crane move along it, each part filling a good share of the width, reads better than a static wide shot where it occupies a sliver of the image.
+- Parts that brush past the camera: keep the main subject visible behind them, since isolated parts lose their scale. Bend and twist them if the material is flexible, check collisions and camera distance along the whole path, and prefer one readable pass to two very brief ones.
 - Two views of the whole subject in a row (sweep, then closing shot): merge them into one move that brakes and ends on the closing frame; the cut brings no information.
-- Successive landings (one, two, three): space the contacts evenly with several frames between them and a small damped camera shake on each. Simply speeding up the original action packs the last contacts together and they can no longer be counted.
+- Successive beats of the same kind (contacts, fits, steps): space them evenly with several frames between them. Simply speeding up the original action packs the last ones together and they can no longer be counted.
 
 ## Cinematic pass on a storyboard or animatic
 Run it on the current panels or cut, before any costly render; record results in `three-d-quality-review/templates/artistic-review.md`.

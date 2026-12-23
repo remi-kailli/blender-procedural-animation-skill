@@ -9,7 +9,7 @@ This file is the **decision and proof** guide: whether to simulate, what makes a
 | Passive response to a force: cloth, ribbons, paper, foliage in wind, falling or colliding objects, debris | simulate (cloth, rigid body, particles) | the motion must be exactly art-directed, or the element is tiny on screen; test it in motion against a reference |
 | Gas: smoke, steam, fire, explosion fireball | simulate a gas domain, sized to the shot | a distant or brief element; stylised art direction; a light steam wisp built as an animated volume |
 | Liquid: pouring, splashing, waves | simulate if the liquid is a subject | spray and droplets as ballistic particles; surface ripples as displacement |
-| A fall that touches something else on screen | simulate, timed from the wanted impact frame | many tiny pieces: ballistic motion anchored on an approved rest pose |
+| A fall whose body and contact the viewer can follow | simulate, timed from the wanted impact frame | many small bodies (rain, gravel, confetti): statistical or ballistic motion, impacts where visible |
 | Shapes born from a flow, fold, growth, tear or crush | simulate from the first version, even if still on screen | seen from afar: scan, sculpt or procedural relief |
 | Machines, vehicles, objects on known paths | deterministic integration (`references/mechanical-motion.md`) | — |
 Hand-made waves, sine noise or uniform scaling on something that should react to a force read as rigid and fake. A stylised effect is valid when the brief asks for it and the still and micro clip are approved in that style.

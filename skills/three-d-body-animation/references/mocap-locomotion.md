@@ -89,9 +89,9 @@ Keep the **relations**, adapt the **amplitudes** and the **mechanism**:
 Clearly more alive than a procedural plan: timing, weight, counter-rotations and arm paths come from real motion.
 - Positions × k = target leg / source leg, each point relative to its own rest; body rotations = mix of
   pelvis/chest; arms = 3D directions of the upper arm and forearm (raised arms included).
-- **Small character, big head**: at leg scale, bob and flight become invisible. Amplify
+- **Short legs or large head, stylised brief only**: at leg scale, bob and flight become invisible. Amplify
   `vbody` (deviation from the neutral height, e.g. ×2-3.5) and `vair` (height in flight, e.g. ×2-3), add `squash`/`stretch`.
-- **Big head**: if it keeps the human stabilisation (head nearly vertical), the body lean disappears in the
+- **Large head, stylised brief only**: if it keeps the human stabilisation (head nearly vertical), the body lean disappears in the
   frame. Raise `head_follow` (~0.9, the head follows the body) and lower `head` (~0.3, only part of the stabilisation).
 - **Short arms / big head**: `arm_out_min` (never toward the body) and `arm_up_out` (the higher the arm, the more
   it moves outward) keep the arms out of the belly or head.

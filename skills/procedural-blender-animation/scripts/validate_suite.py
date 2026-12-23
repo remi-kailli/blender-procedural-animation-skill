@@ -6,7 +6,7 @@ without ambiguity in the suite's Markdown (`<skill>/<path>`, `<path>` inside its
 own skill, a resolving Markdown link, or a bare name unique in its scope);
 otherwise it is reported as an orphan. A generic name such as workbench.md
 cited by another skill does not count. Only Python stdlib is required.
-No file may be named after a subject, the first author's name may appear only in
+Names given with --forbid may appear in no text and no file name, the first author's name may appear only in
 the author field, and the pilot SKILL.md has a word limit.
 SKILL.md YAML is checked by required fields and simple scalar patterns;
 creation-time skill validation handles YAML parsing.
@@ -28,8 +28,7 @@ NAMES = (
 )
 PERSONAL_PATH = re.compile(r'[A-Za-z]:[/\\]Users[/\\]|/home/[a-z]', re.IGNORECASE)
 # Names of past projects, characters, brands and clients: supplied with --forbid, never stored here.
-# The suite must serve any subject: no file named after one, no personal name outside the author field.
-SUBJECT_FILE = re.compile(r'food|drink|kitchen|car|robot|animal|bird|flower|house|perfume|watch', re.IGNORECASE)
+# No personal name outside the author field.
 PILOT = 'procedural-blender-animation'
 PILOT_MAX_WORDS = 2600
 LOCAL_LINK = re.compile(r'`((?:references|templates|scripts|assets)/[^`\s]+\.(?:md|py|json|yaml|sh))[`\s]')
@@ -97,8 +96,8 @@ def inspect_skill(name, folder, folders, forbidden=None):
                 problems.append(f'{rel}: personal path {hit.group(0)!r}')
             if personal and personal.search(content):
                 problems.append(f'{rel}: personal name outside the author field')
-        if any(SUBJECT_FILE.fullmatch(w) for w in re.split(r'[^A-Za-z]+', p.stem)):
-            problems.append(f'{rel}: file named after a subject; name it after a property or a method')
+        if forbidden and forbidden.search(p.stem):
+            problems.append(f'{rel}: file named after a project or subject; name it after a property or a method')
         if p.suffix == '.py':
             try:
                 ast.parse(content, filename=str(p))

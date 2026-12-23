@@ -116,12 +116,12 @@ Without a consumer, declare compatibility as not observed, not guaranteed.
 - Fixed normals do not repair an inadequate silhouette.
 - A full retopology can be unnecessary for a rigid asset or a still output.
 - A simplified variant must be judged in its use, not just by its reduction ratio.
-- A successful outline overlay does not prove a face's likeness: interior relief (eye sockets, brow ridge, muzzle) only shows up with projected landmarks or compared crops.
+- A successful outline overlay does not prove a face's likeness: interior relief (eye sockets, brow, nose or snout) only shows up with projected landmarks or compared crops.
 - Facial features built as rigid pieces placed on the head stick out of the face; carve or sculpt them into the head volume.
 - A facade or prop made of one bevelled box with a busy texture reads as a greybox: openings, reveals, trims and contact shadows must exist in geometry where the camera resolves them (check with a clay render).
 - Low-poly is a style or a labelled proxy, never the silent default of a high-fidelity order.
 - A boolean or generator re-evaluated on every frame makes animation slow and can change between frames: bake it before motion and compare geometry counts and bounds before and after.
-- A perfectly regular shape reads as CG at once (round slice, identical rings, flat puck). Break perfection where the camera resolves it: irregular contours, varying thickness, slanted cuts, asymmetry, distinct variants of a repeated piece, real relief (lumps, crevices, cells) rather than bump alone.
+- A perfectly regular shape reads as CG at once (perfect circles, identical copies, uniform thickness). Break perfection where the camera resolves it: irregular contours, varying thickness, asymmetry, distinct variants of a repeated piece, real relief (lumps, crevices, cells) rather than bump alone.
 - A melting, sagging or draped material (molten layer, sheet, cloth at rest) is simulated from the first shape (`references/workbench.md` §9) or, failing that, built as one continuous mesh: drips and edges are grown from the same grid, then thickened. Pieces stuck on top of a base sheet read as patched.
 - Drape a surface on its support by ray casting with a small minimum clearance, otherwise the support's relief pierces it.
 - Never put Subdivision Surface on a surface of revolution that converges to a high-valence pole: evaluation can take minutes per object and the render looks frozen. Raise the revolution resolution instead; find the culprit by timing evaluation object by object on the depsgraph.

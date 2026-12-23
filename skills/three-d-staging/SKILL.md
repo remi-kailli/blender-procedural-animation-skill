@@ -71,7 +71,7 @@ Plan where the eye enters and exits, not just the beauty of a panel.
 Set framing, height, distance and perspective according to the intended reading.
 Distinguish camera move from perspective change; compare with a constant subject.
 Check depth, occlusion, apparent scale and room for the upcoming action.
-Measure the subject's share of the frame over the whole duration and set a minimum for shots meant to create desire: a tall thin exploded view in a wide frame shrinks the subject when it should seduce. Reduce gaps, tighten, or let a secondary part leave the frame rather than pulling back to show everything.
+Measure the subject's share of the frame over the whole duration and set a minimum for shots meant to create desire: a tall thin subject in a wide frame shrinks the subject when it should seduce. Reduce gaps, tighten, or let a secondary part leave the frame rather than pulling back to show everything.
 Motivate each move: reveal, follow, compare or redirect attention.
 Vary shot size, angle and movement only when the beat changes; repeating the same framing flattens the tempo, and change without motivation reads as restless.
 Avoid moving a body to compensate for a camera decision without its owner's agreement.

@@ -35,7 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('videos', nargs='+'); ap.add_argument('--out', required=True); ap.add_argument('--key', required=True)
     ap.add_argument('--judges', type=int, default=4); ap.add_argument('--seed', type=int)
-    ap.add_argument('--width', type=int, default=540); ap.add_argument('--height', type=int, default=960)
+    ap.add_argument('--width', type=int, help='default: size of the first video'); ap.add_argument('--height', type=int)
     ap.add_argument('--fps', type=float, default=24); ap.add_argument('--crf', type=int, default=18)
     ap.add_argument('--lufs', type=float, default=-16.0); ap.add_argument('--kit-fps', type=float, default=0)
     ap.add_argument('--python', default=sys.executable)
@@ -44,6 +44,10 @@ def main():
     if os.path.commonpath([out, key]) == out:
         sys.exit('refusing: --key must live outside --out (judges must not see it)')
     os.makedirs(out, exist_ok=True); os.makedirs(os.path.dirname(key), exist_ok=True)
+    if not (a.width and a.height):
+        size = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', a.videos[0]],
+                              capture_output=True, text=True, check=True).stdout.strip().split(',')
+        a.width, a.height = (int(v) // 2 * 2 for v in size[:2])
     rnd = random.Random(a.seed)
     codes = set()
     while len(codes) < len(a.videos):
@@ -52,7 +56,8 @@ def main():
     mapping = {}
     for code, v in zip(codes, a.videos):
         dst = os.path.join(out, f'{code}.mp4')
-        vf = f"scale={a.width}:{a.height}:flags=lanczos,fps={a.fps:g},format=yuv420p"
+        vf = (f"scale={a.width}:{a.height}:force_original_aspect_ratio=decrease:flags=lanczos,"
+              f"pad={a.width}:{a.height}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={a.fps:g},format=yuv420p")
         cmd = ['ffmpeg', '-v', 'error', '-y', '-i', v, '-map', '0:v:0', '-map', '0:a:0?', '-vf', vf,
                '-c:v', 'libx264', '-preset', 'slow', '-crf', str(a.crf), '-af', f'loudnorm=I={a.lufs}:TP=-1.5:LRA=11',
                '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-map_metadata', '-1', '-map_chapters', '-1',

@@ -86,10 +86,10 @@ Only on client request. Audit the existing cut first (`references/audit-protocol
 
 ## Pitfalls
 - A camera move, a fast cut or a slow motion without a named effect is a penalty, not a gain.
-- A slow, very tight action shot lets the viewer inspect every CG defect. For an object or spectacle film, plan short shots that move from first to last frame, few extreme close-ups, and slow motion only on the moments of pleasure (`references/blender-recipes.md` §9). Speed hides nothing in the held final shot: put lookdev and effects there.
-- A subject that splits, bursts or reassembles: measure its share of the frame in every shot. Widening to hold the whole stack shrinks it to a thin column in empty space; tighten the gaps, follow the action or frame part of the stack.
-- A thin element that opens or unfolds (wing, sail, panel, petal): check its orientation to the camera at the start, middle and end. Seen edge-on it becomes a line and the gesture does not read; shift the axis or ask the animation owner for a rotation.
-- A subject with a point or a long appendage (beak, barrel, tool) collapses when aimed at the lens; prefer a three-quarter or profile view for the held shot.
+- A slow, very tight shot lets the viewer inspect every CG defect. Derive shot length and size from the intended effect and from what the materials withstand at that size: contemplation needs long shots with proven materials, spectacle bears shorter ones that move from first to last frame (`references/blender-recipes.md` §9). Speed hides nothing in the held final shot: put lookdev and effects there.
+- A subject that splits, bursts or reassembles: measure its share of the frame in every shot. Widening to hold every part shrinks the subject in empty space; tighten the gaps, follow the action or frame only some of the parts.
+- A thin element that opens or unfolds (sail, door, fan, page): check its orientation to the camera at the start, middle and end. Seen edge-on it becomes a line and the gesture does not read; shift the axis or ask the animation owner for a rotation.
+- A subject with a point or a long appendage (barrel, tool, antenna) collapses when aimed at the lens; prefer a three-quarter or profile view for the held shot.
 - A final shot held for several seconds keeps one discreet, motivated movement (slow push-in, gliding light, living material), or it reads as a still under a title.
 - When the client asks for "more dynamic" or "more professional", first study real productions of the genre, then rewrite the breakdown naming each borrowed device and its effect.
 - Cutting fast everywhere flattens the accents; a long take can create suspense or calm depending on context.
