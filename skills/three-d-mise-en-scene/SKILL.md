@@ -90,7 +90,7 @@ Only on client request. Audit the existing cut first (`references/audit-protocol
 - A subject that splits, bursts or reassembles: measure its share of the frame in every shot. Widening to hold every part shrinks the subject in empty space; tighten the gaps, follow the action or frame only some of the parts.
 - A thin element that opens or unfolds (sail, door, fan, page): check its orientation to the camera at the start, middle and end. Seen edge-on it becomes a line and the gesture does not read; shift the axis or ask the animation owner for a rotation.
 - A subject with a point or a long appendage (barrel, tool, antenna) collapses when aimed at the lens; prefer a three-quarter or profile view for the held shot.
-- A final shot held for several seconds keeps one discreet, motivated movement (slow push-in, gliding light, living material), or it reads as a still under a title.
+- A final shot held for several seconds keeps one discreet, motivated movement (slow push-in, gliding light, living material), or it can read as a still under a title; a deliberate stop is a choice to state in the brief.
 - When the client asks for "more dynamic" or "more professional", first study real productions of the genre, then rewrite the breakdown naming each borrowed device and its effect.
 - Cutting fast everywhere flattens the accents; a long take can create suspense or calm depending on context.
 - A flash or a luminance or audio peak is not necessarily the event to show.
@@ -98,7 +98,7 @@ Only on client request. Audit the existing cut first (`references/audit-protocol
 - Slow motion must make something readable, prolong an affect or create a contrast; otherwise remove it. Always compare with a version without retiming.
 - 2D metrics give neither physical distance nor lens; mark "measured / estimated / not observable".
 - Sampled frames are not playback: fine rhythm, sound and motion comfort stay `NOT_OBSERVED` without real playback and listening.
-- Do not shorten the main reveal shot to gain rhythm: a reveal under about 1 s reads as too brief even when well prepared.
+- Do not shorten the main reveal shot only to gain rhythm: set its length with a reading test. A fresh observer names the revealed element after one viewing at real speed; shorten only while they still can. A deliberate flash or startle passes the same test on what must be remembered.
 - To go from a tight insert to the whole subject, try a continuous pull-back of the same camera before a cut; keep cuts for changes of axis or details that bring new information. Product grammar: `three-d-staging/references/workbench.md`.
 - A look change (material, colour, FX) made "for readability" belongs to its owner and must be checked full frame on the render, not only by a colour measure: coloured trails can read as abstract rays and erase the action they should clarify.
 - A staging saved into a shared .blend is lost when lookdev or physics deliver a new version: deliver a script, never an edited scene.

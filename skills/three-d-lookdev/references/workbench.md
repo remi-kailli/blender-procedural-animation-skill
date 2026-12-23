@@ -100,7 +100,7 @@ Judge each material on a full-resolution crop against the photo, one factor at a
 - **Section with a radial structure** (trunk, cable, bone): carry the tint in a normalized-radius attribute and use a continuous polar embedding (r, cos, sin), which has no seam. Small inclusions in colour only; in relief they read as drops.
 - **Cut through a layered material** (trunk, laminate, cable): treat outer walls and cut faces separately through mesh attributes. Walls keep their own surface, with a transition where the core shows through; cut faces get the internal structure. The visible difference between the two, more than subsurface, shows that the object was cut.
 - **Printed, burnt or worn marks**: one mesh attribute drives both relief and material, along a noisy axis, with interruptions.
-- **Light, translucent material rendered with a transparent film** (ice, gel, mother-of-pearl): transmission and a strong coat see the empty background and come out as grey metal. Replace transmission with a short translucency, reduce coat and specular, and judge the plate over its real background, not over black or a checkerboard. Deliver the fix as an idempotent script limited to that material.
+- **Light, translucent material rendered with a transparent film** (ice, gel, mother-of-pearl): transmission and a strong coat see the empty background and come out as grey metal. First render the object against its real background, which keeps true refraction. If the layer must stay separate, replace transmission with a short translucency, reduce coat and specular, and judge the plate over its real background, not over black or a checkerboard. Deliver the fix as an idempotent script limited to that material.
 - **Tells to look for in close-up**: wax (roughness too uniform), varnish (coat too strong), glaze (a matte surface under one broad continuous reflection: compare extent and sharpness of highlights, not only colour), modelling clay (no layered translucency), one uniform saturated hue (no variation from core to edge).
 
 ### Textures and projections
@@ -154,7 +154,7 @@ Run the new function with the old parameters first and check that the render is 
 
 ### Procedural flames in a volume (hearth, torch)
 - **A wall or blurred columns**: seen from the front, the volume integrates the whole depth, with density wherever noise passes the threshold. Use a sparse 2D fuel mask whose influence decreases with height, ridged noise for crisp tongues, domain turbulence that grows with height and a narrow density threshold. Judge a close-up AND a wide still.
-- **Colour**: a dark red, orange, yellow, warm white ramp driven by heat = core x (1 - height). Too much emission turns pale or white under a neutral transform.
+- **Colour**: a ramp taken from the reference or the fuel (dark red to warm white for wood, blue for gas) driven by heat = core x (1 - height). Too much emission turns pale or white under a neutral transform.
 - **Speed**: pre-scale the coordinates and keep the noise scale at 1 so that the fourth dimension reads in units per second; measure optical flow on the flame pixels, in frame heights per second, on the reference and on the render at the same framing.
 - Lights attached to flames a few centimetres from a subject burn it and its support quickly: start very low, and flicker with incommensurable sines.
 

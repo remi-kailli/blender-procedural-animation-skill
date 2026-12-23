@@ -80,7 +80,7 @@ Transfer details:
 
 ## Pitfalls
 ### Physics and effects
-- **Simulate any visible fall of one element onto another** (gravity, impact, bounce, deformation, stable rest; coupled if the support is soft): a keyframed fall reads as an object placed without weight. List these falls from the animatic and give them to the physics role before the final render (`references/physics-simulation.md`).
+- **Simulate a fall when the viewer can follow one body and its contact** (gravity, impact, bounce, deformation, stable rest; coupled if the support is soft): keyframed, it reads as an object placed without weight. For many or very thin bodies, use ballistic motion with a checked contact and rest. List the falls from the animatic and give them to the physics role before the final render (`references/physics-simulation.md`).
 - For an effect governed by a force, define source, scale, direction, trigger, evolution and dissipation before choosing simulation or artistic approximation, and test it in the final view with its light, shadow, contact and reflection. Spheres, sine scaling, noise and bloom are not an explosion, a smoke or a weather effect unless that stylisation was asked for and approved.
 - An effect added to the set needs a visible, consistent cause: vapour leaves a surface that is visibly hot, dust leaves an impact, wind comes from a source and blows the same way on every object it touches.
 - To test an effect or an animated look, render an excerpt of about 3 s of a representative shot, not the whole film.
@@ -92,7 +92,7 @@ Transfer details:
 ### Poses and motion
 - A correct pose at the extremes does not guarantee a collision-free transition; a correct minimum distance proves neither the contact surface nor the orientation.
 - A more complex rig, extra frames per second or more samples do not fix an unreadable intention; springs, noise and head jitter replace neither rhythm, weight nor acting.
-- Raised arm on a character with a large head and short arms: lean body and head **away from** the arm. The hand clears the head and the line of action becomes one continuous curve from hand to feet; leaning toward the arm sticks the hand to the head. The anticipation goes the opposite way to the target pose, and the gesture follows an arc around the shoulder, not a straight line between two keys.
+- Raised arm when the head is wide relative to the reach of the arm: try leaning body and head **away from** the arm, so that the hand clears the head and the line of action stays one continuous curve; leaning toward the arm can stick the hand to the head. Check the silhouette in the shot camera. The anticipation goes the opposite way to the target pose, and the gesture follows an arc around the shoulder, not a straight line between two keys.
 - A stepped control that selects one shape among several (eye shapes, mouth shapes) needs CONSTANT interpolation: a tween scrolls through every intermediate shape during a blink.
 - Judge squash and tilts on a full-resolution image: a sheet of thumbnails makes a correct pose look crushed or unreadable.
 - Before a close pass near the set, probe the evaluated bounding boxes of the parts involved against the trajectories: the camera compresses distances, and a near miss can look distant or pass through.

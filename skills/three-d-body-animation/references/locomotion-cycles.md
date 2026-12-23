@@ -35,7 +35,7 @@ In the brief: contact, stance, push-off and flight frame for each foot; pelvis l
 - Successive breaking per channel (pelvis → torso → head → soft parts; shoulder → wrist → fingers) with poses specific to each channel; not a generic sine wave offset everywhere.
 
 ## 3a. Running arms: mechanics before style
-Illogical arms ruin a run even when the legs are right; the eye judges them instantly.
+Illogical arms ruin a run even when the legs are right; the eye judges them instantly. The rules below describe a natural human run. For another build, creature or style, take plane, amplitude and crossing from its own reference, then check the clearance of face and torso.
 - Define the swing **in the frame of the evaluated torso**, not the world: with a strongly leaning torso, a "forward" angle measured against world vertical sends the hand far ahead of the pelvis and reads as "arm reaching out to grab".
 - Forward = piston stroke: elbow close to the flank, elbow more bent, hand rising forward AND upward, in front of the chest or under the chin, converging slightly toward the centerline without crossing it. Back = the elbow leads backward and upward, hand clearly behind the hip.
 - Swing in a plane close to the shoulder's sagittal plane; never an arm extended horizontally, never crossing the centerline, hand kept clear of the face and torso.

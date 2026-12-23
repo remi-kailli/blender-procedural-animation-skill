@@ -7,7 +7,9 @@ All notable changes to the skill suite. Dates are commit or merge dates. Publish
 **Pilot (`procedural-blender-animation`, v2.0.0)**
 - Rewritten around three ideas: prove the hardest moment at final quality first, give each component one owner from shape to motion, use every tool from the first hour. Six gates replace the previous phases.
 - Method chosen per component: classic modelling for what dimensions can describe, GPU simulation (CUDA) for organic matter and shapes born from flow, contact or growth.
-- `validate_suite.py`: names of past projects are given with `--forbid` instead of being stored in the script; recipes that still described one film were reworded by property.
+- `validate_suite.py`: names of past projects are given with `--forbid` instead of being stored in the script.
+- Project-agnostic pass after two independent audits: passages that still described one film were rewritten by property, and contradictory rules were settled (falls, organic matter, subsurface, stylised locomotion, reveal length).
+- `blind_pack.py` keeps the aspect ratio of the source videos.
 - Regular progress captures of the assembled scene from fixed cameras, which also produce a time-lapse.
 - New references: `physics-simulation.md`, `delegation-and-reporting.md`, `field-lessons.md`, `suite-maintenance.md`.
 - New scripts: `preflight.py`, `film_timeline.py`, `assemble_shot.py`, `render_frames.py`, `gpu_lock.py`, `encode_film.py`. They refuse missing modules, outdated scenes and mixed frames, and always release the GPU lock. `rig_lint.py` joins `three-d-rigging`.

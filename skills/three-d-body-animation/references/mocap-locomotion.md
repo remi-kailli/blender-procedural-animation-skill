@@ -132,8 +132,9 @@ Order that guarantees clean contacts:
    up) → ballistic flight (real gravity or an explicit `g_scale`) with tucked feet → heel landing → absorb →
    back to standing. The feet leave and meet the ground with the pivot geometry.
 
-A procedural plan stays a mechanical base (generic rhythm and weight): as soon as a capture of the motion exists,
-prefer the transfer by measurements (§ 4a), even for a very different morphology.
+A procedural plan stays a mechanical base (generic rhythm and weight). Realistic motion on a close morphology: transfer a
+capture by measurements (§ 4a). Stylised or distant morphology: pose to pose (`references/locomotion-cycles.md`), with the
+capture as a rhythm reference. If unsure, render one cycle of each and compare.
 The defaults produce a readable neutral base, not a style: tune the acting (attitude, weight, emotion) on
 the preview, and pass the `cycle_fit` measurements through `overrides` when a reference exists.
 

@@ -54,7 +54,7 @@ Break the sequence into units of change, not a list of movements.
 For each beat: incoming state, new information, action, consequence and transition.
 Estimate durations as hypotheses; identify comprehension dependencies.
 Delete or merge beats that change nothing for the viewer.
-In an object or product film, desire comes from what happens to the subject, not from the amount of detail: plan a visible transformation (a material that reacts, heat, weight, contact) and a final state that differs from the first. An action that returns the subject exactly to its first state (taken apart then reassembled, opened then closed) reads as a demonstration; if the client wants it, make it the strong moment (resistance, an interior revealed up close) and give the return a visible consequence.
+In an object or product film, name what the viewer should want and what shows it: a change, a use, a craft, a detail, a calm presence. Then plan the images that prove it. When the end state equals the start (a loop, taken apart then reassembled, opened then closed), state what the viewer has learned in between; if the answer is nothing, give the action a stake or a visible consequence.
 Draw the tempo map: lulls, escalation and payoff. A sequence of equal-intensity beats, or of effects with no cause, reads as a catalogue.
 **Output:** ordered beat sheet with target duration and function of each beat.
 **Gate:** the causal link can be explained without describing any production technique.
@@ -120,7 +120,7 @@ Pass intents and constraints to the relevant owners, not imposed curves.
 - Do not mask an acting defect by rewriting the body without a mandate.
 - An effects catalogue with no protagonist intention is a demo reel, not a story; green tests do not make it cinematic.
 - When the client stops after the storyboard, produce no animatic or video before approval.
-- To reveal the whole subject after a tight insert, prefer a continuous pull-back of the same camera to a cut; a cut there reads as less fluid.
+- To reveal the whole subject after a tight insert, compare on the animatic a continuous pull-back of the same camera with a cut, and keep the one that serves the intended effect.
 
 ## Verification
 - [ ] Intent, art targets and readability criteria are made explicit.

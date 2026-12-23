@@ -42,7 +42,7 @@ The client supplies a third-party video to remake in the same spirit: it gives b
 
 ## Diagnostic tree
 - The viewer does not know what to fear or expect? → Is the precursor event readable long enough (exposure ≥ `min_read_s`, local contrast)? Otherwise: tighter frame, more time, or a sound pointing at the source.
-- The reveal falls flat? → Is there contrast before it (calm, wide frame, silence)? Was the tightest shot size wasted earlier? Is the reveal shot shorter than about 1 s?
+- The reveal falls flat? → Is there contrast before it (calm, wide frame, silence)? Was the tightest shot size wasted earlier? Can a fresh observer name what was revealed after one viewing?
 - The action becomes confusing after a cut? → Screen direction, axis, scale jump, action phase at the cut.
 - The slow motion feels long? → Does it reveal new information? Otherwise shorten or remove it.
 - Everything feels restless? → Camera moves without a named effect; freeze shots to reserve motion for the accents.
