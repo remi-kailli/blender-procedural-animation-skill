@@ -29,6 +29,17 @@ Short run sheet for the directing role. Script paths are relative to the skill f
 - Revisions are local: edit the EDL or a take, re-run `edl_check.py`, the framing check and the staging script; keep every version reconstructible from its EDL.
 - At integration the pilot applies the staging script on the latest approved look; check the camera matrices and marker frames match the approved animatic.
 
+## Remake of a reference video
+The client supplies a third-party video to remake in the same spirit: it gives breakdown, rhythm and grammar, not the brand.
+1. Obtain the media through an authorized route, keep a local copy and extract the soundtrack. Detect cuts with a scene-change filter at a normal threshold, then at a lower one for soft cuts, and confirm them on time-stamped sheets; note the time offset of each sheet.
+2. Write the locked breakdown: shot, time, frames, content of the remake. Boundaries follow the music, so keep the track intact and REPLACE excluded shots (people, forbidden elements) with shots of the subject of the same duration and energy. When a shot still reads without the excluded element, remove only that element.
+3. Mark every shot where one element falls on another: it will be simulated (`procedural-blender-animation/references/physics-simulation.md`); the keyed fall of the animatic is a placeholder.
+4. Rights: replace names, logos and fonts of the original brand with those of the client or a fictional one, and state that third-party music and concept limit the film to private or demo use unless their rights are cleared. Group the open questions (brand, art direction, music) in one message; without an answer choose reversible defaults and record them.
+5. Layer contract, so that 3D and graphics run in parallel: flat-background shots rendered in RGBA, one 2D layer UNDER the 3D, one ABOVE it (titles, wipes, logo). Effects that replay shots (rewind, replay) are made in compositing from an image-to-image map. The timeline carries per shot the background, alpha flag, beats, events, replay map and text zones.
+6. Labels attached to objects: export per frame the projected anchor of a point under each object. Graphics place text from those anchors with a guaranteed minimum spacing, never from loose framing boxes.
+7. Previews respect the layer contract of the final: an alpha shot previewed opaque covers the layer below and hides its titles without an error. Fill the event names the graphics read, or their timing falls back to silent defaults.
+8. The pilot assembles the first integrated animatic (real kit, layers, music, same commands as the final), looks at every text shot, every fall and every focus pull, and sends defects to their owners before the client sees it: each role validated its part on substitutes, so integration defects only appear here. Deliver it beside the reference, synchronized, and list what is still a proxy.
+
 ## Diagnostic tree
 - The viewer does not know what to fear or expect? → Is the precursor event readable long enough (exposure ≥ `min_read_s`, local contrast)? Otherwise: tighter frame, more time, or a sound pointing at the source.
 - The reveal falls flat? → Is there contrast before it (calm, wide frame, silence)? Was the tightest shot size wasted earlier? Is the reveal shot shorter than about 1 s?

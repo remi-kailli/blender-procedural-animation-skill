@@ -8,9 +8,34 @@ These techniques are options. Discover the project's actual tools and versions b
 - Keep separate outputs for variants and agents; record the source and parameters that produce each approved version.
 - If an existing function is reused, check its contract and dependencies before calling it. Do not invent a helper command.
 - Generic Blender invocation via `terminal`: `"<blender_executable>" --background --factory-startup --disable-autoexec --python-exit-code 2 --python "<build_script.py>"` (a Python error then exits with code 2 instead of 0; scripts stored in an opened .blend are not run). Resolve and verify paths before running; do not accidentally reset a production scene.
-- An object that comes apart and reassembles: one animated empty per part, geometry as children. Freeze that interface (names, rest positions, camera rig, light names, colour management) and verify it with a script that compares the world matrices; any improved version of the object can then replace the previous one.
-- Keep staging re-applicable: a single script that takes any file with that interface and creates cameras, markers, light cues, added lights, effects and render settings. No manual edit of the staged file.
 - Use absolute paths in background scripts: a relative path resolves against the process working directory and writes files elsewhere.
+- Do not pipe a background render into a filter: the buffer hides all progress until the end. Write to a log file and check the images produced. The first GPU render of a session can spend minutes compiling kernels and building acceleration structures with a nearly idle card: that is not a hang.
+
+## Production scripts
+Usage is in the header of each file; paths inside `film.json` are relative to its folder.
+| Script | Role | What it refuses |
+|---|---|---|
+| `scripts/preflight.py` | Exercises rendering, encoding, GPU simulation and disk space before the work starts | a tool that is broken, unproven or without a written fallback |
+| `scripts/film_timeline.py` | Reads `film.json`: shots, continuous speed curves, film frame to local time, shutter | gaps, overlaps, zero speed without a declared freeze, a dependency pattern that matches nothing |
+| `scripts/assemble_shot.py` | Builds one shot scene from ordered role modules | a missing or failing module, a missing camera |
+| `scripts/render_frames.py` | Resumable render named by film frame, with a record per frame | draft or stale scenes, frames outside the shot, a silent CPU fallback |
+| `scripts/gpu_lock.py` | Shares one GPU between agents, always releases the lock | a busy card, or too little free memory |
+| `scripts/encode_film.py` | Encodes master and light versions, verifies them, makes review sheets | missing, draft, mixed, reduced or outdated frames |
+
+- Each role module exposes `apply(scene, shot_id)`, replayable without duplicates, and optionally `check(scene, shot_id)` returning a list of problems.
+- A saved scene keeps the settings of its assembly time: declare the textures and caches it reads under `depends`, so that a change makes it stale instead of rendering the old state.
+
+## Animated object that assembles, explodes or opens (mechanism, stack, product)
+- One animated empty per layer or part, geometry as children. Freeze that interface from the first version: names and rest positions of the empties, camera, pivot and focus target, light names, light-linking collections, colour management. A script compares the matrices of empties and cameras between versions to prove the interface did not move; any improved version of the object can then replace the previous one.
+- **Re-applicable staging:** one script takes any file with that interface and creates cameras, markers, light cues, added lights, effects and render settings, without touching geometry or materials. No manual edit of the staged file: the model can then be replaced late without redoing the staging.
+- Each model or lookdev step lives in a new versioned folder (a copy of the sources of the previous step), never over the version a render or another role is reading.
+- Animated layers must never interpenetrate: spin first, then tilt (a matching rotation order on the empties), a nearly common tilt to keep layers parallel, relative tilt bounded by the free vertical gap, spin cancelled near contact, vertical rebounds rather than scaling the supporting layers. Check with a per-layer BVH test on every frame around impacts, with visible interpenetration as threshold. Once settled, layers return exactly to their rest position, without a permanent offset.
+- Contacts inside a layer (elements resting on each other): `references/physics-simulation.md` section 4.
+- Variants of an approved assembly: instance by collection the copied sources (one collection per layer, `instance_offset` = height of the layer) rather than duplicating objects whose Geometry Nodes point to the original; each layer stays an animatable empty.
+
+## Asset kit driven by properties
+- Expose each animatable parameter as a custom property of a root empty and copy it through **simple-expression drivers** (arithmetic, sin/min/max, `frame`): they evaluate in background without Python autoexec. Check `driver.is_simple_expression` by script.
+- Changing a custom property by script **without a key** does not re-evaluate the drivers: call `obj.update_tag()`, then change frame, or the saved value stays frozen. Keys set by the staging propagate normally.
 
 ## Geometry
 - Choose primitives, editable mesh, implicit surfaces or existing assets according to silhouette, deformations, precision and budget.
@@ -18,6 +43,13 @@ These techniques are options. Discover the project's actual tools and versions b
 - Test details in the delivery framing before making them more complex.
 - Check normals, thicknesses, edges, intersections and volumes at extreme poses.
 - If a boolean does not cut the expected volume, check the cutter's closure, transforms and normals (recompute them with `bmesh.ops.recalc_face_normals` if needed), then check the cavity in a section or profile view. A lower face count or a changed bounding box alone does not prove the opening is right.
+- Do not put a Subdivision Surface on a surface of revolution closed by one pole vertex (a fan of N triangles): a pole with hundreds of edges makes the evaluation extremely slow at each load and each render, without a visible error. Raise the profile and angular resolution instead, or close with a small ring. If a background render seems stuck before its first image, time the evaluation object by object (`evaluated_get`) to find the culprit.
+
+### Licensed assets and procedural detail (realistic subjects)
+- Before modelling a realistic generic subject, query a free library that publishes its licence (for example the Poly Haven API: `https://api.polyhaven.com/assets?t=models`, or `textures`, `hdris`, then `/files/<id>`; download the `include` files next to the `.gltf`, and send a User-Agent). Record the licence with the asset.
+- Open the diffuse atlas of a model found by name before adopting it: the name does not guarantee the variant, condition or finish the art direction wants.
+- Geometric detail without texture files: build the mesh in Python (`from_pydata`, revolution surfaces profile x angle with a material index per profile row to separate skin and core), then move each vertex along its normal with `mathutils.noise` (`fractal`; `voronoi` F2 - F1 for grains and crevices). Make contour irregularity periodic by sampling the noise on (cos, sin) of the angle. An element that hugs another one (a run, a leaf, a coating) reuses the radius function of its support.
+- On animated objects, drive shader masks with **Object** coordinates and normals, not world geometry, or the pattern slides when the part turns.
 
 ## Reference frames, rotations and paths
 - Document local and world axes; compute conversions from the effective parents, not from an assumed Euler order.
@@ -37,11 +69,10 @@ These techniques are options. Discover the project's actual tools and versions b
 - Inferring inside/outside from the normal of the nearest face is fragile in a concavity. On a closed mesh, complement the surface distance with a ray-parity test, discard degenerate hits and compare several directions near edges. Check both directions between the surfaces; the test certifies nothing about unsampled areas.
 - Target the affected frames while iterating, then run a regression covering the risks before delivery. Blocking checks come before the final render; non-blocking checks can run in parallel.
 - Calibrate thresholds and units to the project. Do not import a historical millimetre or angular tolerance.
-- Animated layers that separate and rejoin must never interpenetrate: bound their relative tilt by the free vertical gap, cancel spin near contact, and use vertical rebounds rather than scaling the supporting layers. Check with a per-layer BVH test on every frame around impacts.
 
 ## Mechanical motion, simulation and effects
 - Machines, vehicles, objects on paths, periodic flows and banking: `references/mechanical-motion.md`.
-- Forces, simulations, caches and effects (fire, smoke, rain, debris...): `references/fx-and-simulation.md`.
+- Forces, simulations, caches and effects (fire, smoke, rain, debris...): decision and proof in `references/fx-and-simulation.md`, solvers and integration in `references/physics-simulation.md`.
 
 ## Deformations and shape changes
 - For a slow visible transition, prefer a suitable continuous solution: joint, corrective, shape key or another controlled deformation.
@@ -62,7 +93,9 @@ These techniques are options. Discover the project's actual tools and versions b
 - A world-height mask (dissolve, scan) shared by several materials is best driven by one keyed scene property read by an Attribute node of type View Layer: one curve for all materials.
 
 ## Blur and temporal phenomena
-- A teleported object or a particle reset to its start can produce giant motion blur: check continuity over the shutter interval, not just whole frames.
+- Depth of field in Cycles ignores the scene scale: aperture diameter in scene units = focal length in mm / 1000 / f-stop. If one unit is not one metre, a photographic f-number gives the wrong blur (almost none at one unit per centimetre): enter f-number x metres per unit for a physical match, then judge on the image.
+- After `obj.matrix_local = M` on a parented object, reading `obj.matrix_local` back without an update returns a stale value: reuse `M`. An "invisible" volume often comes from a domain left at the origin: check `matrix_world` before the shader.
+- A teleported object or a particle reset to its start can produce giant motion blur: check continuity over the shutter interval, not just whole frames. Keys on each side of a hard jump: `references/physics-simulation.md` section 10.
 - Cuts, visibility changes and simulations need a render test at the boundaries.
 - For a released object, take its transform and velocity from the evaluated state at release if physical continuity is wanted.
 - Fit simulations and secondary motion to the frame rate and the material; do not add dynamics that destroy contacts.
@@ -103,6 +136,7 @@ These techniques are options. Discover the project's actual tools and versions b
 - Blender can encode video and audio through its sequencer when no external encoder is installed; verify the result as for any other encoder.
 - Re-run `scripts/blender_recipe_check.py` on a new Blender version before trusting the recipes this suite cites; it renders nothing and writes only to the work folder it is given.
 - Recent node APIs: connect Mix and Map Range sockets by name, not by index (indices shift with the data type). In background mode the view transform and look enums may list as `['NONE']` while assigning a known name still works: set by name and read the value back.
+- Recent 5.x versions: a Geometry Nodes modifier input is no longer an ID property `mod["Socket_n"]`; the value and driver path is `modifiers["Name"].properties.inputs.Socket_n.value`, with the identifier read from `node_group.interface.items_tree`. Check it on the installed version.
 - `Collection.collection_objects` (per-object light-linking state) does not support lookup by name; iterate it. To keep a light off some objects of a collection, the simplest robust way is a receiver collection that holds only the objects to light.
 - `use_nodes` on materials and worlds is deprecated in recent versions; isolate it behind a helper so the call can be dropped.
 

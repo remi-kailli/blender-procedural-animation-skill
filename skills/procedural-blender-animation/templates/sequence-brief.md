@@ -4,6 +4,7 @@ This brief is the source of the current work. Load the `procedural-blender-anima
 
 ## Goal and scope
 - Purpose, audience and message/action to convey: {goal}
+- Intended effect on the viewer, strongest moment and longest-held shot: {effect}
 - Work type: {new / continuation / revision}
 - Included: {scope}
 - Excluded, and versions to preserve: {exclusions}
@@ -26,10 +27,21 @@ This brief is the source of the current work. Load the `procedural-blender-anima
 - Working folder and documentation: {verified_paths}
 - State of sources and pre-existing changes: {state}
 - Verified software, versions and hardware: {environment}
+- Tools proven by `scripts/preflight.py` (render, encoding, simulation, image generation, parallel agents), and the written fallback of each missing one: {preflight}
+- Disk budget, per role and in total; maximum number of agents: {disk_and_agents}
 - Units, frame rate, axes and conventions: {conventions}
 - Available assets, approval status and interfaces: {assets}
 - Actually verified commands for build, preview, checks, render and encode: {commands}
 - Reused elements and justification of their relevance: {reuse}
+
+## Components
+One line per element seen on screen. Mark the heroes: those that carry the film's effect or stay long in close-up.
+| Component | Nature | Shots | Largest size on screen, duration | Difficulty | Hero | Method and why | Owner | Time budget |
+|---|---|---|---|---|---|---|---|---|
+| {component} | {rigid / character / set / organic or born from a process / gas, fire, liquid} | {shots} | {size, seconds} | {risk} | {yes / no} | {classic modelling / scan / sculpt / simulation} | {owner} | {time} |
+
+Contacts and visibility handovers between components (who deforms, who is the obstacle, which one withdraws last, at which frame): {handovers}
+Shared time module and shot file (`film.json`): {time_interface}
 
 ## Action and breakdown
 For each beat: intention, trigger, focus of attention, starting state, key transition, end state, duration and any accent.
@@ -71,7 +83,8 @@ Load the pilot skill's inter-agent contract and the chosen craft skill. Do not a
 - Interfaces and dependencies to respect: {interfaces}
 - Expected outputs with paths: {outputs}
 - Definition of done and evidence: {definition_done}
-- Budget and behaviour when blocked: {budget_and_blocking}
+- Time allowed, time of the first usable version, and behaviour when blocked: {budget_and_blocking}
+- Lessons go into the handoff; shared skills are read-only for delegated agents.
 - The pilot integrates; do not write into another agent's outputs.
 
 ## Validation before final

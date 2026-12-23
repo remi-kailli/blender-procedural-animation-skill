@@ -40,6 +40,12 @@ Keep the exact input and output if the tool is actually run. This audit covers *
 - Probes and contact sheets cover different defects: a probe finds an interpenetration invisible in a thumbnail; a contact sheet shows twisted or messy geometry that no probe measures. Use both.
 - Group probe failures by object pair and time interval before fixing: a single systematic cause often explains dozens of failing frames.
 
+## Review by a domain expert
+A separate review of the effect on the audience, by a fresh agent, recorded in `templates/artistic-review.md`.
+- **Mandate**: first impression written before any research; curve of the intended effect shot by shot (timecode, score, reason); comparison with the client's reference; causes ranked by impact with an image as evidence; actions ranked by gain against effort, each with a verifiable criterion; "if only three things could be done"; a new breakdown. Separate sourced fact, trade knowledge and opinion.
+- **Inputs**: withhold earlier reviews, handoffs and the pilot's opinion. Do supply the production constraints, otherwise its solutions cannot be applied.
+- **Use**: present its scores as an opinion, not as an audience test. Before relaying its conclusions, open the report and its evidence images yourself, and tell the client where you agree and where you have reservations. Have the corrected version scored on the same criteria.
+
 ## Reproducible ticket
 - Identifier, exact version, scene/shot, view, range and source/timeline frames.
 - Expected per the brief criterion; observed fact without vague judgment.

@@ -6,6 +6,8 @@ without ambiguity in the suite's Markdown (`<skill>/<path>`, `<path>` inside its
 own skill, a resolving Markdown link, or a bare name unique in its scope);
 otherwise it is reported as an orphan. A generic name such as workbench.md
 cited by another skill does not count. Only Python stdlib is required.
+No file may be named after a subject, the first author's name may appear only in
+the author field, and the pilot SKILL.md has a word limit.
 SKILL.md YAML is checked by required fields and simple scalar patterns;
 creation-time skill validation handles YAML parsing.
 """
@@ -24,13 +26,31 @@ NAMES = (
     'three-d-rigging', 'three-d-body-animation', 'three-d-hands-contacts',
     'three-d-lookdev', 'three-d-finishing', 'three-d-quality-review',
 )
-HISTORICAL = re.compile(r'\b(?:Octet|Kailli|KAILLI_SEQ|beta-maya-intro|acting_seq\d*|probe_B|LegCtl|octet_vi)\b|kail\.li|[A-Za-z]:[/\\]Users[/\\]|/home/[a-z]', re.IGNORECASE)
+PERSONAL_PATH = re.compile(r'[A-Za-z]:[/\\]Users[/\\]|/home/[a-z]', re.IGNORECASE)
+# Names of past projects, characters, brands and clients: supplied with --forbid, never stored here.
+# The suite must serve any subject: no file named after one, no personal name outside the author field.
+SUBJECT_FILE = re.compile(r'food|drink|kitchen|car|robot|animal|bird|flower|house|perfume|watch', re.IGNORECASE)
+PILOT = 'procedural-blender-animation'
+PILOT_MAX_WORDS = 2600
 LOCAL_LINK = re.compile(r'`((?:references|templates|scripts|assets)/[^`\s]+\.(?:md|py|json|yaml|sh))[`\s]')
 CROSS_LINK = re.compile(r'`((three-d-[a-z-]+|procedural-blender-animation)/(?:references|templates|scripts|assets)/[^`\s]+\.(?:md|py|json|yaml|sh))[`\s]')
 SUPPORT_DIRS = ('references', 'templates', 'scripts', 'assets')
 
 
-def inspect_skill(name, folder, folders):
+def personal_name(front):
+    """Pattern finding the first author's name on any line but the author field; None without an author."""
+    m = re.search(r'^author:\s*["\']?([^,"\'\n]+)', front, re.M)
+    first = m.group(1).strip() if m else ''
+    return re.compile(r'^(?!author:).*\b' + re.escape(first) + r'\b', re.M) if first else None
+
+
+def forbidden_names(names):
+    """Case-insensitive pattern matching any of the given project names; None without names."""
+    names = [n.strip() for n in names if n.strip()]
+    return re.compile(r'(?<![A-Za-z])(?:' + '|'.join(map(re.escape, names)) + r')(?![A-Za-z])', re.IGNORECASE) if names else None
+
+
+def inspect_skill(name, folder, folders, forbidden=None):
     problems = []
     file = folder / 'SKILL.md'
     text = file.read_text(encoding='utf-8-sig')
@@ -56,21 +76,29 @@ def inspect_skill(name, folder, folders):
         if not re.search(pattern, front):
             problems.append('missing metadata ' + pattern)
     for heading in ('When to Use', 'Procedure', 'Pitfalls', 'Verification'):
-        aliases = {'Procedure': ('Procedure', 'Procédure'), 'Pitfalls': ('Pitfalls', 'Pièges'), 'Verification': ('Verification', 'Vérification')}
+        aliases = {'Procedure': ('Procedure', 'Proc\u00e9dure'), 'Pitfalls': ('Pitfalls', 'Pi\u00e8ges'), 'Verification': ('Verification', 'V\u00e9rification')}
         allowed = aliases.get(heading, (heading,))
         if not any(re.search(r'^##\s+' + re.escape(h) + r'\b', text, re.M | re.I) for h in allowed):
             problems.append('missing operational section ' + heading)
     paths = sorted(p for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts
                    and p.suffix in ('.md', '.py', '.json', '.yaml'))
     link_count = 0
+    personal = personal_name(front)
     for p in paths:
         content = p.read_text(encoding='utf-8-sig')
         rel = str(p.relative_to(folder)).replace('\\', '/')
-        # The validator names forbidden patterns as test rules, not examples.
+        hit = forbidden.search(content) if forbidden else None
+        if hit:
+            problems.append(f'{rel}: project name {hit.group(0)!r}')
+        # The validator holds the path pattern itself as a rule, not as an example.
         if p.name != 'validate_suite.py':
-            hit = HISTORICAL.search(content)
+            hit = PERSONAL_PATH.search(content)
             if hit:
-                problems.append(f'{rel}: historical project token/path {hit.group(0)!r}')
+                problems.append(f'{rel}: personal path {hit.group(0)!r}')
+            if personal and personal.search(content):
+                problems.append(f'{rel}: personal name outside the author field')
+        if any(SUBJECT_FILE.fullmatch(w) for w in re.split(r'[^A-Za-z]+', p.stem)):
+            problems.append(f'{rel}: file named after a subject; name it after a property or a method')
         if p.suffix == '.py':
             try:
                 ast.parse(content, filename=str(p))
@@ -101,7 +129,9 @@ def inspect_skill(name, folder, folders):
                 link_count += 1
                 if other not in folders or not (folders[other] / suffix).is_file():
                     problems.append(f'{rel}: unresolved cross-skill link {target}')
-    if name != 'procedural-blender-animation':
+    if name == PILOT and len(text.split()) > PILOT_MAX_WORDS:
+        problems.append(f'SKILL.md has {len(text.split())} words, limit {PILOT_MAX_WORDS}: move detail to references/')
+    if name != PILOT:
         for required in ('references/workbench.md', 'templates/handoff.md'):
             if not (folder / required).is_file():
                 problems.append('missing required specialist document ' + required)
@@ -147,7 +177,7 @@ def _is_referenced(path, skill, folders, corpus):
     return False
 
 
-def validate(root):
+def validate(root, forbidden=None):
     folders = {}
     discovery_problems = []
     for name in NAMES:
@@ -158,7 +188,7 @@ def validate(root):
             folders[name] = found[0]
     if discovery_problems:
         return {'status': 'FAIL', 'discovery_problems': discovery_problems, 'skills_checked': 0}
-    results = [inspect_skill(name, folders[name], folders) for name in NAMES]
+    results = [inspect_skill(name, folders[name], folders, forbidden) for name in NAMES]
     corpus = {}
     for name in NAMES:
         for md in folders[name].rglob('*.md'):
@@ -185,13 +215,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--skills-root', type=Path, required=True)
     parser.add_argument('--report', type=Path)
+    parser.add_argument('--forbid', default='', help='comma-separated names of past projects, brands or characters that must not appear')
     args = parser.parse_args(argv)
     try:
         if not args.skills_root.is_dir():
             raise ValueError('skills-root must be an existing directory')
         if args.report and args.report.exists():
             raise FileExistsError('report already exists; choose a new path')
-        result = validate(args.skills_root)
+        result = validate(args.skills_root, forbidden_names(args.forbid.split(',')))
         payload = json.dumps(result, indent=2, ensure_ascii=False)
         if args.report:
             args.report.parent.mkdir(parents=True, exist_ok=True)

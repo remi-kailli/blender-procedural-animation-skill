@@ -35,6 +35,7 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 - Any interface migration requires agreement, a version and a strategy for preserving existing actions.
 
 ## Procedure
+
 ### 1. Establish the need/capability/test matrix
 - For each action, record the required range of motion, space, deformation, contact and control.
 - Map each need to an existing capability or one to be built, then to an observable test.
@@ -109,6 +110,8 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 - Disable an animation with `animation_data.action = None`, never `animation_data_clear()`, which also removes the drivers (foot roll, IK/FK switch).
 - Rig tools in a text block (`use_module`) only activate with "Auto Run Python Scripts": say so, or provide the manual run.
 - A joint limit is not a substitute for an interface compatible with the action.
+- Design the interface for the whole character (body, squash and volume, hands, face, secondary accessories), not for the first shot: a rig cut for one walk forces a new rig at each new action.
+- Run `scripts/rig_lint.py` before any delivery (construction rules, `references/control-rig-recipes.md` §0); it replaces neither the capability matrix nor the behavior tests.
 - A stable anchor proves neither a believable contact surface nor the absence of visible sliding.
 - No distance, angle or frame-count threshold is universal.
 - A critique may identify an acting defect without authorizing the rigger to rewrite it.

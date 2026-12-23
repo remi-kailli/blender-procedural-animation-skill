@@ -34,6 +34,7 @@ Scripted construction does not mean primitives, and quality does not require bui
 ## 4. Asset strategy: build, source or generate, per asset
 For each asset record role (hero / support / background), camera distance, deformation needs and how many times it is seen. Then choose:
 - **Parametric build** when the design is specific, must vary, or must deform: model the detail scales the camera sees (openings cut with real depth, trims, insets), not a single bevelled box with a busy texture.
+- **Simulation** when the shape is born from a process (flow, fold, growth, tear, erosion), even if it stays motionless on screen (`references/physics-simulation.md`). Record it as `procedural` in the contract, with its cache folder and settings.
 - **Library or scan asset** when a credible generic object exists (street furniture, vegetation, rocks, furniture, PBR surfaces, HDRI skies). Read the licence on the official site at download time, then record URL, licence, file hash and any modification. Example: Poly Haven and ambientCG both state on their licence pages that their assets are CC0; re-check the page when you use them.
 - **Generated or client asset**: record source, rights and the exact file used.
 - Bound the library search time. If nothing suitable exists, build it with the same detail-scale criteria. Never ship a poor proxy as the final hero prop.
@@ -55,6 +56,7 @@ For each asset record role (hero / support / background), camera distance, defor
 | fx_test | an effect: still proof, then a micro clip of about 3 s at the target quality | still at final look, clip watched in real time, cache and cost record | named reviewer |
 | final | the delivered media | decoded metadata, frame manifest, playback, artistic review | client |
 
+- These stages fit the pilot's gates: stills of the hero components and the set serve gate 3; the motion clip, the effect tests and the longest-held shot serve gate 4; `final` is gate 6. A look criterion is judged on a textured, lit image from the first version; clay only checks relief.
 - A PASS lists its evidence paths. NOT_OBSERVED names who will observe it and when; do not carry it from stage to stage without an owner.
 - Temporal criteria never PASS on stills. Green technical checks never stand for the artistic review (`three-d-quality-review/templates/artistic-review.md`).
 - Respect the client's stop points: when the client stops after the storyboard or a still, no video is produced until they approve.

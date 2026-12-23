@@ -38,7 +38,11 @@ Do not move the character or change the acting to solve a lighting problem.
 - Define the visual and temporal criteria before choosing the winning variant.
 - No engine, shader, palette or view transform is universally prescribed.
 
+## Start early
+Look does not wait for final shapes. From the blockout on: gather or generate the textures, set up the material bench, and show each main element textured and lit beside the reference as early as possible. The shot that stays longest on screen is the main bench, together with the close-up: speed hides nothing there.
+
 ## Procedure
+
 ### 1. Write the target bible
 Describe the palette, value ranges, material families and scale of detail.
 Tie each choice to the intended read, the subjects and the delivery media.
@@ -66,14 +70,14 @@ Do not use texture to hide a silhouette flaw or poor exposure.
 ### 4. Design the lighting
 Compose the value hierarchy and separation according to the bible and the approved framing.
 Test direction, size, intensity and environment through controlled variations.
-If the geometry or camera causes the problem, ask its owner for a decision.
+If the geometry or camera causes the problem, ask its owner for a decision. Do not silently replace a mandatory story effect with its glow or a flash: if the effect stays hidden or absent, send the defect to staging or to the FX owner before the full render.
 For light linking or any specific feature, confirm availability and behavior in the actual version.
 **Output:** documented lighting setup and per-shot exceptions.
 **Gate:** the subject and the dominant information read without moving the character.
 
 ### 5. Test the render over time, when motion is in scope
 For a still deliverable, check the full frame and 1:1 crops at delivery resolution; do not make an animation to satisfy this step. When the project moves to motion, reopen the stability check: approval of the still does not replace it.
-Choose a clip covering reflections, thin edges, shadows and risky motion.
+Choose a clip of about 3 s covering reflections, thin edges, shadows and risky motion, and show it to the client before a full re-render. For an effect sized in pixels at final resolution, attach a 1:1 crop: its absence from a reduced proxy does not prove its absence from the delivery.
 Compare sampling, aliasing and denoising against non-denoised controls when available.
 Evaluate DOF and motion blur only if requested or explicitly proposed.
 Confirm options and limits against the official sources for the version in use.
@@ -91,9 +95,10 @@ Do not assume the viewport and the final file share exactly the same display.
 
 ### 7. Qualify and hand off
 Validate any global look change first on ONE before/after still: same frame, same camera, scene rebuilt from current sources (not an old render), compared at full size, with what changed, what is invisible and the cost of re-rendering the whole film.
-Measure a sample before a long render and have the pilot arbitrate quality vs. cost.
+After replacing a cache or changing its domain, reopen the look and cost checks in the framings concerned, close-ups and slow motion first: the same object name or voxel size keeps neither the share of the frame, nor the light, nor the render time.
+Before a long render, sample each family of shots and weight its cost by its frame count; the mean of a few critical frames does not predict the film. Keep measured time, risk scenario and weighted estimate apart, then have the pilot arbitrate quality vs. cost (`references/workbench.md` §11).
 Check consistency across representative shots without flattening intended variations.
-Deliver the look sources, authorized dependencies, settings and review evidence.
+Deliver the look sources, authorized dependencies, settings and review evidence. State the order in which modules apply; when a setting targets objects created by another integrator, supply a replayable post-integration hook, make the build fail if the hook or its expected targets are missing, and check its state after reopening. A manual edit of the built file does not replace that recipe.
 If no temporal playback or final output was examined, state it explicitly.
 **Output:** updated bible and a handoff distinguishing what is settled, limits and external requests.
 **Gate:** every criterion has evidence or a missing-check status.
@@ -126,16 +131,22 @@ If no temporal playback or final output was examined, state it explicitly.
 - A generated or photographed texture must carry no lighting: ask for orthographic, flat diffuse light, no specular highlights, no shadows; reject or de-light any image with baked reflections, or its light fights the render's and the surface reads as CG again. Derive height, normal and roughness from the albedo; map whole cut faces with a planar projection and make tiling textures seamless for sides.
 - Small transparent elements on an already glossy surface (droplets, beads) stay invisible without a dedicated glossy-only light linked to them alone; disable their shadows when caustics are off, and size them for their on-screen scale or plan a close-up.
 - Compare view transforms (neutral, AgX, filmic) on the same frame before locking: on saturated subjects one transform can wash colours or shift them toward pink.
-- Link rim lights to the subject collection so they do not burn the set.
+- Link rim lights to the subject collection so they do not burn the set. For translucency to read, a back light must actually cross the object at the height of the material; a low or grazing one reaches nothing.
 - Do each lookdev step in a new versioned folder (copy of the previous sources, interface proved by a script) so staging plugs in unchanged.
-- A light volume (steam, smoke) that boils is driven by noise evolving too fast; aim for slow evolution and measure on-screen speed (optical flow on the volume rendered alone) before and after.
-
-- A material that reads as plastic or wax: diagnose in this order, one change at a time on a fixed crop next to the same crop of the reference: silhouette and scale, visible repetitions, contacts, roughness and specular response, and only then texture and subsurface. Most of the gain comes from the first steps.
+- A light volume (steam, smoke) that boils is driven by noise evolving too fast; aim for slow evolution and measure on-screen speed (optical flow on the volume rendered alone) before and after. Apply the domain object's position too: shifted object coordinates can zero the mask, and an invisible volume still costs render time.
+- A material that reads as plastic or wax: diagnose in this order, one change at a time on a fixed crop next to the same crop of the reference: silhouette, thickness and scale of details, visible repetitions, contacts; then how the key strikes the surface (a flat frontal key washes it out and shifts its hue); then roughness and specular response, and only then texture and subsurface. Shader settings plateau while the first steps are wrong. Recipes by property: `references/workbench.md` §9.
 - Subsurface radii that differ strongly per channel shift the hue of thin parts (edges, drips, rims) toward the channel that scatters least, which reads as wax. Keep the radii nearly equal, carry the tint in the base colour, and keep the subsurface scale below the real thickness of the thinnest parts.
 - Do not set a colour by sampling pixels of a reference photo: a pixel includes the capture lighting and exposure, so the sampled value is shifted (often too red or too pale). Adjust by small offsets judged by eye side by side with the reference.
-- A wet or greasy surface reads from one sharp, well-placed specular highlight, not from a clear coat over the whole object; a uniform coat reads as varnish.
-- A material approved in a close-up must be re-checked in every shot that shows it: a wider lens, another light balance or a staging light can turn a saturated colour pale or shift its hue. If a lighting fix leaves the before/after crop unchanged, the cause is in the material; correct it there for those shots and record the change.
+- A wet or greasy surface reads from one sharp, well-placed specular highlight, not from a clear coat over the whole object; a uniform coat reads as varnish. If it stays dull with a strong coat, render each light group alone before touching the shader (`references/workbench.md` §9, "Reflections that do not show").
+- A material approved in a close-up must be re-checked in every shot that shows it: a wider lens, another light balance or a staging light can turn a saturated colour pale or shift its hue. If a lighting fix leaves the before/after crop unchanged, the cause is in the material; correct it there for those shots, as a replayable script, and record the change. Any light duplicated by staging inherits the lookdev exclusions.
 - Thin organic sheets (leaves, folded layers) read as plastic when built as one smooth continuous sheet: model several separate pieces with a thick pale rib, raised veins, uneven torn or ruffled edges that overhang and fall, then add moderate translucency visible against the light.
+- Fixing an excess can create the opposite defect: raising roughness and grain everywhere to remove a varnished look gives a dull, waxed one, and detail added to enrich a material can make it read as another. Restart from the most successful setting of each material, change only the faulty factor, and keep the previous version in the comparison sheet.
+- A background test render must select the GPU itself (the Cycles add-on preferences and the scene device), otherwise it silently runs on the CPU. For a bench of several stills in one session, turn on persistent data.
+- Judge materials without depth of field, or with a small aperture and a focal length well below the focus distance: a long lens focused very close blurs the whole frame.
+- A kit of many props built in one pass comes out generic, because effort is spread evenly. Sort out in advance the ones filmed in close-up, require for each a close-up beside the reference with the test "identifiable without a caption", and plan a second pass for the weak ones on a copy of the kit file.
+- The film stays rendered 3D: a generative model may supply references and textures, never repaint rendered frames.
+- An effect present in the data can still be off frame, hidden or without contrast: check projection, occlusion, on-screen scale and light before adding density or particles (`references/workbench.md` §11).
+- Ideas beyond the material, tested on a short clip first: simulated secondary elements during the motion (dust, chips, drops), a strong back light through translucent parts, more samples and less denoising on close-ups, and sound.
 
 ## Verification
 - [ ] Bible ties palette, values, material and detail to criteria from the brief.

@@ -21,6 +21,7 @@ The pilot remains `procedural-blender-animation`. This role is **mandatory on an
 
 ## When to Use
 - Design the shot breakdown of a 3D film or shot: takes, axes, lenses, cuts, slow motions, rhythm.
+- Remake a third-party reference video in 3D in the same spirit (`references/workbench.md`, "Remake of a reference video").
 - Direct a film from scratch in the production phase, in parallel with lookdev, physics and titles.
 - Improve the directing of an existing cut (optional audit first: `references/audit-protocol.md`).
 - Compare versions or arbitrate an existing cut blindly, **only when the client asks** (`references/blind-evaluation.md`).
@@ -38,13 +39,13 @@ The pilot remains `procedural-blender-animation`. This role is **mandatory on an
 - Inputs: frozen shapes and scene interface, brief, beats/storyboard, feasibility envelope.
 - Outputs, all in the role's own folder:
   - **re-applicable staging script** (from `templates/staging_script.py`): creates cameras, shot markers, light cues, FX helpers and render settings on any version of the model; never touches geometry or materials;
-  - **shared timeline** (`edl_check.py --export-timeline`, shape in `templates/timeline.example.json`): fps, frames, cuts, start/end of the final shot, read by titles and finishing;
+  - **shared timeline** (`edl_check.py --export-timeline`, shape in `templates/timeline.example.json`): fps, frames, cuts, start/end of the final shot, read by titles and finishing. When the film is built with the pilot's assembly scripts, `film.json` is the authority for shots and speeds: report the EDL map in its `local` field per shot (source time x fps + 1) and validate it with `procedural-blender-animation/scripts/film_timeline.py`;
   - `events.yaml`, `edl.yaml`, render map, the **animatic**, its measures, `templates/director-report.md` and the handoff.
 
 ## Working documents
 - `references/method.md`: narrative events, framing measures, path vs timing vs retiming, edit graph and score.
 - `references/effects-repertoire.md`: from intended effect to levers, success signals and pitfalls; falsifiable predictions.
-- `references/blender-recipes.md`: staging script contract, render map frame→(take, τ), masks and framing check, retiming, sound, preview levels.
+- `references/blender-recipes.md`: staging script contract, render map frame→(take, τ), masks and framing check, retiming, sound, preview levels, faster version of a finished film, several sets in one scene.
 - `references/workbench.md`: the one-pass run sheet and a diagnostic tree.
 - `references/audit-protocol.md` (optional): audit an existing cut without rewriting it.
 - `references/blind-evaluation.md` (optional): frozen contract, masking, order, judge sheets, reading results.
@@ -56,8 +57,9 @@ The pilot remains `procedural-blender-animation`. This role is **mandatory on an
 - `scripts/blind_pack.py` (optional): identical encodes, stripped metadata, opaque codes, private key and orders.
 
 ## Procedure
+
 ### 1. Freeze the contract
-Main effect, audience, format, duration budget, editable tracks (image only or image + sound), invariants and the comprehension key (questions + expected answers), written before any render. List explicitly what is **not** an invariant (inherited shot structure, cameras), otherwise the director keeps by caution what it was allowed to change. Conversely, write as invariants the point-of-view choices that define the film (subjective camera, claimed long take, look to camera, format). With synchronized dialogue, forbid retiming and ellipses inside spoken passages. A client mood board gives world and tone, not the breakdown.
+Main effect, audience, format, duration budget, editable tracks (image only or image + sound), invariants and the comprehension key (questions + expected answers), written before any render. List explicitly what is **not** an invariant (inherited shot structure, cameras), otherwise the director keeps by caution what it was allowed to change. Conversely, write as invariants the point-of-view choices that define the film (subjective camera, claimed long take, look to camera, format). With synchronized dialogue, forbid retiming and ellipses inside spoken passages. A client mood board gives world and tone, not the breakdown: write it, or its panels get copied as shots. For a new film, name the older cuts of the project the director must not open.
 **Output:** dated contract. **Gate:** every decision criterion is written before the first render.
 
 ### 2. Describe the film as events — `references/method.md` §1
@@ -77,13 +79,19 @@ Choose the cheapest preview level that shows what is judged (`references/blender
 **Output:** animatic, measures, `director-report.md`, handoff. **Gate:** each prediction marked held, failed or not observable.
 
 ### 6. Submit and revise
-The pilot reviews the animatic and submits it to the client. No final render without approval. Client feedback becomes local edits of the EDL or a take, followed by steps 3-5 on the affected shots only. At integration the pilot applies the staging script on the latest approved look.
+The pilot reviews the animatic and submits it to the client. No final render without approval. Send two or three recommended changes, shot by shot, with the animatic, so one answer can approve both the fixes and the final render. When the client asks for a new rhythm, answer the questions first, then submit a short script table (shot, time, action, speed) with the total duration before a new animatic. Client feedback becomes local edits of the EDL or a take, followed by steps 3-5 on the affected shots only. At integration the pilot applies the staging script on the latest approved look.
 
 ### Optional: audit an existing cut or compare versions
 Only on client request. Audit the existing cut first (`references/audit-protocol.md`), express it as an EDL rendered at the same preview level as the new staging, then follow `references/blind-evaluation.md` with `scripts/blind_pack.py`. Never choose the winner with the score that selected the cut.
 
 ## Pitfalls
 - A camera move, a fast cut or a slow motion without a named effect is a penalty, not a gain.
+- A slow, very tight action shot lets the viewer inspect every CG defect. For an object or spectacle film, plan short shots that move from first to last frame, few extreme close-ups, and slow motion only on the moments of pleasure (`references/blender-recipes.md` §9). Speed hides nothing in the held final shot: put lookdev and effects there.
+- A subject that splits, bursts or reassembles: measure its share of the frame in every shot. Widening to hold the whole stack shrinks it to a thin column in empty space; tighten the gaps, follow the action or frame part of the stack.
+- A thin element that opens or unfolds (wing, sail, panel, petal): check its orientation to the camera at the start, middle and end. Seen edge-on it becomes a line and the gesture does not read; shift the axis or ask the animation owner for a rotation.
+- A subject with a point or a long appendage (beak, barrel, tool) collapses when aimed at the lens; prefer a three-quarter or profile view for the held shot.
+- A final shot held for several seconds keeps one discreet, motivated movement (slow push-in, gliding light, living material), or it reads as a still under a title.
+- When the client asks for "more dynamic" or "more professional", first study real productions of the genre, then rewrite the breakdown naming each borrowed device and its effect.
 - Cutting fast everywhere flattens the accents; a long take can create suspense or calm depending on context.
 - A flash or a luminance or audio peak is not necessarily the event to show.
 - Earning points by adding shots: normalize rewards per event or per second of screen time.
@@ -94,7 +102,7 @@ Only on client request. Audit the existing cut first (`references/audit-protocol
 - To go from a tight insert to the whole subject, try a continuous pull-back of the same camera before a cut; keep cuts for changes of axis or details that bring new information. Product grammar: `three-d-staging/references/workbench.md`.
 - A look change (material, colour, FX) made "for readability" belongs to its owner and must be checked full frame on the render, not only by a colour measure: coloured trails can read as abstract rays and erase the action they should clarify.
 - A staging saved into a shared .blend is lost when lookdev or physics deliver a new version: deliver a script, never an edited scene.
-- A staging script that duplicates or adds lights must carry over the lookdev light linking: a copied key light that lights every object can re-light a material that lookdev had excluded and lit on its own, flattening it. Check approved materials on one final-quality frame per shot after staging.
+- A staging script that duplicates or adds lights must carry over the lookdev light linking: a copied key light that lights every object can re-light a material that lookdev had excluded and lit on its own, flattening it. Name the receivers explicitly rather than mixing included children and excluded objects, and let each dedicated look light follow the level of the key shot by shot. Check approved materials on one final-quality frame per shot after staging, wide shots included.
 - `measure_video.py` detects black through the 99th percentile; on dark or grainy films pass `--gain 2` for the sheets, otherwise readable images are judged unreadable.
 - Measured "cuts" include lamp flicker, flashes and sudden appearances (`micro` segments); and cuts between shots of the same set and light can be missed: look for isolated one-frame `flow_p95` peaks in `frames.csv` and check frame by frame.
 - Put EDL shot edges on the frame grid (multiples of 1/fps); `ease_*` curves reach 0× at the edges and trigger `rate_bounds`: use a point curve for a slow motion that does not freeze.

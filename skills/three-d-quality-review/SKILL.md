@@ -38,6 +38,7 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - Every finding must link version, frames/timecodes, method and accessible evidence.
 
 ## Procedure
+
 ### 1. Define what is being judged
 - Break the brief down into observable criteria: intent, rhythm, weight, contacts, readability, look and delivery, per mandate.
 - Start from the quality contract's criteria when one exists; flag any criterion that is only an adjective ("cinematic", "premium") as unreviewable until it names what is visible.
@@ -75,6 +76,7 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - Distinguish measured value, chosen threshold and perceptual conclusion; do not merge them.
 - For contacts, load the intended tool only if it actually exists; see the workbench.
 - Sampled positions/orientations and clearances certify neither the whole surface nor unmeasured intervals.
+- Compare the threshold the check used with the one in the brief and in earlier versions: a PASS can come from a threshold relaxed along the way rather than from a fix. Report the measured value against the original target, as a deviation to accept or refuse on the image, not as a success.
 - A green probe does not cancel a visual defect; a red probe requires checking its reference frame.
 - Do not invent any other automated audit or announce the execution of an absent tool.
 **Output:** measurements attached to their coverage and limits, separate from visual observations.
@@ -96,6 +98,8 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - Give it to a fresh agent that did not author the work. When a first impression is wanted, show previous verdicts only after that agent's own viewing, and keep the first impression separate from the later comparison with the brief.
 - Find structural causes and unreadable intentions before proposing micro-fixes. Tell a storyboard weakness from an execution weakness; resolution, sampling or polish never cure a story or staging problem.
 - Base findings on sequences and timecodes, stating what is visible on frames, what is inferred from durations and what needs continuous playback or listening; candour does not license invented temporal perception.
+- **Judge the intended effect, not only the defects.** When the film must provoke a reaction (desire, emotion, fear, purchase), give one review to a fresh agent in the role of the domain expert (the trade of the subject and a director of the genre), apart from the 3D audit: a series of technical reviews can fix every defect and approve a film that provokes nothing. Run it from the animatic and the first clip, since it bears on concept, subject scale and action, too costly to change after the final render. Mandate, inputs and use of the result: `references/workbench.md`, "Review by a domain expert".
+- To compare two cuts or audit a staging, follow `three-d-mise-en-scene/references/audit-protocol.md` and `three-d-mise-en-scene/references/blind-evaluation.md`.
 - Deliver a few rebuild priorities and the choices to discuss with the client before production resumes; a request for critique is not an implicit mandate to modify or re-render the film.
 - Report it beside, never inside, the technical audit: green probes, a passing contract linter or a decodable file are not artistic approval, and a beautiful frame does not cancel a failed probe.
 **Output:** an artistic verdict per criterion with evidence, independent of technical statuses.
@@ -106,7 +110,7 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - Label the cause "hypothesis to verify" until a diagnosis establishes it.
 - Assign an owner and a revalidation criterion, without imposing an out-of-mandate solution.
 - Modify neither rig, nor body, nor hands, nor look; pass requests to their owners.
-**Output:** prioritized list with no arbitrary scores out of five or unsupported opinions.
+**Output:** prioritized list with no unsupported opinions; no numeric scores, except in the artistic review, where they serve to compare two versions.
 
 ### 8. Review the fix and deliver the verdict
 - Compare the new version with the initial defect; redo the affected observations and nearby regressions.
@@ -131,6 +135,9 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - Repeating NOT_OBSERVED from stage to stage without naming who will observe it, and when, is a planning defect to report to the pilot.
 - Agents overrate their own look work (PASS on materials that still read waxy or plastic). Judge close-ups at full resolution yourself and give the client a verdict per element: progress made, and what still reads as CG.
 - A fix whose before/after crops of the same frame are identical targets the wrong cause; do not accept it, ask for the cause.
+- A GO must not erase the remaining weaknesses. Before a long render, compare each main element with the reference, crop against crop at full resolution, and attach the list of accepted deviations with the shots and durations where they show. A material or contact defect on the main subject, visible in close-up or in the final shot, stays at least major even when every requested fix is done: a re-review limited to those fixes misses what the first one did not report.
+- Compare each new version with the reference AND with the previous version, element by element, at equal size: a pass that raises the overall level can degrade a material that already worked. Report steps back together with progress.
+- Look for unintended readings: view each organic shape (run, fold, smoke, folded part) alone, in close-up and in silhouette, and ask what it resembles out of context. A run that suggests a limb, or an object that suggests another, takes all the viewer's attention while measures and likeness are good. It is a shape defect for modeling; no texture fixes it. For a material that deforms, check every frame of the deformation, since the unwanted reading often appears between two good key frames. Do this before calling a shot the best one.
 - A contact sheet (one frame every N plus full-resolution crops) is evidence of composition and defects, not of rhythm; report "real-time playback: NOT_OBSERVED" when only stills were seen.
 
 ## Verification

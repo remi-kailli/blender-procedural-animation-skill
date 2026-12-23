@@ -5,6 +5,7 @@ Load this when the shot moves machines, vehicles, rolling or orbiting objects, o
 ## Choose the method
 - A deterministic integration (rolling along a curve, ballistic flight, motion on a surface of revolution, kinematic steering) is often more art-directable and repeatable than a rigid-body solver. Choose by the need for exactness, repetition and art direction.
 - When motion drives the layout, simulate first and place the receiving geometry (ramps, landing zones, obstacles, the road) where the object actually arrives. Building the set first and forcing the trajectory produces visible cheats.
+- A free fall or an impact seen on screen, soft supports and piles are not paths: simulate them (`references/physics-simulation.md` sections 1 and 4). What a machine carries, pours or throws takes its transform and velocity from the evaluated machine at release.
 - Keep the motion parameters (speed profile, path, radii) in the source and bake keys for rendering; the baked file must replay without the script.
 
 ## Periodic flows and junctions

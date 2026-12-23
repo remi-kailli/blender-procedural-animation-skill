@@ -1,147 +1,177 @@
 ---
 name: procedural-blender-animation
 description: "Use when producing 3D animation. Brief, preview, verify."
-version: 1.6.0
+version: 2.0.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [3d, blender, animation, production, quality]
-    related_skills: []
+    related_skills: [three-d-modeling, three-d-lookdev, three-d-mise-en-scene, three-d-finishing, three-d-quality-review]
 ---
-# 3D production and animation: a working framework for agents
+# 3D production: the pilot
 
-Produce an animation, a still or a set from the current brief, with justified decisions, observable criteria and evidence-backed gates. The framework is independent of the character, the previous film, the art style and the rig architecture. Python-driven Blender is one way to deliver, not an obligation to build everything from primitives: sourced assets, scans, PBR textures and HDRIs are legitimate when their provenance is recorded. Nothing here guarantees a cinematic result; it makes the target checkable and stops work where the client must judge.
+Produce a convincing film, shot or 3D still, whatever the subject: character, set, mechanism, product, material or effect. This file gives the working order and the gates; the detail lives in the references and the craft skills. Nothing here guarantees a cinematic result: the gates make the target checkable and stop work where the client must judge.
+
+**Three ideas govern everything else.**
+1. **Prove early, produce after:** the hardest part is judged at final quality before the rest is built.
+2. **One component, one owner from end to end:** the shape, material and motion of an element are tuned together, not one after another by crafts waiting for each other.
+3. **Use every tool from the first hour:** generated or scanned textures, simulation, GPU, parallel agents.
 
 ## When to Use
-- Creating a film, a shot, a still, a set, an animated character or a 3D sequence.
-- Raising the visual level of a set, a look, an effect or a motion to match references.
-- Analysing a reference before production.
-- Do not use to impose the assets, recipes or artistic choices of a past project on a new one.
+- Creating or improving a film, a shot, an animation, an animated asset or a 3D still.
+- Raising a set, a look, an effect or a motion to the level of a reference.
+- Do not use to impose the assets, recipes or choices of a past project on a new one.
 
-## Core contract: learn without copying
-- Take the current project's brief and references as the source of intentions and constraints.
-- Keep lessons in the form **symptom → possible cause → diagnostic method → validation criterion**. Do not keep, in the general method, a history of fixes, solved poses, or the colours, angles or timings of an earlier film.
-- Distinguish an earlier in-house production (never an implicit model, acting template or gag library) from a reference the client explicitly chooses for this brief (it may define character, proportions, art direction and visual standard). A new shot requires a new action or staging, not necessarily a different character or style.
-- Reuse a tool or asset only after auditing its relevance, availability and rights. No script, palette, time of day, set type, lighting, face type, shot count or rig chain is inherited without justification.
-- Store project-specific decisions in the project folder, never as universal prescriptions of the skill.
-
-## Tool names
-Tool names in this suite (`terminal`, `read_file`, `search_files`, `skill_view`, `vision_analyze`, sub-agent delegation) are those of Hermes Agent. On another agent, use its equivalent: shell, file read, search, open the skill file, view the image, spawn sub-agents. The mapping table is in the repository's `docs/COMPATIBILITY.md`.
-
-## Prerequisites
-- Current brief: goal, audience, action/message, subject, art direction, deliverables, constraints and stop points.
-- References and assets, with provenance and rights where needed.
-- Environment discovered on the machine: software, versions, engines, hardware, encoders, and the real means of video playback and listening. Do not assume a path, a GPU or a historical install.
-- If the project exists: read its documentation and actual state before changing anything. Preserve approved versions and work unrelated to the request.
-- If information is missing: pick a reversible default and say so; ask only if the decision materially changes the result, the cost or the scope.
-
-## Intake: five essential questions
-Before building anything, ask only what the request and its attachments do not already answer, in a single form with a proposed default for each question:
-1. **Goal, format and length:** what should the viewer feel or do, and for which use? (default: inferred from the request; aspect ratio and length from that use)
-2. **Complete visual references** (subject from several angles, materials, mood)? If missing or partial, generate them (question 3), show them as one labelled board and wait for approval before modelling: they become the look lock.
-3. **Image generation model** available (which one, how it is accessed)? It produces references and photographic textures. Without one, work procedurally and from licensed libraries, ask the client for references, and state the realism ceiling this implies.
-4. **Realism level:** photoreal or stylised? It decides between procedural-only surfaces and photographic textures, and drives render cost.
-5. **Validation points:** a short excerpt (about 3 s) before the final render, or a full low-quality preview? (default: short excerpt first)
-Decide everything else (brand, sound, deliverables) by reversible default and write it in the brief. Record the answers in the project brief that every stage and agent reads, update it after each client feedback, and announce the planned pipeline (roles, order, stop points) before launching.
-
-## Working documents
-- `templates/sequence-brief.md`: neutral brief and delegation contract.
-- `references/visual-quality-contract.md` + `templates/quality-contract.md`: admission, observable criteria, fidelity tier, asset strategy, budgets, gates, approvals.
-- `references/quality-pipeline.md`: stages, responsibilities and gate criteria.
-- `references/acting-and-shots.md`: intention, poses, rhythm, camera and error diagnosis.
-- `references/premium-animation.md`: reference analysis, rig capabilities and demanding finishing.
-- `references/fx-and-simulation.md` + `templates/fx-contract.md`: when to simulate, credible effect classes, caches, proof ladder.
-- `references/mechanical-motion.md`: machines, vehicles, rolling, steering, slip, periodic flows.
-- `references/techniques.md`: implementation choices, checks and general technical pitfalls.
-- `references/agent-contract.md`: division of crafts, control ownership, handoffs, pilot integration practices.
-- `references/imported-characters.md`: third-party or client mesh/rig (intake audit, licence, shared skeleton, posing a rig with unknown local axes).
-- `references/fx-showcase.md`: technique showcase micro-shots (animated screen, material morph, assembly, bullet time, voxel teleport, volumetric light, style change from the passes of one render).
-- Reusable rig and motion (craft skills): `three-d-rigging/references/control-rig-recipes.md` + `three-d-rigging/scripts/` (humanoid control rig, qualification); `three-d-body-animation/references/mocap-locomotion.md` + `three-d-body-animation/scripts/` (capture measurement, retarget, walk/run/jump plan, contact probes).
-Load the references useful for the current work; their techniques are conditional, not a catalogue to apply in full.
+## Standing rules
+- The current brief and references are authoritative. No earlier film is an implicit model.
+- **Pure 3D:** image generation serves references and textures, never to repaint rendered frames.
+- Copy every client reference into the project's `refs/` folder: an attachment is temporary.
+- Preserve approved versions. Delete nothing and close no program you did not start without agreement.
+- Show visuals at every stage and say whether each is a generated reference, a blockout or a render. Keep at least one telling image of every trial before cleaning its folder.
+- Say what was actually seen: still, contact sheet or real playback. Without playback, rhythm and stability are `NOT_OBSERVED`.
+- Respect the client's stop points; a request for a still authorises neither a sequence nor a test clip.
+- Tool names written in this suite (`terminal`, `read_file`, `vision_analyze`, sub-agent delegation) stand for your agent's equivalents: shell, file read, image view, spawned agents (table: `docs/COMPATIBILITY.md` in the repository).
 
 ## Procedure
-### 1. Frame the result
-Write the brief with confirmed choices, assumptions, exclusions and success criteria. Distinguish new work, continuation and revision, and creative proposal, still, animated preview and final film: a request for a still authorises neither a sequence, nor a camera move, nor a test clip. Follow the client's order of work and stop points (for example the set's visual level before the story). Estimate preparation, iterations and rendering from a local measurement. If perceptual review (real-time playback, listening) must be human, name that reviewer now.
-**Output:** workable brief, clear scope, stop points and reviewers.
 
-### 2. Set the visual target before building
-Inspect every reference at full size and in crops before writing scene code; analyse motion, apparent rig, camera, art direction, materials and editing separately, keeping observation, hypothesis and proposal apart. Turn them into observable criteria (mass and scale, macro/meso/micro detail, materials, lighting, composition, atmosphere, motion, delivery), choose the fidelity tier, the source of each asset and the budgets, then define gates with their evidence. Lint the contract with `scripts/quality_contract.py`.
-**Output:** a quality contract that passes the linter, agreed with the client where it changes scope.
+### 0. Frame the work and prove the tools (before any geometry)
+Ask in one go the questions the request does not answer, each with a reversible default:
+1. goal, intended effect on the viewer, format and length;
+2. visual references; without any, generate a board and have it approved;
+3. image generator available;
+4. photoreal or stylised;
+5. validation points wanted (stop points);
+6. sound: none, ambience, music or voice, and who supplies it.
 
-### 3. Validate design and feasibility
-Define the action, key poses and necessary transitions. A storyboard to approve before production is real illustrated boards (numbered shots, durations, action, expression, camera, transitions, motivated effects), not a text table or a collage of one old angle; count shots, frames and durations from one structured source, label drawings and proxies as previs, and wait for explicit approval before animation, final simulation or video render. Choose the rig from the capabilities these actions require. Test ranges of motion, deformations, contacts and risky framings before full animation.
-**Output:** readable poses and passed capability tests, or an explicit adaptation of the design.
+Defaults and consequences of each answer: `references/quality-pipeline.md` § Intake. Inspect every reference at full size and in crops before writing scene code, then turn them into observable criteria (`references/visual-quality-contract.md`, linted by `scripts/quality_contract.py`).
 
-### 4. Prove the look on stills, in order
-Baseline still (set alone, planned framing) → integration still (subject and main props in the approved set) → motion. Review each still at full size and in 1:1 crops against the criteria; wait for approval when that milestone is a stop point. Freeze each approved still, its scene and dependencies with `scripts/approval_manifest.py`.
-**Output:** approved, hashed stills; the next stage starts from a copy.
+**Subject left open by the client:** propose three truly different concepts, each with a generated mood image you have looked at, the intended effect, the sequence in seconds and the riskiest point. Compare what each one shows off, recommend one, then wait for the choice. State that these images are moods, not renders: otherwise they become a quality promise.
 
-### 5. Build the motion
-Block so intention and duration can be judged. Design the overall motion and the supports before the detail. Work on paths and spacing; then add useful secondary actions. Do not confuse fluidity with smoothing or constant jitter. The first frame of a shot built on an approved still matches that still within a stated tolerance.
-**Output:** a complete, low-cost animated preview of the modified shot, at delivery speed.
+Then run `scripts/preflight.py`. It performs a real small render, an encode and a mini GPU simulation. Also test, **from a sub-agent**, one image generation and two agents in parallel, then declare the result to the script. A missing tool is repaired now or written in the brief with its fallback: discovered on the way, it costs hours.
 
-### 6. Critique, then fix
-Examine still poses, real-time playback, slow motion and consecutive frames at risky moments. Keep the technical audit (probes, manifests, metadata) separate from the artistic review against the references and the story. Fix intention, weight, paths, contacts and framing first; embellishments must not hide these problems. A stage whose required criteria still fail is "delivered for review" or REVISE, never "OK" because the files exist. Check text margins on the whole encoded frame and the actual reading time of on-screen text before a costly render.
-**Output:** blocking defects resolved and remaining limitations documented.
+**Gate 0:** written brief; no `FAIL` or `NOT_TESTED` without a written fallback (`--fallback`); disk space set from the film; an agent limit high enough for the components and the review.
 
-### 7. Validate effects and the animated look
-Take each effect through the proof ladder of `references/fx-and-simulation.md`: unit test, scene probe, still at final look, then a micro clip of about 3 s watched in real time, before any large render. Check readability and temporal stability at delivery size. Do not impose a universal background, contrast, shader or colour treatment.
-- To change the look of an already rendered film (background, palette, lighting): render two variants plus the current look on the same still, in the film's exact camera and framing (otherwise the client compares framings, not looks), side by side and labelled; let the client choose; apply the choice to the whole film behind a switch (for example an environment variable) that keeps the old look reproducible; announce the re-render cost before launching.
-**Output:** effects and look approved on the micro clip, with measured cost.
+### 1. Split into components and choose the method
+List what will be seen on screen. For each component: nature, shots where it appears, largest size on screen, duration, difficulty. Mark as **hero** those that carry the film's effect or stay long in close-up: they get most of the time. The others take the simplest route that holds in their framing.
 
-### 8. Render, assemble and deliver
-Measure the cost of a sample before the long render. Render at delivery resolution (a lower-resolution render is a declared preview, never upscaled into fake HD), as a resumable, versioned frame sequence. Check frame count against frame rate × duration, the final encode, sound if any, cuts and first/last frames. Deliver the actual file, the sources that produced it and a short report: verified, limitations, changes (`three-d-finishing`).
-**Output:** a readable, checked final media file, with reproducible sources and settings.
+| Nature of the component | Default route |
+|---|---|
+| Rigid, mechanical, architecture, manufactured object | Classic Blender modelling, constraints and drivers; scanned assets when they fit |
+| Character, creature | Shape, rig and surface under one owner; simulation for clothing, hair or flesh when visible |
+| Set, terrain, vegetation | Free scanned assets, procedural scattering; simulation if erosion, accumulation or growth is seen up close |
+| **Organic matter, or a shape born from a process** (flowing, melting, creasing, growing, tearing, crushing, eroding) | **GPU simulation (CUDA) from the first shape**, even for a motionless state. Exceptions: simple cloth in the built-in solver; a stable organic volume (face, rock) is sculpted |
+| Gas, fire, liquid, destruction | Built-in solver if it is enough; otherwise custom GPU simulation |
 
-## Agent organisation
-Load `references/agent-contract.md` before delegating or integrating several crafts; it also holds the pilot's integration practices. The in-depth skills are three-d-staging, three-d-mise-en-scene, three-d-modeling, three-d-rigging, three-d-body-animation, three-d-hands-contacts, three-d-lookdev, three-d-finishing and three-d-quality-review. Load the relevant craft skill; do not replace its content with a persona in the prompt. A single agent may use several skills if the scope is simple.
-- The pilot owns the brief, the quality contract, artistic consistency and stage-gate decisions.
-- Delegate by deliverable; no fixed number of agents. Parallelise only independent work, with inputs, outputs, dependencies and one owner per file.
-- Do not force each agent to copy a previous script. Discover the project's interfaces and decide what gets reused.
-- The critic receives the media actually available, reports the limits of what it could observe, and never claims a playback it did not do.
-- Avoid concurrent renders on the same GPU without a measurement showing a benefit; CPU preparation and writing can proceed in parallel.
+**When to go to CUDA.** It suits organic matter and shapes that classic Blender modelling cannot produce credibly. Sorting question: *can the shape be described by dimensions and a few operations?* Yes: classic modelling, faster and more precise. No, because it results from forces, contacts or growth: simulate it. Do not sculpt frozen an element that must move later; the work would be done twice. Methods, limits and the fallback without a compatible card: `three-d-modeling/references/workbench.md` § 9 and `references/physics-simulation.md`.
 
-## Agent workflow
-Run production in phases: intake → frozen form → parallel production (lookdev, physics settle, directing, titles) → animation → integration → independent review → finishing, with client approvals at the references, look stills, animatic, preview and delivery. The phase table, parallelism and rules are in `references/agent-contract.md` § Agent workflow. Directing (`three-d-mise-en-scene`) is mandatory for any animated shot and is done once for the whole film; shape changes go back to the form phase and physics is re-run.
+**Gate 1:** component table in the brief, with method, owner and time budget.
 
-## Short pipeline tests
-- When the client wants a quick check of the chain, produce a micro-shot at the requested duration with one readable action and the minimum number of shots. Do not turn the trial into a full production.
-- Set separate criteria before delegating: fidelity to subject and art direction, rig capabilities, motion quality, contacts and media compliance. Technical success of the chain does not prove visual quality equivalent to the reference.
-- If the test covers the character and art direction of an explicit reference, keep their visible invariants: reduce resolution, sampling and set dressing rather than removing what the client wants to judge. A grey scene is an intermediate diagnostic, not the test.
-- Check representative poses in the planned framing before rendering the preview (silhouette, proportions, face, colour masses, readability); fix structural deviations or declare them, never hide them behind grain, outlines or effects.
-- Make the requested roles actually contribute and integrate their outputs; an assignment of personas or unintegrated files is not a proven chain.
-- Deliver the actual preview with criteria observed, defects and checks not performed, then stop for approval before costly finishing unless the brief pre-authorises the next stage.
+### 2. Unblock everyone (20 to 30 min)
+- **Scene interface:** names, scale, reference frames, rest position, provisional camera, colour management.
+- **Simple blockout** of each component at the right proportions (dimensions measured on the profile board), used as a stand-in.
+- **Shared time, anatomy and paths** in a module of pure functions that everyone imports; test it with measurements, then on a contact sheet of the whole film, before dispatch (`references/agent-contract.md` § Control contract).
+- **`film.json`:** shots, speeds, cameras, module order (format in `scripts/film_timeline.py`).
 
-## Walk, run, jump: a reproducible chain
-1. Character: audit (`references/imported-characters.md`) or built model; qualified control rig (`three-d-rigging`). If the project will reuse the rig, save it as an asset with its script, tests and notes.
-2. Reference: a licensed capture of the requested gesture measured with `three-d-body-animation/scripts/cycle_fit.py`, or the typical values of `three-d-body-animation/references/mocap-locomotion.md`.
-3. Motion: retarget if the morphology is close; otherwise a procedural plan fed by the measurements, with a "measured → kept/changed → why" table fitted to the anatomy.
-4. Contact and extension probes, profile and camera contact sheets, an animated preview of a few seconds, then client approval before finishing. After a retarget, feet and toes of a different length can pierce the floor during push-off: measure the real mesh tip (end bones rarely match it) and raise the foot control by the measured deficit at heel, ball and tip.
+Then launch in one dispatch: one owner per hero component, one for the secondary components, global light, directing, then titles and sound if the film has any. One agent can hold several small roles. Nobody waits for a final shape. Each role delivers a replayable `apply(scene, shot_id)` module in its own folder.
 
-## Efficiency without skipping validation
-- Group coherent changes and check the affected moments first.
-- Lower resolution, samples and complexity to judge motion; do not replace the animated preview with a few stills. A purely static retouch can be validated on stills.
-- No historical iteration cap turns a blocking defect into an acceptable result. Before a long render or an out-of-scope overhaul, get approval; if the budget cannot reach the target, propose an explicit scope reduction, not a quality that is only claimed.
+**At dispatch, start the progress capture:** the assembled scene with whatever exists, from two or three fixed framings, every 15 to 20 min, with the blockout as the starting image. Report to the client at each capture: image, what progressed, defects, revised end time. These views reveal the defects between components that no role sees alone, and give a timelapse at the end. Recipe: `references/delegation-and-reporting.md` § Progress capture.
+
+**Gate 2:** the blockout assembles by script; if there are several roles, they are really running at the same time.
+
+### 3. Judge each hero component within the first hour
+First version **textured, lit and compared with the reference at equal size**, in the planned framing. A grey shape does not say what the texture will add or hide, so useless details get refined. Then iterate on the most visible gap, one factor at a time, keeping the previous version on the board.
+
+- Two passes without visible progress: change the method, not the setting.
+- If the component still resists: reduce its size or time on screen and tell the client.
+- If the client wants to approve the look in steps: baseline still (set alone), then integration still (subject and main props in the approved set), then motion. Freeze each approved still and its dependencies with `scripts/approval_manifest.py`.
+
+In parallel, directing delivers **one animatic at final rhythm**, judged by a fresh agent playing the domain expert and the target audience: is the intended effect there? (`three-d-quality-review`, artistic review).
+
+**Gate 3:** animatic accepted; each hero is recognisable without a caption and close to the reference.
+
+### 4. Prove the film: excerpt and longest-held shot
+Produce at final quality **an excerpt of about 3 s of the strongest moment** and **one image of the shot that stays longest on screen**. The excerpt proves motion and effect; the held shot shows the defects speed will not hide. For a transformation, check its midpoint before launching the excerpt: it is the state that fails most. Each effect first passes its still proof, then a micro clip of about 3 s (`references/fx-and-simulation.md`). Critique by an agent that produced nothing, then the client's opinion if that point is planned.
+
+Fix here, never later: a material defect repeats in every shot.
+
+**Short film (under 15 s or three shots at most):** merge gates 3 and 4, make do with a shot table and an animatic, and a five-line report per role (done, files, evidence, defects, next).
+
+**Gate 4:** GO from the critic on both, or a defect explicitly accepted by the client. If the client asked to continue without them, keep the internal check and carry on.
+
+### 5. Extend to the film
+One independent scene per shot, from the proven components. Follow `references/agent-contract.md` § Extending an excerpt into a full film. Reassemble **every** shot after the last delivery, then look at at least one final image of each: new angles, start, strong moment, end.
+
+**Gate 5:** every scene is final and newer than its modules; no check image shows a blocking defect.
+
+### 6. Render, edit, verify
+Measure the time per frame on each family of shots and announce the duration. Launch a resumable render, most important shot first, at delivery resolution: a smaller render is a declared preview, never upscaled into fake HD. If the film goes through grading, titles or compositing, render in `EXR`, write the finished images as PNG in another folder, then encode with `--renders`. Then check the encoded file: frame count, full decode, contact sheet, cuts, texts, sound. Deliver the light version first, the master beside it, with the remaining defects stated plainly.
+
+**Gate 6:** the delivered media was reviewed, and the limitations are written down.
+
+## Scripts provided
+Use them as they are instead of rewriting them; they know no subject. Usage is in each header. Declare in `film.json` (`depends`) the textures, caches and libraries the scenes read: otherwise a change in them makes nothing stale.
+
+| Script | Role |
+|---|---|
+| `scripts/preflight.py` | Proves GPU render, encoding, simulation, disk |
+| `scripts/film_timeline.py` | Shots, continuous speeds, film frame to local time, shutter |
+| `scripts/assemble_shot.py` | Assembles a shot; refuses a missing module |
+| `scripts/render_frames.py` | Resumable render; refuses a draft or stale scene, redoes frames from another version |
+| `scripts/gpu_lock.py` | Shares the card; always releases the lock |
+| `scripts/encode_film.py` | Refuses missing, draft or mixed frames; encodes, verifies, makes the sheets |
+| `scripts/quality_contract.py` | Lints the visual quality contract |
+| `scripts/approval_manifest.py` | Hashes approved files, checks frame sequences |
+| `scripts/blender_scene_audit.py` | Audits a scene before a long render or a delivery |
+| `scripts/vehicle_motion_audit.py` | Checks rolling, steering and slip tracks |
+| `scripts/blender_recipe_check.py` | Re-checks the cited Blender recipes on the installed version |
+
+```bash
+python scripts/gpu_lock.py run --lock gpu.lock --role ROLE --wait 1500 --timeout 600 -- blender -b shot.blend --python-exit-code 3 --python scripts/render_frames.py -- film.json frames
+```
+
+## Dividing the work
+- **By component**, not by craft: an owner loads several skills (shape, material, simulation). Keep separate what concerns the whole film: directing, global light, titles, assembly, critique.
+- The number of agents follows the number of independent components. A simple subject can fit in one agent, **except the critique**, always given to another.
+- Global light has a single owner; a component owner asks for a lamp linked to its element and does not change the others.
+- Give each role: exact inputs, exclusive folder, expected output, definition of done, time allowed, and the order to deliver a usable version early.
+- Look at the delivered images yourself before passing them on. Full contract: `references/agent-contract.md`.
+
+## Working documents
+Load only what serves the current stage.
+- `templates/sequence-brief.md`: brief and delegation contract.
+- `references/agent-contract.md`: ownership, interfaces, from excerpt to film.
+- `references/delegation-and-reporting.md`: steering agents, progress reports, unattended production.
+- `references/visual-quality-contract.md`, `templates/quality-contract.md`, `templates/quality-contract.example.json`: observable criteria, fidelity tier, asset sources, budgets, approvals.
+- `references/physics-simulation.md`: when and how to simulate, GPU solvers, vapour, fire, integration.
+- `references/fx-and-simulation.md`, `templates/fx-contract.md`: credible effect classes, caches, proof ladder, one contract per effect.
+- `references/mechanical-motion.md`: machines, vehicles, rolling, steering, slip, periodic flows.
+- `references/techniques.md`: free assets, assembled objects, Blender pitfalls.
+- `references/field-lessons.md`: rework, short tests, efficiency, production pitfalls.
+- `references/quality-pipeline.md`: intake defaults, gate criteria, checks on poses, motion and contacts.
+- `references/acting-and-shots.md`, `references/premium-animation.md`, `references/imported-characters.md`: characters.
+- `references/fx-showcase.md`: showcase effects, transformations of one material or surface into another.
+- `references/suite-maintenance.md`: before any change to these skills.
+
+Craft skills: `three-d-staging` (story), `three-d-mise-en-scene` (camera, cuts, rhythm), `three-d-modeling`, `three-d-rigging`, `three-d-body-animation`, `three-d-hands-contacts`, `three-d-lookdev`, `three-d-finishing`, `three-d-quality-review`.
 
 ## Pitfalls
-- Green probes, a passing linter or a decodable file never excuse you from looking at the render; a beautiful still never validates motion.
-- A procedural build of single boxes with noisy materials reads as a greybox; procedural does not mean primitive (`references/visual-quality-contract.md` §9).
-- An effect added to the set needs a visible, consistent cause; spheres, sine scaling and bloom are not an explosion unless that stylisation was asked for and approved.
-- A correct pose at the extremes does not guarantee a collision-free transition; a correct minimum distance proves neither the contact surface nor the orientation.
-- A more complex rig, extra frames per second or more samples do not fix an unreadable intention; springs, noise and head jitter replace neither rhythm, weight nor acting.
-- A numeric value that worked in one project is not a universal rule: units, proportions, frame rate and style matter.
-- Before a close pass near the set, probe the evaluated bounding boxes of the parts involved against the trajectories: the camera compresses distances.
+- **One agent models for hours** while the others wait, with neither texture nor simulation. Gate 2 exists to prevent it: check that the roles are really running.
+- **A technically clean film that provokes nothing:** defect reviews do not see it. The domain expert steps in from the animatic.
+- **Leaving the longest-held shot to the end:** that is where weak materials show most.
+- **Counting on speed, blur or grain to hide a defect:** they help in action, never on a held shot.
+- **Reusing a scene assembled before the last delivery:** it keeps the old settings without a visible error.
+- **Simulating what can be modelled in ten minutes**, or sculpting by hand what a flow created: sort with the question of step 1.
+- **Waiting for every role before assembling:** each component is beautiful alone, but one hides another, withdraws too early or transforms in the wrong order. Assemble from the first modules, even incomplete.
+- **Checking a material decision in Workbench or grey**, or a rhythm decision in a final render.
+- Green numeric checks never excuse you from looking at the image; a beautiful still never validates motion.
 
 ## Verification
-Documentation check of the suite via `terminal`: `python3 "<pilot_skill_dir>/scripts/validate_suite.py" --skills-root "<skills_dir>" --report "<new_report.json>"`. It verifies files, required fields, local links, orphan documents and Python syntax; it does not validate a film. The contract, manifest, vehicle and Blender audit tools state their own scope in their headers; `scripts/blender_recipe_check.py` re-checks the cited Blender API recipes on the installed version without rendering.
-
-- [ ] The project derives from the current brief and its inspected references, not from a past video.
-- [ ] The quality contract passes the linter; every criterion is observable and every PASS has evidence.
-- [ ] Each approved milestone is hashed and still intact; later stages started from copies.
-- [ ] Intention, silhouette, weight, contacts, paths and transitions were judged in motion.
-- [ ] Effects passed their still proof and micro clip before the large render.
-- [ ] The encoded media, frame count and any sound were checked; nothing is declared watched or listened to without it happening.
-- [ ] Technical audit and artistic review are reported separately, with limits and NOT_OBSERVED owners.
-- [ ] New lessons are general; parameters and history stay in the project.
+- [ ] Gates 0 to 6 passed, or the deviation written with its reason.
+- [ ] Each component had a justified method and a comparison with the reference.
+- [ ] Excerpt and longest-held shot judged at final quality before the rest of the film.
+- [ ] Critique made by an agent that is not the author; technical audit and artistic review reported separately.
+- [ ] Approved milestones still match their manifest; later stages started from copies.
+- [ ] Encoded media reviewed; whatever was not seen in playback or heard is declared.
+- [ ] Report: skills loaded, agents launched, stages skipped, remaining defects.

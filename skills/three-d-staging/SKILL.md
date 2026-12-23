@@ -14,7 +14,7 @@ metadata:
 
 Turn a brief into testable narrative and visual proposals.
 The pilot remains `procedural-blender-animation`; this specialty does not direct the whole production.
-Own the storyboard and the camera, not the body animation.
+Own the storyboard and the working cameras, not the body animation; the final camera belongs to `three-d-mise-en-scene` when that role is active.
 Related: `three-d-mise-en-scene` turns this intent, beats and storyboard into measured framing, cuts, speed and retiming for the whole film (cameras, EDL, animatic, re-applicable staging script); staging keeps the intent.
 
 ## When to Use
@@ -40,6 +40,7 @@ Related: `three-d-mise-en-scene` turns this intent, beats and storyboard into me
 - Define local criteria before the variants, not after picking the favorite.
 
 ## Procedure
+
 ### 1. State the intent
 Write what the viewer must understand, anticipate and feel.
 Distinguish subject, observable event and the change between start and end.
@@ -53,6 +54,7 @@ Break the sequence into units of change, not a list of movements.
 For each beat: incoming state, new information, action, consequence and transition.
 Estimate durations as hypotheses; identify comprehension dependencies.
 Delete or merge beats that change nothing for the viewer.
+In an object or product film, desire comes from what happens to the subject, not from the amount of detail: plan a visible transformation (a material that reacts, heat, weight, contact) and a final state that differs from the first. An action that returns the subject exactly to its first state (taken apart then reassembled, opened then closed) reads as a demonstration; if the client wants it, make it the strong moment (resistance, an interior revealed up close) and give the return a visible consequence.
 Draw the tempo map: lulls, escalation and payoff. A sequence of equal-intensity beats, or of effects with no cause, reads as a catalogue.
 **Output:** ordered beat sheet with target duration and function of each beat.
 **Gate:** the causal link can be explained without describing any production technique.
@@ -69,6 +71,7 @@ Plan where the eye enters and exits, not just the beauty of a panel.
 Set framing, height, distance and perspective according to the intended reading.
 Distinguish camera move from perspective change; compare with a constant subject.
 Check depth, occlusion, apparent scale and room for the upcoming action.
+Measure the subject's share of the frame over the whole duration and set a minimum for shots meant to create desire: a tall thin exploded view in a wide frame shrinks the subject when it should seduce. Reduce gaps, tighten, or let a secondary part leave the frame rather than pulling back to show everything.
 Motivate each move: reveal, follow, compare or redirect attention.
 Vary shot size, angle and movement only when the beat changes; repeating the same framing flattens the tempo, and change without motivation reads as restless.
 Avoid moving a body to compensate for a camera decision without its owner's agreement.

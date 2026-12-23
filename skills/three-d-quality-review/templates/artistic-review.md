@@ -34,6 +34,19 @@ Look in particular for the cheap tells: greybox facades, one-noise-everywhere ma
 | weight, supports, contacts | | |
 | mechanical consistency (rolling, slip, steering) where relevant | | |
 
+## Intended effect (domain expert, when the film must provoke a reaction)
+- Reviewer role: {expert of the subject's trade and director of the genre}; intended effect: {…}
+- First impression, written before any research: {…}
+
+| shot / timecode | effect score (1-5) | reason | evidence (frame) |
+|---|---|---|---|
+
+- Against the client's reference: {…}
+- Causes, ranked by impact: {…}
+- Actions, ranked by gain against effort, each with a verifiable criterion: {…}
+- If only three things could be done: {…}
+- Basis of each point: sourced fact / trade knowledge / opinion. Scores are an opinion, not an audience test.
+
 ## Verdict
 - Artistic status of this stage: {PASS / REVISE / NOT_OBSERVED}, with the criteria that decide it.
 - Requests, each with an owner and a re-review criterion: {…}

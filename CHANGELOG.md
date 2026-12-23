@@ -2,6 +2,24 @@
 
 All notable changes to the skill suite. Dates are commit or merge dates. Published versions are listed under GitHub Releases.
 
+## 2026-12-23 — v2.0.0: prove early, one owner per component, production scripts
+
+**Pilot (`procedural-blender-animation`, v2.0.0)**
+- Rewritten around three ideas: prove the hardest moment at final quality first, give each component one owner from shape to motion, use every tool from the first hour. Six gates replace the previous phases.
+- Method chosen per component: classic modelling for what dimensions can describe, GPU simulation (CUDA) for organic matter and shapes born from flow, contact or growth.
+- `validate_suite.py`: names of past projects are given with `--forbid` instead of being stored in the script; recipes that still described one film were reworded by property.
+- Regular progress captures of the assembled scene from fixed cameras, which also produce a time-lapse.
+- New references: `physics-simulation.md`, `delegation-and-reporting.md`, `field-lessons.md`, `suite-maintenance.md`.
+- New scripts: `preflight.py`, `film_timeline.py`, `assemble_shot.py`, `render_frames.py`, `gpu_lock.py`, `encode_film.py`. They refuse missing modules, outdated scenes and mixed frames, and always release the GPU lock. `rig_lint.py` joins `three-d-rigging`.
+
+**Craft skills**
+- Lessons from recent productions merged into modeling, lookdev, directing, staging, finishing and quality review, worded by material property rather than by subject.
+- `three-d-quality-review`: artistic review by an agent in the role of the subject expert and target audience.
+
+**README**
+- The **Noir Braise** commercial (fictional brand, 10 s) replaces Maison Braise. The model behind each film is stated: Claude Opus 5.5 for Octet, Claude Opus 5.6 for Noir Braise.
+- Workflow section and diagram updated to the six gates.
+
 ## 2026-12-09 — README: second showcase and current workflow
 
 - README presents the suite for both character shorts and photoreal product films, with the **Maison Braise** commercial (fictional brand, 17.5 s, English voice-over): preview GIF, video, key frames, production figures and the lessons it taught.

@@ -14,7 +14,7 @@ metadata:
 
 Build forms suited to the brief and to their actual use.
 The pilot remains `procedural-blender-animation`; modeling owns the source mesh.
-Do not take ownership of the rig, the acting or camera choices.
+Do not take ownership of the rig, the acting or camera choices. When the pilot assigns a component end to end, its owner also loads `three-d-lookdev` and the physics sheet (`procedural-blender-animation/references/physics-simulation.md`).
 
 ## When to Use
 - Design or rework an asset's proportions and silhouette.
@@ -31,7 +31,9 @@ Do not take ownership of the rig, the acting or camera choices.
 - Define a single writer per file, especially for the source mesh.
 - Have the project define the owners of the rig, pose tests and animation.
 - Load `references/workbench.md` and prepare `templates/handoff.md`.
-- If there is no turnaround or clear character sheets, produce them first: `references/reference-sheets.md` (GPT Image pack anchored on a hero image, recurring defects to check) and `templates/gen_reference_pack.sh`.
+- **Choose the method before the first shape** (`references/workbench.md` §9): classic modeling for what dimensions can describe; GPU simulation for organic matter and shapes born from a process.
+- **Deliver early, then judge with the material**: a blockout with the right proportions first, to unblock the other roles, then a first textured and lit version beside the reference. Do not refine a grey shape; textures show which details deserve geometry.
+- If there is no turnaround or clear character sheets, produce them first: `references/reference-sheets.md` (image pack anchored on a hero image, recurring defects to check; also mechanisms, places, materials and subjects that transform) and `templates/gen_reference_pack.sh`.
 - If the client requires an exact likeness to a reference: load `references/likeness-matching.md` (projected 2D landmarks for interior relief, per-zone construction method, inherited constraints to release, image-to-3D route).
 - For sets, architecture, dressing, vegetation and hard-surface vehicles: load `references/environments-and-props.md` and the project's quality contract (`procedural-blender-animation/references/visual-quality-contract.md`).
 
@@ -42,6 +44,7 @@ Do not take ownership of the rig, the acting or camera choices.
 - Record local criteria for proportions, deformation and budget before finishing.
 
 ## Procedure
+
 ### 1. Define the asset's use
 Identify deformation or rigidity, visible silhouette, viewing distance and interactions.
 Note fabrication or engine constraints only when they apply.
@@ -83,7 +86,7 @@ Test non-destructive operations in the order actually delivered.
 **Gate:** no observed defect compromises the required render, deformation or export.
 
 ### 6. Prepare downstream interfaces
-Create UVs if texturing or delivery depends on them; declare intentional overlaps.
+UVs the material needs exist from the first textured version; finalize them here if texturing or delivery depends on them, and declare intentional overlaps.
 Check stretching, relative density and seams in the relevant views and deformations.
 Name stable material groups without deciding shading on lookdev's behalf.
 Produce LODs or variants only if the budget or delivery requires them.
@@ -118,10 +121,13 @@ Without a consumer, declare compatibility as not observed, not guaranteed.
 - A facade or prop made of one bevelled box with a busy texture reads as a greybox: openings, reveals, trims and contact shadows must exist in geometry where the camera resolves them (check with a clay render).
 - Low-poly is a style or a labelled proxy, never the silent default of a high-fidelity order.
 - A boolean or generator re-evaluated on every frame makes animation slow and can change between frames: bake it before motion and compare geometry counts and bounds before and after.
-- A perfectly regular shape reads as CG at once (round slice, identical rings, flat puck). Break perfection where the camera resolves it: irregular contours, varying thickness, slanted cuts, asymmetry, distinct variants of a repeated piece.
-- A melting, sagging or draped material (molten layer, sheet, cloth at rest) is one continuous mesh: drips and edges are grown from the same grid, then thickened. Pieces stuck on top of a base sheet read as patched.
+- A perfectly regular shape reads as CG at once (round slice, identical rings, flat puck). Break perfection where the camera resolves it: irregular contours, varying thickness, slanted cuts, asymmetry, distinct variants of a repeated piece, real relief (lumps, crevices, cells) rather than bump alone.
+- A melting, sagging or draped material (molten layer, sheet, cloth at rest) is simulated from the first shape (`references/workbench.md` §9) or, failing that, built as one continuous mesh: drips and edges are grown from the same grid, then thickened. Pieces stuck on top of a base sheet read as patched.
 - Drape a surface on its support by ray casting with a small minimum clearance, otherwise the support's relief pierces it.
 - Never put Subdivision Surface on a surface of revolution that converges to a high-valence pole: evaluation can take minutes per object and the render looks frozen. Raise the revolution resolution instead; find the culprit by timing evaluation object by object on the depsgraph.
+- **Check for unintended readings before freezing**: show each organic shape (run, fold, folded part) alone, in silhouette, from the planned angles and while parts separate, to a fresh observer who is only asked "what do you see?". Its author no longer sees the limb or the body it suggests, and fixing it after integration means redoing physics, renders and review.
+- Distinct stacked elements are separate objects that really rest on their support, neither through it nor floating (`procedural-blender-animation/references/physics-simulation.md`).
+- Scripted Blender traps (empty material slot after a boolean, curve radius, bevel profile axes, brushed metal tangent): `references/workbench.md` §10.
 
 ## Verification
 - [ ] Use, dimensions, rights and reuse constraints are recorded.

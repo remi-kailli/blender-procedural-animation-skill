@@ -73,6 +73,60 @@ If the existing rig depends on the topology, test the agreed interface before re
 Never declare a target software validated if it was not used.
 Output: versioned files, proof of opening or an explicit limitation, risk handoff.
 
+## 9. Choosing between classic modeling and GPU simulation
+Sorting question: can dimensions and a few operations describe the shape, or does it result from forces, contacts or growth?
+
+| Shape | Method |
+|---|---|
+| Sharp edges, fitted parts, repetitions, surfaces of revolution | Classic: profiles, booleans, bevels, arrays, Geometry Nodes |
+| Stable sculpted volume (face, isolated rock, figurine) | Classic: sculpting or a distance field, then relief and texture |
+| Matter that flows, melts, stretches, sags | GPU simulation: viscous sheet or chains |
+| Thin membrane that wrinkles, curls or grows (leaf, petal, skin, thick fabric) | GPU simulation: differential growth, elasto-plastic bending |
+| Soft body that squashes, settles, recovers | GPU simulation: deformable body with preserved volume |
+| Aggregate of grains or fibres | Distance field of thousands of elements; GPU when the count requires it |
+| Eroded terrain, snow, sand, deposits | Scan or noise from afar; flow or accumulation simulation up close |
+
+- GPU computing (for example CUDA kernels) is a means of calculation, not a modeling style: it serves to **obtain the shape through its process**. For a rigid part it brings neither precision nor speed.
+- Simulate still states too: a drape, a fold or a run at rest is the end of a movement. Keep the intermediate states; they serve if the element moves later.
+- Simulation gives the large and medium shape; fine detail comes from a photo texture or a relief. Do not raise the resolution to replace a texture.
+- Prepare the mesh for what follows: constant vertex count, UVs and rest position kept, otherwise material and motion blur break.
+- Bounded time: if two short tries do not give a recognizable shape, simplify the physical model or go back to a drawn shape, and record it.
+- Without a compatible device: the built-in Blender solver, the same method on the CPU at reduced resolution, or a drawn distance field. State the delay and the ceiling of realism.
+
+Solvers, traps and the way back into Blender: `procedural-blender-animation/references/physics-simulation.md`.
+
+## 10. Building irregular shapes by script
+Generate meshes outside Blender (vertices, faces, attributes in a data file) and let Blender assemble the scene. Each element rebuilds alone, then everything that rests on it.
+- **Aggregate (granular, fibrous, crushed)**: distance field = smooth union of thousands of small curved capsules at several scales inside an irregular envelope. Keep the union smoothing very small or grains melt into wax; ridged noise breaks the look of beads. Store a random identifier per grain for colour.
+- **Layer that covers a support**: distance to the support, closed then smoothed, minus a thickness, with runs joined smoothly. One mesh, exact contact. Thickness must be non-zero at the edge, or the border is ragged, and keep a minimum under a load, or the layer is pierced.
+- **Shape of a run**: width that decreases downward, no second bulge or neck, a drop-shaped tip. A bulge at each relief crossed reads as a limb; two round neighbouring lobes of equal size suggest a body. Vary size and spacing.
+- **Thin slice or plate**: irregular edge, skin distinct from core, small thickness, slight bend on its support. A thick disc with a smooth side stays a plastic token however well textured.
+- **Wrinkled membrane**: start from a flat grid and grow the margin along the edge direction only, almost without gravity, between a floor and a ceiling. With normal gravity you get a hanging sheet.
+- **Soft band with two different edges**: stiff bending and growth of the edges; do not flatten the ends, they read as a hat brim.
+- **Rigid part resting on a relief**: find the lowest plane above the height map with bounded slopes. That is the stable equilibrium, at once, without a physics engine.
+
+**Fitting a photo**: deduce camera distance, height and horizon from several cues before fixing dimensions; render an identifier pass and draw its outlines over the photo at each iteration.
+
+**Draping by ray casts over a stack** (layer on layer, run over a ledge): push the clearance to the nearest point in the direction away from the support, not along the sheet normal, which gains nothing on a horizontal ledge. Declare a point inside only beyond a margin of the clearance; a bare sign test misclassifies points near shell edges and causes runaway or lumps. Never end a hem or a run exactly on the ledge below.
+
+**Soft contact under a resting object**: an interpenetration that does not change when clearance grows comes from elsewhere. Check a rigid pose computed on sampled points with all vertices; for a lift computed per vertex on a thickened mesh, take the limit over both shells, since the upper one governs. Before guessing, cast a ray from the camera to identify the object seen at a pixel.
+
+**Checks**: the nearest point + normal test gives false positives on thin parts; confirm by ray parity in several directions and compare the reported depth with the part's thickness. Replay the whole build before delivery and compare hashes: a partial cache hides a step that was not run again.
+
+**Blender traps in scripts**
+- After a boolean applied by script, the mesh often keeps an empty material slot at index 0: appending a material puts it in slot 1 and faces render without it. Clear the slots before assigning, then compare the material indices of the faces with the slots.
+- In recent versions the Curve to Mesh node no longer applies curve radius by itself: connect the radius to its `Scale` input, or tubes keep a constant section with blunt ends. Check on the installed version.
+- Curve with a bevel object: the X of the profile follows the horizontal normal of the curve, the Y the vertical. Describe a flat ribbon with its width in X; reversed, it stands up and goes through its support. Measure the lowest point after conversion.
+- Brushed metal: anisotropy only makes sense with a chosen tangent (from a UV map aligned with the brushing). A large flat metal part under a broad key reflects only the source: break it with roughness zones and plan a dark flag.
+
+## 11. Parts that drive each other
+The owner of the mechanism also owns its motion (`procedural-blender-animation/references/mechanical-motion.md`).
+- **Gears**: same module for both wheels; centre distance = module x (teeth A + teeth B) / 2 for external gears; speed B / speed A = - teeth A / teeth B. Set the phase so that a tooth falls into a gap.
+- **One input**: a master parameter (angle or time) drives every part through drivers or functions of time; separate keys drift.
+- **Stepped motion** (escapement, ratchet, cam): write the law stop, impulse, stop, with a short settle; continuous rotation makes it read as a motor.
+- **Check**: volume intersections over at least one tooth pitch at about ten positions, subframes included, then visible play in close-up.
+- **Reverse illusion**: a wheel that advances more than half a tooth pitch per frame seems to turn backwards; slow it down, frame it differently or rely on blur.
+
 ## Diagnostic tree
 - Is the form wrong in silhouette?
   - Yes: fix masses/proportions or ask for brief clarification before detailing.

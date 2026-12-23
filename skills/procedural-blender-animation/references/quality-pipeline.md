@@ -2,6 +2,19 @@
 
 This framework applies to any subject and any art direction. The current brief determines the number of shots, the crafts needed and the budget. No earlier film is a model to reproduce.
 
+## Intake
+Ask in a single form only what the request and its attachments do not already answer, with a proposed default for each question.
+| Question | Default | Consequence |
+|---|---|---|
+| Goal, intended effect, format, length | inferred from the request; aspect ratio and length from the use | decides the strongest moment and the longest-held shot, judged first |
+| Visual references (subject from several angles, materials, mood) | missing or partial: generate them, show one labelled board, wait for approval before modelling | they become the look lock |
+| Image generator (which one, how it is accessed) | none: work procedurally and from licensed libraries, ask the client for references | it produces references and photographic textures; without it, state the realism ceiling |
+| Photoreal or stylised | read from the references | procedural-only surfaces or photographic textures; drives render cost |
+| Validation points | a short excerpt (about 3 s) before the final render, rather than a full low-quality preview | sets the stop points |
+| Sound: none, ambience, music or voice, and who supplies it | none, and say so | rhythm, timings and rights |
+
+Decide everything else (brand, deliverables) by reversible default and write it in the brief. If information is missing, pick a reversible default and say so; ask only if the decision materially changes the result, the cost or the scope. Record the answers in the brief that every stage and agent reads, update it after each client feedback, and announce the planned pipeline (roles, order, stop points) before launching.
+
 ## Stages and gate criteria
 | Stage | Work | Verifiable deliverable | Condition to move on |
 |---|---|---|---|
@@ -15,7 +28,7 @@ This framework applies to any subject and any art direction. The current brief d
 | Critique | Review of images and motion | Located findings and prioritised fixes | Evidence of resolution or accepted limitations |
 | Finishing | Render, edit, sound, encode | Final media and reproducible sources | Check of the encoded deliverable passed |
 
-Look can be explored in parallel with blocking if the interfaces are stable. Do not push ahead with a costly render to bypass a missing motion validation. When the client sets the order (for example the set's visual level before the story, or a storyboard stop), follow it: approve each still before animating, and produce no video while a requested stop is pending.
+This table lists criteria, not a waiting order: the order is that of the gates in the pilot's `SKILL.md`, and the look starts with the first shape. Do not push ahead with a costly render to bypass a missing motion validation. When the client sets the order (for example the set's visual level before the story, or a storyboard stop), follow it: approve each still before animating, and produce no video while a requested stop is pending.
 
 ## Pose check
 Evaluate poses in their planned framing; add a diagnostic view if the camera hides the mechanics.

@@ -4,13 +4,24 @@ Load this to build, adapt or save an animation rig: imported skinned skeleton, r
 character. The scripts in `scripts/` cover the common cases; the sections below say what to do when a case falls
 outside their scope.
 
+## 0. Verifiable construction rules (`scripts/rig_lint.py`)
+`blender -b rig.blend --python-exit-code 2 --python rig_lint.py -- --armature NAME [--report report.json]` prints PASS/FAIL per rule and exits 1 on any FAIL. Hygiene is not capability: a poor rig can pass everything, so judge the capability matrix as well. The rules expect the prefixes of §1 (`--prefixes` changes the accepted list); on an imported skeleton whose deform bones keep their original names, R1 to R3 fail by design: read them as information.
+- R1 one role per bone, by prefix `CTRL_` / `MCH_` / `DEF_` / `UI_` / `OUT_` / `ORG_`; R2 only `DEF_` bones deform; R3 vertex groups name `DEF_` bones only (a control that deforms ties the skin to the interface).
+- R4 left/right symmetry of rest heads and tails; R5 no unused driver variable, no constant driver expression.
+- R6 no orphan mechanism: a bone is useful if a constraint, driver, B-bone handle or object reads it, or if it has a useful child.
+- R7 controls visible and drawn, mechanisms hidden; R8 each control locks the channels that have no documented meaning.
+- R9 IK chains pre-bent, with a pole; R10 what touches the ground is not under a scaling mechanism, or the foot changes size during a squash.
+- Joint pivot = geometric centre of the ball part (fitted sphere), so that rotation opens no gap.
+- Behavior tests to add: rest unchanged; linear stretch beyond reach (constant length ratio between segments); pole sweep without a step far above the average step; crouch (knee on the pole side, foot on the ground); contacts during a squash.
+
 ## 1. Choose the architecture
 | Situation | Architecture | Why |
 |---|---|---|
 | Skinned skeleton (FBX/GLB/.blend, weights present) | `CTRL_` control bones + `MCH_` mechanisms added to the same armature; the deform bones keep their rest pose and weights and follow through constraints | The bind and existing animations stay valid; the rig can be removed without touching the skin |
 | Rigid parts parented to empties / objects | Armature alongside; each empty is unparented then follows its bone through `CHILD_OF` with `inverse_matrix = (arm.matrix_world @ bone.matrix_local)⁻¹` | Rest pose unchanged (zero deviation); everything attached to the empties (lights, screens, effects) keeps working |
 | Rigid parts without empties | Parent each part to its bone (`parent_type='BONE'`) with the parent inverse taken at rest | Equivalent, without the empty layer |
-| Segment without a joint (leg/arm with no knee/elbow, tube) | `STRETCH_TO` bone from the lower attachment toward the upper one, `volume='VOLUME_XZX'` | The segment squashes/stretches while keeping its volume |
+| Segment without a joint (leg/arm with no knee/elbow, tube) | `STRETCH_TO` bone from the lower attachment toward the upper one, `volume='VOLUME_XZX'` | The segment squashes/stretches while keeping its volume; minimal solution only, since it allows neither knee, curve nor arc |
+| Stylized tube limb ("rubber hose") | **One continuous mesh** skinned to a deform chain of two B-bones with enough segments; IK + pole; stretch shared equally beyond reach; a curvature control in the middle of each segment (offset perpendicular to it drives the B-bone curve handles); ease driven for the hose effect | Stacked rigid parts bend only at pivots and open seams; the continuous tube bends, arcs and stretches without one. If the model comes in parts, **rebuild the model**: a rig does not create a deformation the topology lacks |
 
 Prefixes: `CTRL_` (animator), `MCH_` (hidden mechanism), `*_out` (bridge to the deform rest geometry).
 Sort into bone collections `Controls`, `FK_arms`, `IK_arms`, `Body_FK`, `Mechanism` (hidden), `Deform` (hidden).

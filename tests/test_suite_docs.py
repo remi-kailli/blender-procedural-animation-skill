@@ -106,7 +106,7 @@ class Structure(unittest.TestCase):
 
 
 class Portability(unittest.TestCase):
-    PERSONAL = re.compile(r'[A-Za-z]:[/\\]Users[/\\]|/home/[a-z]|\bOctet\b|\bKailli\b|kail\.li|octet_vi|'
+    PERSONAL = re.compile(r'[A-Za-z]:[/\\]Users[/\\]|/home/[a-z]|\bOctet\b|\bKailli\b|\bColibri\b|(?:Noir|Maison)[ _]Braise|kail\.li|octet_vi|'
                           r'\btreg\b|delegate_task|\bA2A\b', re.IGNORECASE)
     HOST_SYNTAX = re.compile(r'\bMEDIA:')
 

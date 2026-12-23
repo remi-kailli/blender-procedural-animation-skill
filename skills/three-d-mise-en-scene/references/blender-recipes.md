@@ -19,6 +19,7 @@ The directing role works in parallel with lookdev, physics and titles, on the fr
 - Idempotent: it deletes and recreates only what it created; run it twice and on two model versions, and compare the camera matrices and marker frames.
 - It never edits geometry, materials or objects it did not create. A need for a shape or material change becomes a request to its owner.
 - Fail loudly when an interface name is missing instead of guessing a replacement.
+- When the pilot builds shots with `procedural-blender-animation/scripts/assemble_shot.py`, expose the same staging as `apply(scene, shot_id)` in a module, with an optional `check(scene, shot_id)` that returns a list of problems.
 - Pass **absolute** output paths: a relative render path without the `//` prefix resolves from the process's working directory and writes outside the project.
 
 ## 3. Render map frame → (take, τ) and shared timeline
@@ -68,3 +69,24 @@ for row in map_rows:
 - Copy the built .blend files that produced the original render (record their checksums): a rebuild would re-run simulations and could diverge.
 - Add takes **in memory** through a script run after opening, never by saving over the .blend; resolve the original take from the camera markers, then clear them to impose the camera per frame.
 - Check the tool by re-expressing the original cut as an EDL: recomputed voice offsets must equal those of the original encode.
+
+## 9. A faster version of a finished film
+**Durations to start from, then judge in playback:** an action under about 1 s; an extreme close-up shorter still and always moving; a shot with a slow motion around 1 s; the closing shot long enough for the title to be fully set and read twice.
+
+**Speeds:** accelerate travel, slow down the contact or the break. If the existing actions are already slow, their normal speed serves as the slow motion and needs no intermediate cache. Cut during movement, start the shot once the action has begun, and keep the point of interest or the direction across the cut.
+
+1. Do not skip frames in the old render: blur stays that of the slow speed and motion strobes. Re-evaluate the scene and render again.
+2. One interface of pure functions: `map(F) -> (source shot, fractional local frame)`, the exact integral of a continuous speed curve that never reaches zero; `speed(F)`; `camera(F)`. Choose speeds and starts so that passages with per-frame caches land on whole frames, and list the few fractional ones left. `procedural-blender-animation/scripts/film_timeline.py` provides this map.
+3. If the scene lives in local time, set the shutter at each frame to shutter x speed(F). The velocity attribute of per-frame meshes then follows the shutter: do not multiply it as well. Check blur length on a simple bench, then on one frame per speed level.
+4. Set one mesh per film frame at the exact local time. A fractional frame comes from advancing the neighbouring mesh along its velocity, except just before a contact, where the earlier state is kept.
+5. Compute steam, smoke and other ambient effects in FILM time: they keep their natural speed while the action accelerates, and their blur must not follow the widened shutter.
+6. Rebuild soft deformations in film time on strongly accelerated passages; tuned for normal speed, they become wrong.
+7. Check cache switches at the cuts: a shot that starts earlier than in the slow version can read the state of the previous shot.
+8. Render one control frame with blur per shot, plus every new camera angle, which was never lit.
+
+## 10. Several sets or many small shots in one scene
+- One set per distant zone; unique assets teleported per shot with constant keys at the cuts and parked off frame; a final pass sets linear interpolation only between keys on consecutive frames.
+- Measure subject extents on the evaluated instances of the dependency graph: bounding boxes of objects with modifiers, or of instanced collections, are wrong. Derive field widths from that measure so an asset delivered later at another size does not break the framing.
+- A copied object inherits its render visibility and its parent's transform: unhide it and place it from its real bounding box.
+- Read the contract of an asset before animating it (pivot, single element or pile, properties). A pile instanced as a single element puts the camera inside it; a tool whose pivot sits at the tip does not move like a centred proxy. Find resting heights by casting rays on the evaluated geometry after a first pass of keys.
+- Shots over a flat background where 2D passes UNDER the subject: render them in RGBA with a transparent film and a shadow catcher. If the preview engine has no shadow catcher, switch only those ranges to a low-sample path-traced draft. Check the plate over the real background layer and over a checkerboard.

@@ -6,36 +6,49 @@ This contract governs collaboration, not the style of the result. The current br
 | Need | Craft skill | Default ownership |
 |---|---|---|
 | Design, storyboard, framing and animatic | three-d-staging | Shot breakdown and working cameras |
-| Measured directing: framing, cuts, speed and retiming for the whole film | three-d-mise-en-scene | Cameras, cuts, timeline and the re-applicable staging script |
+| Measured directing: framing, cuts, speed and retiming for the whole film (a single pass) | three-d-mise-en-scene | Final cameras, re-applicable staging script, proposed shots and speeds for `film.json` (the pilot merges); EDL, variants, audit and blind test only if the client asks to compare |
+| Resting contacts between separate pieces (settle simulation) | procedural-blender-animation (`references/physics-simulation.md`) | Settled rest poses on frozen shapes |
 | Silhouette, surfaces, topology, asset preparation | three-d-modeling | Source geometry and mesh conventions |
 | Joints, controls and deformations | three-d-rigging | Rig, constraints, drivers, interfaces |
 | Body acting, weight, paths and rhythm | three-d-body-animation | Root, body and limb animation |
 | Gestures, grips, fingers and contacts | three-d-hands-contacts | Fingers and interaction contract; wrist/IK only when explicitly assigned |
-| Resting contacts between separate pieces (settle simulation) | procedural-blender-animation (`references/fx-and-simulation.md` §8) | Settled rest poses on frozen shapes |
 | Palette, materials, lighting, render look | three-d-lookdev | Shaders, lights and agreed look parameters |
 | Editing, compositing, sound and export | three-d-finishing | Assembly and derived media |
 | Independent critique and non-regression | three-d-quality-review | Read-only report, no fixing by default |
 
+### Component owner
+By default the work is split by **visible component** (a character, a mechanism, a set element, a material, an effect), not by craft. The owner holds the shape, material and own motion of its component, loads the skills it needs, and delivers an `apply(scene, shot_id)` module. The table above then says **which skill to load**, not which agent to create.
+- A single owner for the whole film keeps: scene interface, global light, directing, assembly, titles, critique.
+- Two components that touch: name the one that deforms and the one that acts as the obstacle, and freeze the contact zone in the interface.
+- Two components where one covers, replaces or uncovers the other during the action: freeze a **visibility handover** in the interface (frame where the first starts to be hidden, frame where it is entirely hidden, which one withdraws last). The component underneath stays complete until the one above covers it. Otherwise each withdraws on its own clock and leaves an empty gap on screen.
+- A transformation that spreads: provide a single progress function of the distance to the source, and check on the assembled scene that the order reads clearly from the source. Any exception (elements delayed to close an opening) stays rare and declared, otherwise distant zones seem to finish before the source.
+- Go back to a split by craft when the same knowledge covers many small elements (scattered set, crowd, props) or when a character needs a real body or hands specialist.
+
 A role is not necessarily a separate process. For simple work, the same agent can load several skills in turn. An independent critic role remains useful for risky milestones; do not multiply agents without clear dependencies.
 
 ## Agent workflow
-Run the production in these phases. Activate only the roles the project needs (no rig for a rigid product, no title design without a brand); a role can be a sub-agent or the same agent loading the craft skill. Each parallel role works in its own folder on a copy of the frozen inputs.
+The order of stages and the gates are in the pilot's `SKILL.md`. Activate only the roles the project needs (no rig for a rigid product, no title design without a brand). Roles leave together as soon as the scene interface and the blockout exist. A simulation that creates the shape starts at once and only waits for frozen **obstacles**; only the contacts between components and the final application of the look wait for frozen shapes.
 
-| Phase | Roles | Parallel | Output | Client approval |
+| Gate | Roles | Parallel | Output | Client approval |
 |---|---|---|---|---|
-| 0. Intake | Pilot | — | Brief (intake questions), references generated when missing | References = look lock |
-| 1. Form | Modeling (+ rigging for characters) | — | **Frozen shapes** and frozen scene interface (names, rest positions, camera rig, lights, colour management) checked by a script; commit | Clay or blockout still |
-| 2. Production | **Lookdev** (surfaces, textures, light) · **Physics** (settle resting contacts on the frozen shapes) · **Directing** (`three-d-mise-en-scene`: one directing pass for the whole film, cameras, cuts, rhythm, animatic, re-applicable staging script, shared timeline) · **Titles / brand** when the brief has a brand (`three-d-finishing`) | All four in parallel | Look stills · settled scene · approved animatic · titles and compositing script | Look stills · animatic |
-| 3. Animation | Body and hands animation for characters; for objects it is part of the staging script | After the animatic | Animated preview | — |
-| 4. Integration | Pilot | — | Final scene = settled shapes + surfaces + staging script, then checks (interpenetration, framing, focus, cost per frame) | Short excerpt or full preview (intake question 5) |
-| 5. Review | Independent critic (`three-d-quality-review`) | Read-only, at every milestone | Per-element verdicts, located defects | — |
-| 6. Finishing | Final render, titles, encode, delivery (`three-d-finishing`) | — | Delivered media and sources | Delivery |
+| 0-1. Brief, tools, components | Pilot | No | Brief, references generated when missing, preflight report, component table | References = look lock |
+| 2. Interface and dispatch | Pilot | No | Scene interface checked by a script, blockout, shared time module, `film.json`; commit | Blockout still, if planned |
+| 3. Components and animatic | **Component owners** (shape, rig, material, own motion) · **Physics** · **Global light** (`three-d-lookdev`) · **Directing** (`three-d-mise-en-scene`: one pass for the whole film, animatic, re-applicable staging script, shared timeline) · **Body and hands** on the agreed interface · **Titles / brand** when the brief has a brand (`three-d-finishing`) | All together | Hero stills compared with the references · animatic · titles and compositing script | Look stills · animatic |
+| 4. Proof | Pilot integrates, independent critic (`three-d-quality-review`) | Critic read-only, at every milestone | Excerpt, longest-held shot, per-element verdicts, located defects | Short excerpt or full preview |
+| 5. Film | Component owners, directing, pilot | Per shot | One final scene per shot, check images (interpenetration, framing, focus, cost per frame) | If planned |
+| 6. Finishing | Render, titles, sound, encode (`three-d-finishing`) | Per shot | Delivered media and sources | Delivery |
 
-- Any production role that needs to change shapes sends the request back to phase 1; the shapes are frozen again and physics is re-run, so no settle is done on outdated geometry.
-- Directing is mandatory for any animated shot: cameras, framing and rhythm are designed by that role, not set by eye by the pilot. It produces one staging for the whole film; comparing variants or a blind test is optional, only when the client asks to compare versions.
-- The staging script is applied to the latest approved look at integration, so lookdev can keep improving until phase 4 without redoing the staging.
-- Merging parallel roles: each role edits its own copy of the sources, so merge them with a three-way merge against the common base, resolve conflicts explicitly, rebuild the scene, then re-run the interpenetration and interface checks before anything else uses it.
-- The pilot reviews every delivery itself before showing it to the client, and passes client feedback verbatim to the role that produced the part.
+- **Directing is mandatory for any animated shot:** cameras, framing and rhythm are designed by that role, not set by eye by the pilot. It produces one staging for the whole film; variants or a blind test only when the client asks to compare versions.
+- The staging script is applied to the latest approved look at integration, so the look keeps improving without redoing the staging.
+- A shape changed after others consumed it goes back to its owner, is delivered as a new version, and the contacts and simulations that depend on it are re-run: no settle is trusted on outdated geometry.
+- **Several agents that modify the same build sources:** each copies the frozen sources into its own folder, puts its changes in new modules or listed functions, and lists precisely what it modified. The pilot merges three ways with the frozen sources as the base (`git merge-file -p --diff3 <copy A> <base> <copy B>`), resolves the conflicts (imports, output path), rebuilds, then re-runs contacts, interface and check images on the merged scene. Expect cross regressions: a layer thinned by one agent lowers the stack and creates an interpenetration between another agent's pieces; fix it through the settle clearance, not by moving the pieces, then check again that the gaps under the pieces stay invisible. If a text replacement fails, check the line endings of the files.
+- **Parallel agents on one render machine:** a single lock for the project, taken only through `scripts/gpu_lock.py` and never written by hand, serialises any GPU render or simulation longer than a minute; small checks run without the lock on cropped regions but slow down while a render runs (lower the samples and say so). The same lock protects **shared files**: a role delivering a new version of an asset library works on a copy and replaces the shared file only when no lock is held; the render chain takes the lock **before** building the scene and keeps it until the end of the render, otherwise the scene mixes two versions of the library. Nobody edits sources that a running render is reading.
+- **A lock that outlives a killed command:** an agent whose command times out holds the card for nothing while the others wait. Launch every computation with `scripts/gpu_lock.py run`, which releases the lock in every case and takes over a lock whose process no longer exists.
+- **Disk budget per role:** per-frame volumes, saved scenes per shot and intermediate editing passes fill a disk faster than the final frames. Measure free space before dispatch, set a cap per role, check it at each delivery and before the long render, then propose a costed cleaning list to the client; delete nothing without agreement.
+- **Cleaning, once agreed:** (1) measure per folder and per file type; (2) search the scripts of the delivered version for what it still reads, because a trial folder sometimes holds source data; (3) list by script only the files that can be regenerated and are not under version control (simulation trials, intermediate passes, trial scenes, automatic copies), with named exceptions; (4) dry run with a total per reason; (5) delete, keep the list, then decode the delivered films and recount frames and final scenes. Keep films, sources, final frames and scenes of the current version. Stay within the project concerned: report other large folders with their size and let the client decide. Measure real free space again afterwards: files moved to a recycle bin still occupy the disk.
+- **Machine shared with the client:** before a batch, and as soon as a computation becomes abnormally slow, look at which programs occupy the graphics card and its memory. Never close a program you did not start: tell the client that the two workloads compete and let them choose. Give `scripts/gpu_lock.py` the free memory required (`--min-free-mb`): it refuses the card if another application fills it; plan a second lock file for CPU rendering. Fallback: a cropped CPU render, few samples and a limited thread count, often enough to judge a material or diagnose an edge; announce a longer delay while the card is taken.
+- **Second pass on shapes other roles already consume:** move the vertices without changing their count, their order or the UVs, and deliver these positions early with a signal file. Materials, caches and deformations stay applicable, and the other roles progress on the old shape meanwhile.
+- **Asset library consumed by directing:** one collection per asset, with a root empty of the same name (origin, base at z = 0, hero face toward -Y), every animatable property as a custom property on that root (internal drivers), and a sheet per asset (dimensions, real pivot, unit = single element or group, properties). The staging script automatically replaces each proxy with the collection of the same name as soon as it exists, so the animatic starts before modelling ends.
 
 ## Project folder and task contract
 Choose a lightweight, project-specific convention to keep:
@@ -57,6 +70,18 @@ Do not impose paths from a past project. The pilot gives agents the actual paths
 - Tolerances and success criteria set for the project, not from trial values.
 - Deliverable, format, destination, budget and rule for returning to correction.
 
+## Extending an excerpt into a full film
+When an excerpt has established the method and the client asks for the film, neither start over nor stretch the excerpt:
+1. **Launch directing at once**, even if the effect roles are still finishing their pass: it reads their entry points without touching them and only needs the time interface. It returns a breakdown, an `f(shot, frame)` module, an animatic of the whole film with its title, and an editing script tested on the animatic frames.
+2. **One independent scene per shot, in local frames**, assembled afterwards by a script that stops and names the missing frames. A weak shot is redone or removed alone, and an interrupted render resumes per shot.
+3. **Reuse the excerpt's shots as they are**, then build the others from frozen states (first frame, widest opening, final rest) or an extended chronology. Caches computed frame by frame (strands, volumes, liquids) can be neither slowed down nor sped up in the edit: choose the durations before computing.
+4. **Check what disappears or freezes outside the original range:** a per-frame mesh no longer exists after the last computed frame, and a rewritten cache must be distinct per shot. The final shot, often the longest, is the first exposed: compute its continuation first, with no jump in position or velocity at the join.
+5. **One needs document per role:** local frame ranges, starting state, motions to import, essential / bonus, fallback if time runs out, priority order. Send it to the agents that built the excerpt, with a fresh `apply(scene, shot)` entry point per role that does not overwrite the excerpt's data.
+6. During that computation the pilot writes the assembly per shot and the chain scenes → check stills → resumable render. Look at at least one final image of each shot before the long computation. A saved scene keeps the settings of the moment it was assembled: reassemble every shot after the last delivery, then check that each scene is newer than every module it applies. `scripts/assemble_shot.py` and `scripts/render_frames.py` enforce these refusals (missing module, draft scene, stale scene); without them an old scene left in the folder goes to render without an error.
+7. **Render as soon as a shot is validated** while the others are being assembled, the signature shot at the head of those remaining. If a material or dosage defect persists after a role's delivery, a short override by the pilot (a module applied after the look, tested in two or three variants on the same images) costs less than sending it back.
+
+For a new version of a film already delivered (rhythm, framing), write a contract listing the validated corrections, the shots that do not change and the full order of application: the roles start at once on the unchanged shots and wait for a signal file for the others. Retiming technique: `three-d-mise-en-scene/references/blender-recipes.md`.
+
 ## Statuses and decisions
 - **PASS**: the explicitly listed criteria are met on the evidence actually observed.
 - **REVISE**: defects identified, corrections needed; attach frames/timecodes and the resolution criterion.
@@ -70,7 +95,13 @@ An agent can produce a measurement PASS and a visual NOT_OBSERVED. The pilot doe
 - The hands specialist proposes the contact and the shape; the body animator adapts mass and limbs; the rigger provides the capabilities. The wrist or IK target cannot be written by several agents at the same time.
 - Define who drives a prop before, during and after a grip; plan the transfer and pose matching if the driver changes.
 - Fixes proposed outside one's ownership are requests with evidence and criteria, not silent changes.
-- Before parallel writes, freeze the minimal interface: functions and return values, dictionary keys or control names, types, units, reference frames, neutral poses, rotation modes, ranges and the owner of each channel. Body and hands can prepare their modules against this contract; neither should guess the rig's private implementation.
+- Before parallel writes, freeze the minimal interface: functions and return values, dictionary keys, names of the objects, bones and controls the pilot's tools consume, types, units, world frame and subject orientation, neutral poses, rotation modes, the phase or beat table, ranges and the owner of each channel and file. Body and hands can prepare their modules against this contract; neither should guess the rig's private implementation. Without it, each agent passes its own tests on a fixture and the assembly breaks.
+- **Executable time interface:** when several crafts animate the same action (moving pieces, deformation, effects), deliver a small module of pure functions `f(frame)` (events, displacement of each layer, deformation profile, camera) that everyone imports and only the pilot modifies. A text description is reinterpreted by each role and the contacts no longer coincide. Before dispatch, apply it to the common base scene and look at a Workbench sheet of the key frames, first and last included, in the film's cameras: check that the subject stays in frame at the extremes, is large enough, and that the zone where the effect must be seen is not cut. Fixing it now takes a minute; after dispatch it invalidates every role.
+  - Also put in it what several roles share in space: rest dimensions, reference surface, pivots, openings to keep free, paths, source and speed of a transformation, rest-to-world mapping. Each role builds at rest and calls the same pose function.
+  - Give the module a numeric self-test: largest jump per frame, advance of repeated parts as a fraction of their pitch (beyond half a pitch they seem to move backwards), length of the paths, number of cycles. These defects do not show on stills. For a cycle whose rate varies (beat, rotation, step), compute the phase with the exact integral of the frequency, piece by piece: a coarse numerical integration straddling a rate change has a different error at each frame and makes the part tremble. Check that the phase is monotonic and that its advance per frame matches the planned rate in each shot.
+  - On the sheet, also check that a part at rest does not hide the hero zone and that nothing exceeds the common envelope.
+  - Forbid Python handlers in the modules: the scene is saved then rendered in another process, where they no longer exist. Animate with keys, simple drivers, Geometry Nodes or a cache.
+- In the same contract, fix one `apply(scene, shot_id)` entry point per role, replayable without duplicates and testable alone on the base scene, the order of application at integration (for example look, motion, deformations, final look hook, volumes), written in a single assembly script held by the pilot, and the owner of each deformed mesh (one per object, with the tolerance allowed at contact surfaces). Set that tolerance from what is visible in the framing: an envelope check that is too strict refuses the assembly for an invisible overshoot. Widen it only after looking at the zone on the image, and record the measured value.
 - For a shared hand control, state separately the ownership of the target position, its orientation and the fingers. Document the offset between control, wrist and surface point; a hand reference frame must not carry a hidden orientation offset.
 - Distinguish markers from real surfaces: associate each contact marker with an evaluated geometry and a verification method. Exclude purely visual outline shells from physical probes; otherwise a line thickness can produce a false penetration.
 - A modified interface invalidates the evidence that depends on it; the pilot lists the checks to rerun. Before rendering the full animation, run a short integration test that calls the real modules, sets a representative state and checks their joint evaluation.
@@ -90,14 +121,12 @@ For each contact:
 The audit provided by three-d-hands-contacts checks supplied point tracks, normals and clearances. It proves neither the extent of contact nor the absence of collision across the whole mesh.
 
 ## Dependencies and milestones
-1. Design: intention, artistic targets and risks; animatic if useful.
-2. Capabilities: model and rig test the required actions; hands and look can specify their needs early.
-3. Poses: body, contacts and framing are confronted before detailed animation.
-4. Motion: blocking, then transitions; contacts verified after mass or parenting changes.
-5. Critique: animated preview and measurements, fixes before costly rendering.
-6. Look: still and temporal tests; exploration can start before the previous stage, without replacing mechanical validation.
-7. Finishing: integration, render, edit, sound and export.
-8. Delivery: check of the encoded media and report of limitations.
+The general order is that of the pilot's gates; material and light start with the first shape. Real dependencies remain:
+- the rig proves the required ranges before detailed animation; hands and look can specify their needs early;
+- body, contacts and framing are confronted on the poses before the transitions;
+- contacts are checked again after any change of mass, scale or parenting;
+- the final simulation of a carried element waits for the validated motion of its carrier;
+- costly rendering waits for the critique of the animated preview (lower resolution and samples).
 
 A failed milestone goes back to the owner of the problem, not necessarily to the last agent in the chain. QA can step in at any stage; do not wait until the end to surface a structural defect.
 
@@ -113,17 +142,8 @@ A failed milestone goes back to the owner of the problem, not necessarily to the
 Each craft has a local handoff template; keep these common fields even if the details differ.
 
 ## Integration by the pilot
-- **Before a parallel dispatch**, freeze in the brief: world frame and subject orientation, exact names of the objects and bones consumed by the pilot's tools, the phase or beat table, and the owner of each channel and file. Without this, each agent passes its own tests on a fixture and the assembly breaks.
+How to brief, watch, redirect and resume agents: `references/delegation-and-reporting.md`.
 - **While the agents work**, write and dry-run the integration scripts: scene build, probes evaluated over the whole action (sub-frames included), render, encode, contact sheets. Agent fixtures do not see the real volumes: an integrated probe can reveal a hand passing through a support while every isolated test passed.
-- **After each delivery**, look at the contact sheets yourself (front, profile, delivery camera) before showing anything. If a clear defect remains, send a quantified diagnosis back to the same agent and tell the client, rather than discovering it together with them.
-- **Redo one part without breaking what was approved:** hand the rework to a module applied last that replaces only the relevant channels, forbid the others, archive the previous version and compare the approved curves before and after. Accept a deviation from the brief that the agent flags and justifies rather than sending it back mechanically.
-- **Sub-agent model:** if the user mandates a model, set it explicitly in the delegation configuration (sub-agents inherit the profile default, not necessarily the conversation's model). To try another model on a single mission: check its identifier in the provider's catalogue, set it, launch a one-line test sub-agent, run the mission, then restore the default (the configuration is read at launch; resuming an agent keeps its original model). For a running agent, read the model field the delegation tool reports; for a finished run, read the model line of its report. Never infer it from the parent or an old preference, and do not interrupt work just to answer that check.
-- **Final pass of a multi-sequence film:** (1) in parallel, an editor-critic (rhythm, gaps, exact in/out points per sequence, voice offsets, acting changes the cuts require) with a read-only quality audit per sequence, and a hands specialist (audit, reusable method, verified fixes); (2) parallel finishers split by blocks of sequences, each the sole owner of its acting and render files and forbidden to touch shared modules; (3) the pilot assembles the edit. If an upstream sequence changes its ending, re-export its final pose and rebuild the downstream sequence within the same agent block.
-- **Before dispatching in parallel:** written brief, a commit, one exclusive folder per role, a frozen interface checked by a script; nobody edits sources that a running render is reading.
-- **To iterate on a delivered part,** resume the agent that made it so it keeps its context, and pass client feedback verbatim.
-- **Watch long computations of running agents:** read their logs; an aberrant result (a diverging simulation, a runaway bake) must be caught and redirected early, not discovered at the end.
-- Roles sharing one GPU test on cropped render regions; long renders wait until the GPU is free. Expect slower measurements while shared and say so.
-- Final render only after an animated preview (lower resolution and samples) has been approved.
 - Read the handoffs and check the announced outputs before saying a task is done.
 - Keep approved versions; integrate in a controlled variant.
 - Compare the elements that are supposed to stay identical.
