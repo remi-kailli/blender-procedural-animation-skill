@@ -1,7 +1,7 @@
 ---
 name: three-d-rigging
 description: "Use when building or validating animation rigs."
-version: 0.2.0
+version: 0.3.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

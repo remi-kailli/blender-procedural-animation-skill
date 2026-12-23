@@ -1,7 +1,7 @@
 ---
 name: three-d-lookdev
 description: "Use when developing 3D materials, light and render look."
-version: 0.2.0
+version: 0.3.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

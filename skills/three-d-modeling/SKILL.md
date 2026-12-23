@@ -1,7 +1,7 @@
 ---
 name: three-d-modeling
 description: "Use when building 3D meshes for a defined use."
-version: 0.2.0
+version: 0.3.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

@@ -1,7 +1,7 @@
 ---
 name: three-d-mise-en-scene
 description: "Use when directing camera, cuts, timing. Measure, audit."
-version: 0.2.0
+version: 0.3.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -28,7 +28,7 @@ The pilot remains `procedural-blender-animation`. This role is **mandatory on an
 - Do not use it to fix rig, body, hands, geometry or materials: pass the request to their owners.
 
 ## Prerequisites
-- Read the pilot's [agent contract](../procedural-blender-animation/references/agent-contract.md), section "Agent workflow": this role is "Directing" in phase 2 (production).
+- Read the pilot's [agent contract](../procedural-blender-animation/references/agent-contract.md), section "Agent workflow": this role is "Directing"; it starts with the other roles as soon as the scene interface and the blockout exist, and its animatic is judged at gate 3.
 - Frozen shapes and a frozen scene interface (names, rest positions, camera rig, lights, colour management) exist; otherwise report it to the pilot and stop.
 - Brief, duration, format, frame rate and approved references; beats and storyboard from `three-d-staging` when they exist.
 - Measured asset dimensions and facing, and a feasibility envelope from the pilot (`references/workbench.md` §0).

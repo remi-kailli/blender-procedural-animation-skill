@@ -1,7 +1,7 @@
 ---
 name: three-d-quality-review
 description: "Use when reviewing 3D work. Inspect, evidence, gate."
-version: 0.2.0
+version: 0.3.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]

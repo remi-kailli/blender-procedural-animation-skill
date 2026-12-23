@@ -1,7 +1,7 @@
 ---
 name: three-d-finishing
 description: "Use when finishing 3D films. Edit, mix, deliver."
-version: 0.2.0
+version: 0.3.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
