@@ -2,6 +2,10 @@
 
 All notable changes to the skill suite. Dates are commit or merge dates. Published versions are listed under GitHub Releases.
 
+## 2026-12-24 — v2.0.1: README, third showcase
+
+- The **Colibri** short (12 s, silent, made with Claude Opus 5.6) joins the README below Noir Braise: preview GIF, video, key frames, how it was made and production figures. No change to the skills.
+
 ## 2026-12-23 — v2.0.0: prove early, one owner per component, production scripts
 
 **Pilot (`procedural-blender-animation`, v2.0.0)**

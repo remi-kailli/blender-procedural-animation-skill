@@ -2,7 +2,7 @@
 
 **Agent skills that let an LLM agent direct, build, animate, review and deliver short 3D films in Blender, entirely through Python: no GUI, no keyframing by hand.**
 
-Give it a brief and references (and a voice line for a character). A small team of agents shares a rough mock-up of the scene, then each one owns a component from shape to motion, while others handle directing, lighting and titles. The hardest moment is proven at final quality before the rest of the film is built. Two productions are shown here: a toy-like character short, and a photoreal product commercial.
+Give it a brief and references (and a voice line for a character). A small team of agents shares a rough mock-up of the scene, then each one owns a component from shape to motion, while others handle directing, lighting and titles. The hardest moment is proven at final quality before the rest of the film is built. Three productions are shown here: a toy-like character short, a photoreal product commercial, and a clockwork bird that turns into a living one.
 
 <p align="center">
   <img src="media/octet_preview.gif" alt="Octet, the Kailli assistant: 15 s character short produced with this suite" width="600">
@@ -16,12 +16,19 @@ Give it a brief and references (and a voice line for a character). A small team 
 
 <p align="center"><b><a href="media/noir_braise_ad.mp4">▶ Watch the Noir Braise commercial (10 s, 1080p, silent)</a></b><br>Made with <b>Claude Opus 5.6</b></p>
 
+<p align="center">
+  <img src="media/colibri_preview.gif" alt="Colibri: 12 s short in which a clockwork hummingbird grows real feathers and takes off, produced with this suite" width="600">
+</p>
+
+<p align="center"><b><a href="media/colibri_film.mp4">▶ Watch the Colibri short (12 s, 1080p, silent)</a></b><br>Made with <b>Claude Opus 5.6</b></p>
+
 ---
 
 ## Contents
 
 - [What it is](#what-it-is)
 - [Results: the Noir Braise commercial](#results-the-noir-braise-commercial)
+- [Results: the Colibri film](#results-the-colibri-film)
 - [Results: the Octet film](#results-the-octet-film)
 - [How it works](#how-it-works)
 - [The agent workflow](#the-agent-workflow)
@@ -53,7 +60,7 @@ This repository holds a family of **agent skills**: Markdown playbooks (`SKILL.m
 | [`three-d-quality-review`](skills/three-d-quality-review) | Independent, evidence-based review: inspect, measure, gate, per-element verdicts. |
 | [`three-d-finishing`](skills/three-d-finishing) | Edit, titles over 3D, photographic finishing layer and grade, sound mix, encode and delivery. |
 
-The skills are **project-agnostic**: they hold the method (stages, gates, questions to answer, evidence to collect) and contain no character, product, palette, pose, timing value or tolerance from the example films. The pilot even ships a validator (`scripts/validate_suite.py`) that flags personal paths, and any project name you give it, leaking into the skills. The two films below show what the method produces in practice; the Octet production code is in [`examples/octet`](examples/octet).
+The skills are **project-agnostic**: they hold the method (stages, gates, questions to answer, evidence to collect) and contain no character, product, palette, pose, timing value or tolerance from the example films. The pilot even ships a validator (`scripts/validate_suite.py`) that flags personal paths, and any project name you give it, leaking into the skills. The three films below show what the method produces in practice; the Octet production code is in [`examples/octet`](examples/octet).
 
 ---
 
@@ -100,6 +107,40 @@ What this production taught the skills (all now written generically in them):
 - **Prove the hardest moment first**, together with the shot that stays longest on screen. That is where weak materials show.
 - **A technically clean film can still leave viewers cold.** Defect reviews do not see it; a reviewer in the role of the target audience has to judge the animatic.
 - **Stale scenes are silent errors.** Assembly, render and encode scripts now refuse missing, outdated or mixed inputs.
+
+## Results: the Colibri film
+
+**Colibri** ("hummingbird" in French) is a 12 s short built to answer one question: "how did they do that?" A drop of molten gold wakes a clockwork hummingbird, its brass plates open and become real feathers, and it takes off. The agents were driven by **Claude Opus 5.6**. Everything on screen is rendered in Blender Cycles; there is no generative image or video pass on the film.
+
+<table>
+<tr>
+<td><img src="media/frames_colibri/1.jpg" width="240"></td>
+<td><img src="media/frames_colibri/2.jpg" width="240"></td>
+<td><img src="media/frames_colibri/3.jpg" width="240"></td>
+<td><img src="media/frames_colibri/4.jpg" width="240"></td>
+</tr>
+<tr>
+<td><img src="media/frames_colibri/5.jpg" width="240"></td>
+<td><img src="media/frames_colibri/6.jpg" width="240"></td>
+<td><img src="media/frames_colibri/7.jpg" width="240"></td>
+<td><img src="media/frames_colibri/8.jpg" width="240"></td>
+</tr>
+</table>
+
+How it was made:
+- **The plates really become the feathers.** Each body plate is a fan of strips lying edge to edge around a central shaft. Closed, they form solid brass; they then separate, curl and lengthen into barbs. The mesh keeps the same vertices throughout, so motion blur stays correct, and the main transformation plays without a cut.
+- **Simulated where forces make the shape.** The gold running through the gears is a fluid simulated on the GPU, with the mechanism as its obstacle. The curl of the opening feathers comes from a thin-shell growth simulation. Gears, beak and legs are modelled classically, and the wings are animated by script.
+- **Seven roles, one frozen interface.** Bird, mechanism, wings, plumage, gold, set and directing share a single file for timing, anatomy and the path of the gold, so each could work without waiting for the others.
+- **Hardest moment first.** A 3 s excerpt of the transformation was rendered at final quality and shown to the client before the rest. The wings were rebuilt after that feedback.
+
+**Production figures** (Blender 5.3, Cycles, 1920×1080, 24 fps, 96 spp, one RTX 3070 8 GB):
+
+| | |
+|---|---|
+| Film | 12 s, 288 frames, 5 shots, silent |
+| Render time | ~47 s per frame, about 3 h 45 min for the film |
+| Plumage | about 1.6 million vertices, baked to one cache per shot |
+| Web delivery | 8 MB (H.264, from a 23 MB master) |
 
 ## Results: the Octet film
 
@@ -406,7 +447,7 @@ examples/octet/               the Octet production code (worked example)
   build/                        end poses used to chain sequences
 docs/COMPATIBILITY.md         Hermes tool names → Claude Code / other agents
 CHANGELOG.md                  dated summary of what changed in the suite
-media/                        both films, preview GIFs, key frames, Octet's 2D references, decor contrast test
+media/                        the three films, preview GIFs, key frames, Octet's 2D references, decor contrast test
 ```
 
 See [`examples/octet/README.md`](examples/octet/README.md) for how the example scripts fit together.
