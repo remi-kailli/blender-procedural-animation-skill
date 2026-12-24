@@ -30,6 +30,14 @@
 4. Carry mitten and prop in their shared moving frame, then probe hand surface → prop AND prop → hand, thumb included, over the full range and on subframes around the transitions.
 5. Compare before/after crops in the delivery camera with enough contrast. Describe the result as a rigid mitten with an imprint: a positive distance shows clearance at the tested points, not an articulated hand or a full physical grip.
 
+### Held flexible link (rope, cable, ribbon, leash, hose)
+1. **The hand leads, the link follows.** Read the position and axis of the grip on the evaluated scene, half frames included, and recompute everything with one command as soon as the hand changes. Never move the hand to meet a link already computed.
+2. **Exit:** the link really passes through the grip, with a short end showing on the other side, then leaves in a wide arc. If following the axis of the hand forces a bend right at the exit, let the link leave that axis: an angle at the grip shows less than a kink. Same rule for the one or two frames when the wrist turns very fast. Publish the exit direction with a fixed sign per shot; choosing it by comparison with an older version flips it when the hand turns.
+3. **Body of the link:** simulate slack, trailing and falling; draw what must be read (wave, loop, word), since a simulation rarely gives the wanted shape at the right instant. A believable trail follows the path of the hand a few frames late, in one large curve.
+4. **Check at every frame:** distance to the grip, smallest bend radius over the whole visible length, penetration into character and set, then the projection in the camera. A sharp bend makes a soft link read as wire, and a thumbnail does not show it. A strand passing in front of the face, a text or the hand that holds it hides the action even when it is right in 3D: curve it above or below.
+5. **Cuts:** the link has a state (height, loops, tension) that must match like a pose. Loops in the air on the last frame and on the ground on the next one jump: start the fall before the cut and finish it after.
+6. **Ranges already accepted:** freeze them with a guard that drops the frozen version if the hand has moved, so that a recompute changes only what must change.
+
 ## Contact as a state machine
 | Phase | What may change | What must stay clear |
 |---|---|---|

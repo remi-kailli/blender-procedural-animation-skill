@@ -8,6 +8,7 @@ film.json:
  "shots": [{"id": "s1", "start": 1, "end": 24, "local_start": 1, "speed": [[1, 2.0], [12, 1.0]], "camera": "CAM_s1"}]}
 Frames are FILM frames, inclusive. speed = local frames per film frame; omit it for real time. 0 is allowed only with "freeze": true.
 Instead of speed, "local": [..] gives the local time of each film frame.
+Optional per shot, "shutter_frames": {"40-43": 0.25} overrides the shutter on a few film frames (inclusive), when blur erases the start of a fast action.
 usage: python film_timeline.py film.json      validates and prints the shot table"""
 import glob, hashlib, json, math, os, sys
 
@@ -40,6 +41,9 @@ class Timeline:
             k = s.get('speed') or []
             if any(q[0] <= p[0] for p, q in zip(k[:-1], k[1:])): bad.append(f"{s['id']}: speed frames must increase")
             if any(v < 0 or (v == 0 and not s.get('freeze')) for _, v in k): bad.append(f"{s['id']}: speed must stay above 0 (or declare freeze)")
+            for span in s.get('shutter_frames') or {}:
+                q = span.split('-')
+                if not all(x.isdigit() for x in q) or len(q) > 2 or not s['start'] <= int(q[0]) <= int(q[-1]) <= s['end']: bad.append(f"{s['id']}: shutter_frames {span!r} is not a frame range of this shot")
             if 'local' in s and len(s['local']) != s['end'] - s['start'] + 1: bad.append(f"{s['id']}: local needs one value per frame")
         if bad: raise ValueError('film.json: ' + '; '.join(bad))
 
@@ -84,7 +88,11 @@ class Timeline:
 
     def shutter_at(self, frame, shot=None):
         """the scene lives in local time: the shutter must follow the speed, or fast passages strobe"""
-        return self.shutter * self.speed(frame, shot)
+        k = self.shutter; s = self.by_id[shot] if shot else self.shot_at(frame)
+        for span, v in (s.get('shutter_frames') or {}).items():
+            q = span.split('-')
+            if int(q[0]) <= frame <= int(q[-1]): k = v
+        return k * self.speed(frame, shot)
 
     def modules(self): return [os.path.join(self.root, m) for m in self.data.get('modules', [])]
 

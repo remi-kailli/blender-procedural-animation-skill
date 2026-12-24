@@ -1,7 +1,7 @@
 ---
 name: procedural-blender-animation
 description: "Use when producing 3D animation. Brief, preview, verify."
-version: 2.0.0
+version: 2.1.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -47,7 +47,9 @@ Ask in one go the questions the request does not answer, each with a reversible 
 
 Defaults and consequences of each answer: `references/quality-pipeline.md` § Intake. Inspect every reference at full size and in crops before writing scene code, then turn them into observable criteria (`references/visual-quality-contract.md`, linted by `scripts/quality_contract.py`).
 
-**Subject left open by the client:** propose three truly different concepts, each with a generated mood image you have looked at, the intended effect, the sequence in seconds and the riskiest point. Compare what each one shows off, recommend one, then wait for the choice. State that these images are moods, not renders: otherwise they become a quality promise.
+**Subject left open by the client:** propose three truly different concepts, each with a generated mood image you have looked at, the intended effect, the sequence in seconds and the riskiest point. Compare what each one shows off, recommend one, then wait for the choice; if the client gave a free hand, decide, write down why, show the images and continue. State that these images are moods, not renders: otherwise they become a quality promise.
+
+**Remake of an existing film:** the old one is a level to beat, not a model. Have it judged and write the requirements of the new one before choosing the story (`references/delegation-and-reporting.md` § Remaking an existing film).
 
 Then run `scripts/preflight.py`. It performs a real small render, an encode and a mini GPU simulation. Also test, **from a sub-agent**, one image generation and two agents in parallel, then declare the result to the script. A missing tool is repaired now or written in the brief with its fallback: discovered on the way, it costs hours.
 
@@ -89,6 +91,8 @@ First version **textured, lit and compared with the reference at equal size**, i
 
 In parallel, directing delivers **one animatic at final rhythm**, judged by a fresh agent playing the domain expert and the target audience: is the intended effect there? (`three-d-quality-review`, artistic review).
 
+**Character:** prove the animation technique on one gesture of 2 to 3 s, seen in consecutive frames, before animating the other shots and whatever depends on its hands (`three-d-body-animation` § 3b).
+
 **Gate 3:** animatic accepted; each hero is recognisable without a caption and close to the reference.
 
 ### 4. Prove the film: excerpt and longest-held shot
@@ -111,7 +115,7 @@ Measure the time per frame on each family of shots and announce the duration. La
 **Gate 6:** the delivered media was reviewed, and the limitations are written down.
 
 ## Scripts provided
-Use them as they are instead of rewriting them; they know no subject. Usage is in each header. Declare in `film.json` (`depends`) the textures, caches and libraries the scenes read: otherwise a change in them makes nothing stale.
+Use them as they are instead of rewriting them; they know no subject. Usage is in each header. Declare in `film.json` (`depends`) the textures, caches and libraries the scenes read: otherwise a change in them makes nothing stale. What is shared goes at the root, what belongs to one shot (cache, acting module) in that shot's `depends`: a global pattern over per-shot files makes the whole film stale at each fix.
 
 | Script | Role |
 |---|---|

@@ -72,6 +72,7 @@
 
 ## Chosen overlap and holds
 - Define which segment leads, which follows and why in this phase of the gesture.
+- Check the unfolding: for each part, record the frame where it starts, its extreme and the frame where it stops, in its parent's space (otherwise each part inherits the motion of the one carrying it and everything looks synchronous). In a cycle, compare the extremes within one turn. Identical frames everywhere mean a block; an offset that is measured but invisible at delivery speed does not count.
 - Distinguish inertial lag, deliberate follow-through and narrative secondary action.
 - Give segments distinct responses according to mass, flexibility and intent.
 - Avoid identical springs applied everywhere as an automatic finishing pass.
@@ -90,6 +91,28 @@
 | Wrong hand | fingers/contact or missing wrist contract | re-read contract and specialist evidence | hands after agreement, otherwise BLOCKED |
 - Change one cause at a time on a reversible copy and re-watch the affected range.
 - Do not diagnose a rig from a single silhouette without a source or an evaluated check.
+
+## Limbs: probe, then redo
+Measure **evaluated** bones or segments, not the IK target, at every frame and half frame. `scripts/limb_probe.py` reads the whole table for any two-segment chain, in IK or FK, and fails when a segment changes length or the tip never moves:
+```bash
+blender -b shot.blend --python-exit-code 3 --python scripts/limb_probe.py -- RIG 10-60 --chain UPPER,LOWER,HAND --body CHEST --hold 30-42 --keys CTRL_
+```
+The other values are reported without a verdict: the tolerance of a hold or an elbow step depends on framing and style.
+| Measure | What it reveals | Expected |
+|---|---|---|
+| Shoulder-elbow and elbow-wrist length against rest | silent stretch of an IK chain, target out of reach | about 1 %, unless a declared accent |
+| Elbow angle and its largest step per frame | pole and hand interpolated separately | continuous, bent on the same side |
+| Reversals of the elbow | ripple caused by a spring | none during a hold |
+| Keys per control | frame-by-frame correction or bake | a few keys per gesture |
+| Wrist drift in chest space during a hold | hold destroyed | imperceptible on screen |
+| Tip speed on screen, body motion removed | snap or push | peak on the interval that reaches the accent, then a sharp drop |
+- After a change of technique or control mode, check that the probe still reads a point that moves with the geometry: a probe left on the old target gives wrong lengths, good or bad.
+- **Tuning a snap:** if the peak comes too early, act in this order: (1) fold the outer segment more on the frame before, elbow leading; (2) let the chest finish its turn later; (3) only then add a lag of a fraction of a frame. Keep the launching support (foot, pelvis) one to three frames ahead, and check the held object, whose direction can turn very fast in that last interval.
+- Look first, probe second: a sheet of consecutive frames cropped on the limb, large enough to see the elbow. One frame in ten shows acceptable poses and hides the ripple.
+- Ask what each gesture says without a caption. Frequent defects: the middle of the arm waves instead of the hand, a running arm windmills and reads as a greeting, a raised arm crosses the face, a resting hand drops then rises again.
+- Redo: remove all animation of the limb (IK target, pole, curvature, stretch inherited from the torso), write the intent of each gesture in a table (frames, limb, what it says, contact), pose, then deliver a side-by-side before/after. Keep the approved body, head and supports.
+- Whatever derives from the hand (rope, tool, held object) is recomputed afterwards: publish its new path and warn its owner.
+- **Match at every cut in continuous action:** compare the last frame of a shot with the first of the next, for hands, head and pelvis in body space, then side by side in both cameras. A hand that changes place at the cut shows even if each shot is right. Start the next shot on the outgoing pose, then reach the wanted pose in a few frames without touching later contacts and accents. An intended ellipsis is written in the breakdown.
 
 ## Neutral exercise: transfer, reach, return
 **Initial status: protocol not executed.**

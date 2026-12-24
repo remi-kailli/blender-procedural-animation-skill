@@ -138,3 +138,12 @@ Inputs to be provided by the operator: two authorized shots showing a continuous
 6. Hand over the evidence and request an independent review without revealing an expected verdict.
 
 Acceptance: explicit contract; defect localized with reproducible frames; hypothesis distinguished from fact; fix made in the writer; export re-checked; no sound or temporal quality claimed without observation. If an input, software or listening is missing, return BLOCKED/NOT_OBSERVED on the affected check, not a fictitious result.
+
+## Local fixes in the edit
+- *Key element merging with a background of the same colour:* brighten it and slightly darken what lies just behind, with a mask computed from the final scene (same camera, same blur, occlusions included) rather than drawn by hand, and a strength that ramps in and out. Check that there is no halo and that the rest of the image does not move. Recompute the mask if the shot is rendered again.
+- *Light jump too harsh at a cut in continuous action:* lift the midtones slightly on the last two frames of the dark shot and lower the exposure of the first frames of the bright one, returning to normal over a few frames. No crossfade, which doubles the action. Measure the mean grey on both sides before and after.
+
+## Sound effects on the final animation
+- Read in the evaluated scene, to the half frame, the real supports, grips, impacts, rebounds and stops, then write a table frame / sound / before / after. Gestures slip by a few frames during animation, and contacts appear that the breakdown did not foresee. Each strong action has a sound, and an intended silence lasts as long as the played stillness.
+- Simulate a small speaker (mono, lows cut): an impact made only of lows vanishes there. Add midrange and duck the music briefly around it rather than raising its level.
+- For a sound whose taste is uncertain (accessory voice, beep, gimmick), also deliver a mix without it at the same level: the client decides by ear, with no new render.

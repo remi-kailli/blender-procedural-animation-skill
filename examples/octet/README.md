@@ -1,6 +1,6 @@
 # Octet: worked example
 
-This is the production code of the Octet film shown in the main README, kept as a **worked example** of the skill's methods. It is tuned to this character, set and Blender 5.3, and it is published without the voice recordings, renders and `.blend` files. Read it to see how each technique is implemented, not to run it as-is.
+This is the production code of the **first Octet short** (15 s, December 2026), kept as a **worked example** of the skill's methods. The main README now shows a newer film, whose code is not published. One method here has since been dropped: stretching arms and driving them with automatic springs (see `three-d-body-animation`, § 3b). It is tuned to this character, set and Blender 5.3, and it is published without the voice recordings, renders and `.blend` files. Read it to see how each technique is implemented, not to run it as-is.
 
 ## Build and render
 

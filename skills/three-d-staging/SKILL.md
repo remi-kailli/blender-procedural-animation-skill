@@ -1,7 +1,7 @@
 ---
 name: three-d-staging
 description: "Use when designing 3D story, staging and cameras."
-version: 0.3.0
+version: 0.4.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -46,6 +46,8 @@ Write what the viewer must understand, anticipate and feel.
 Distinguish subject, observable event and the change between start and end.
 Express art targets as visible cues, with no promise of studio quality.
 When effects or techniques are part of the brief (a trailer, a showcase), define first the protagonist's intention, the obstacle and the response; tie every effect to a discovery, threat, action or consequence the viewer reads. Let the film demonstrate mastery through the story rather than through a sequence of named capabilities; style comparisons and making-of captions only on explicit request.
+For a brand or presentation film, start from the real offer and the current identity of the client, then look for the image where the most spectacular moment is also the message. Test: if the story works as well with another name at the end, it does not serve the brand. The protagonist lives the audience's problem instead of commenting on it, fails before succeeding, and the whole reads without sound.
+When supplied voices or texts are reused, check what they suggest about the offer; correct a gap in the image or on the end card, in the client's own words, never with an invented promise or figure.
 **Output:** intent sheet with approved priorities and exclusions, or flagged hypotheses.
 **Gate:** each objective maps to an observable event or visual choice.
 

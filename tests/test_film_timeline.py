@@ -51,6 +51,15 @@ class Mapping(TimelineCase):
         for key in (5, 15):
             self.assertAlmostEqual(t.speed(key - 1e-4), t.speed(key + 1e-4), places=5)
 
+    def test_shutter_override_on_a_few_frames(self):
+        t = self.film({'id': 'a', 'start': 1, 'end': 9, 'shutter_frames': {'4-5': 0.25, '7': 0.1}},
+                      {'id': 'b', 'start': 10, 'end': 12}, shutter=0.5)
+        self.assertEqual([t.shutter_at(f) for f in (3, 4, 5, 6, 7, 11)], [0.5, 0.25, 0.25, 0.5, 0.1, 0.5])
+        self.assertEqual(t.shutter_at(4, 'a'), 0.25)
+        for span in ('8-12', '5-4', 'x'):
+            with self.subTest(span), self.assertRaises(ValueError):
+                self.film({'id': 'a', 'start': 1, 'end': 9, 'shutter_frames': {span: 0.2}})
+
     def test_split_and_shutter_follow_the_speed(self):
         t = self.film({'id': 'a', 'start': 1, 'end': 9, 'speed': [[1, 0.5]]}, shutter=0.5)
         self.assertEqual(t.split(1), (1, 0.0))

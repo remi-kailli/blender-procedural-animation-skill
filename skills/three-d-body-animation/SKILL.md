@@ -1,7 +1,7 @@
 ---
 name: three-d-body-animation
 description: "Use when animating body action and performance."
-version: 0.2.0
+version: 0.3.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -57,9 +57,21 @@ The work covers poses and how they evolve; it replaces neither rig construction 
 - Set the start, any useful anticipation, the action, any impacts and the resolution according to the beat.
 - Place supports, pelvis, chest and limbs in an order driven by mechanics and style.
 - Add the breakdowns that define the path, weight transfer and support changes.
+- **Unfold the motion from the blocking on:** for each large gesture or move, note what starts first, what follows, what is held back and what stops last (gaze, head, chest, pelvis, limbs, accessories). A body whose parts all start and stop on the same frame reads as a rigid block. Offset instants, do not deform a limb; only parts tied by a grip, a support or an impact land together.
 - Check silhouette and lines of action in the delivery camera, then off-camera for diagnosis.
 - Watch a full preview at target speed; isolated poses do not prove rhythm.
 **Gate:** intent and support changes read clearly before polishing curves.
+
+### 3b. Animate the limbs (arms, free legs, jointed appendages)
+A limb whose shape changes before the gesture reads ruins the acting, even on a good body.
+- **Constant length:** measure each segment at rest and keep it for the whole film. If a pose is out of reach, change the pose, never the limb: on a short-limbed character, amplitude comes from pelvis, chest, head and prop. A stylised stretch is a choice written in the brief, limited to an accent of one or two frames.
+- **Pose to pose with joint rotations (FK) by default:** shoulder, elbow, wrist, 3 to 5 key poses per gesture (start, preparation, passing, accent, hold), the hold keyed twice. IK only when an outside point really resists, with the target in reach. Holding a free object does not require it: the fist drives the object.
+- **Lag by offsetting keys**, one or two frames from root to tip, none at a grip or an impact. No automatic spring on curvature or elbow: it also reacts to the character's travel and makes a held limb ripple. Drop the lag when the hand must turn over before it arrives: the offset leaves too few frames and the hand flips.
+- **A fast gesture that must snap (hit, throw, whip):** the tip covers its largest distance in the LAST interval before the accent, then almost stops while the body absorbs. If shoulder and chest have already finished, it reads as a push, and delaying the hand changes little: keep the elbow bent and the chest turning until the frame before, with the same arrival frame and limb length.
+- **Avoid collisions by choosing the pose:** a frame-by-frame correction of hand or pole creates one key per frame, destroys the holds and makes the elbow jump. Search a grid of angles, keep the poses closest to the target, sort them by distance to the mesh, then check the projection in the film camera.
+- **Tip readable in the shot camera:** during accent and hold, the whole hand or paw is in frame, on a different colour or value. If the background merges with it, its owner clears the background; do not bend a good gesture.
+- **Prove the technique on one gesture of 2 to 3 s before extending it:** consecutive frames cropped on the limb, then `scripts/limb_probe.py`. Reading the measurements, tuning a snap and matching poses at a cut: `references/workbench.md` § Limbs. A held rope or cable: `three-d-hands-contacts/references/workbench.md`.
+**Gate:** each pose can be named without a caption, and the limb changes shape only at its joints.
 
 ### 4. Build timing, spacing and trajectories
 - Choose when the action starts, accelerates, changes and ends; justify deliberate holds.
@@ -81,6 +93,7 @@ The work covers poses and how they evolve; it replaces neither rig construction 
 - Check interpolation, tangents, overshoot, continuity and rotations of the modified channels.
 - Compare evaluated positions with curves: a smooth curve can still produce a wrong trajectory.
 - Choose lags and damping per segment, material, intent and phase of the gesture.
+- Check that starts AND stops overlap as planned in the blocking, without everything moving all the time (`references/workbench.md` § Chosen overlap and holds).
 - Do not add uniform springs; preserve intentional silences, stops and holds.
 - Inspect neighboring frames and sub-frames at impacts, IK/FK switches and contacts.
 **Gate:** the spline keeps the approved blocking and introduces no new mechanical defect.
@@ -91,7 +104,7 @@ The work covers poses and how they evolve; it replaces neither rig construction 
 - For a character riding or driving something (vehicle, machine, mount), load `procedural-blender-animation/references/mechanical-motion.md`: the carrier's motion is mechanical, the rider's acting is a decision tied to its events.
 - For a walk, a run, a jump or a start (with or without a reference capture, humanoid or not), load `references/mocap-locomotion.md`: measure a capture (`scripts/mocap_features.py`, `scripts/cycle_fit.py`), transfer it (`scripts/retarget_world_delta.py`) or, for a rig that does not resemble the captured skeleton, transfer it through its measurements (`scripts/retarget_features_controls.py` + JSON map), or as a last resort plan the motion (`scripts/gait_planner.py`, then `scripts/apply_gait_rig.py` for a humanoid control rig or `scripts/apply_gait_controls.py` + JSON map for any other rig), then probe (`scripts/locomotion_probes.py`) before any preview.
 - Before using a capture, look at it: `scripts/view_mocap_clip.py` (stick figures, side + front); describe lean, arms, heels, flight, then decide what transfers to the target anatomy.
-- If the user finds a generated locomotion unconvincing, do not stack amplifications and corrections (procedural plan or transferred capture): switch to pose to pose (`references/locomotion-cycles.md` § 0); ask for a reference sheet of the target style, first propose the rendered key-pose sheet, then animate with few keys. The capture then serves only as a rhythm reference.
+- If the user finds a generated gesture or locomotion unconvincing, do not stack amplifications and corrections (procedural plan, springs or transferred capture): change the technique and redesign the gesture too, since removing the technical defect does not make a badly chosen action right. Switch to pose to pose (`references/locomotion-cycles.md` § 0); ask for a reference sheet of the target style, first propose the rendered key-pose sheet, then animate with few keys. The capture then serves only as a rhythm reference.
 - Judge and compare appearance with the final render engine and lighting (e.g. Cycles, studio lighting, motion blur), not on a flat grey preview: presentation strongly changes the quality judgement.
 - Fix the top-priority cause, then re-watch the whole affected range at target speed.
 - After a revision, deliver a side-by-side preview old | new version (e.g. ffmpeg `hstack`, same duration): the user judges the difference better than from two separate videos.
@@ -113,6 +126,8 @@ The work covers poses and how they evolve; it replaces neither rig construction 
 - Smoothing every tangent often destroys an intended impact, accent or hold.
 - A moving root does not prove locomotion; a still foot does not prove believable support.
 - Continuous overlap can erase a decision or add aimless jitter.
+- A played stillness (gag, shock, waiting) includes the face: keep the same expression to the end of the hold, or the reaction comes before the viewer has understood. A deliberate blink can stay.
+- A very fast gesture can erase its own tip in the blur just as the accent starts, and the cause of the action is lost. Check those frames in the final render, then reduce the shutter on them alone (`shutter_frames` in `film.json`, pilot skill).
 - A moving camera can hide a broken arc or create apparent drift.
 - "T-pose" arms despite sagittal hand targets: measure the elbow position relative to the shoulder; with a pole-based IK, only the pole sets the elbow plane, and no hand position will fix it.
 - With a leaning torso, an arm swing defined in world space turns pumping into an "arm reaching out to grab": define limb arcs in the frame of the evaluated parent segment (see `references/locomotion-cycles.md`, running arms).
@@ -128,6 +143,8 @@ The work covers poses and how they evolve; it replaces neither rig construction 
 - [ ] Force, support, estimated COM and impacts consistent with the dynamics and style.
 - [ ] Trajectories checked in the delivery camera and in diagnostic space.
 - [ ] Overlap chosen and deliberate holds preserved.
+- [ ] Limbs: constant segment length, no ripple, continuous elbow, seen on consecutive cropped frames.
+- [ ] Pose continuity checked at every cut in continuous action, or an ellipsis declared.
 - [ ] Root/torso/limbs boundary and wrist/IK contract respected.
 - [ ] Editable source, range, version and media actually reviewed are recorded.
 - [ ] PASS = observed and compliant; REVISE = defect observed; BLOCKED = prerequisite missing.

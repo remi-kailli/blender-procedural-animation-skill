@@ -1,7 +1,7 @@
 ---
 name: three-d-quality-review
 description: "Use when reviewing 3D work. Inspect, evidence, gate."
-version: 0.3.0
+version: 0.4.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -132,6 +132,10 @@ This skill serves on-demand delegation; no bot configuration or persistent activ
 - A diagnostic camera reveals mechanisms but does not replace the delivery view.
 - Passing tests, decodable media or an expensive render do not prove artistic quality.
 - A declared self-review does not become independent through a verbal change of role.
+- **A spaced sheet does not validate character animation.** Before accepting an animated batch, examine consecutive frames cropped on each limb, over several gestures: ripple, varying length and a jumping elbow vanish between two distant thumbnails. A limb defect reported in several shots is not minor: it points at the method, not at a pose.
+- **A defect seen on one frame of a repeated action returns at every cycle** (step, beat, rotation, swing). Before asking for the fix, go through every frame of the shot and list all the ranges affected; otherwise only the first is corrected and the shot is rendered once too often.
+- Judge the technique and the choice of gesture separately: a clean motion can tell the wrong action. Ask what is read without sound or text.
+- **Identify the faulty object before fixing or naming it.** A spot or a glint often looks like another element of the set: project the suspects into the camera and compare with the pixel, or cast a ray from it.
 - Repeating NOT_OBSERVED from stage to stage without naming who will observe it, and when, is a planning defect to report to the pilot.
 - Agents overrate their own look work (PASS on materials that still read waxy or plastic). Judge close-ups at full resolution yourself and give the client a verdict per element: progress made, and what still reads as CG.
 - A fix whose before/after crops of the same frame are identical targets the wrong cause; do not accept it, ask for the cause.

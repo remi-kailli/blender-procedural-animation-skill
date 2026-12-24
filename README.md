@@ -2,13 +2,13 @@
 
 **Agent skills that let an LLM agent direct, build, animate, review and deliver short 3D films in Blender, entirely through Python: no GUI, no keyframing by hand.**
 
-Give it a brief and references (and a voice line for a character). A small team of agents shares a rough mock-up of the scene, then each one owns a component from shape to motion, while others handle directing, lighting and titles. The hardest moment is proven at final quality before the rest of the film is built. Three productions are shown here: a toy-like character short, a photoreal product commercial, and a clockwork bird that turns into a living one.
+Give it a brief and references (and a voice line for a character). A small team of agents shares a rough mock-up of the scene, then each one owns a component from shape to motion, while others handle directing, lighting and titles. The hardest moment is proven at final quality before the rest of the film is built. Three productions are shown here: a character film for a brand mascot, a photoreal product commercial, and a clockwork bird that turns into a living one.
 
 <p align="center">
-  <img src="media/octet_preview.gif" alt="Octet, the Kailli assistant: 15 s character short produced with this suite" width="600">
+  <img src="media/octet_preview.gif" alt="Octet, the Kailli mascot: 30 s character film produced with this suite" width="600">
 </p>
 
-<p align="center"><b><a href="media/octet_final.mp4">▶ Watch the Octet character short (15 s, 1080p, French voice)</a></b><br>Made with <b>Claude Opus 5.5</b></p>
+<p align="center"><b><a href="media/octet_final.mp4">▶ Watch the Octet film (30 s, 1080p, French voice)</a></b><br>Made with <b>Claude Opus 5.6</b></p>
 
 <p align="center">
   <img src="media/noir_braise_preview.gif" alt="Noir Braise: 10 s photoreal burger commercial produced with this suite" width="600">
@@ -32,7 +32,7 @@ Give it a brief and references (and a voice line for a character). A small team 
 - [Results: the Octet film](#results-the-octet-film)
 - [How it works](#how-it-works)
 - [The agent workflow](#the-agent-workflow)
-- [Example: the Octet production, step by step](#example-the-octet-production-step-by-step)
+- [Example: the first Octet short, step by step](#example-the-first-octet-short-step-by-step)
 - [Quality bar: golden poses and the 12 principles](#quality-bar-golden-poses-and-the-12-principles)
 - [Limitations](#limitations)
 - [Visual quality contract, gates and checks](#visual-quality-contract-gates-and-checks)
@@ -52,15 +52,15 @@ This repository holds a family of **agent skills**: Markdown playbooks (`SKILL.m
 | [`procedural-blender-animation`](skills/procedural-blender-animation) | **Pilot.** The production frame: short intake, tool check, six gates, one owner per component, choice between classic modelling and GPU simulation, effects and mechanical motion, delegation contract, ready-made assembly, render and encode scripts. |
 | [`three-d-modeling`](skills/three-d-modeling) | Building meshes from references: proportions, silhouette, likeness matching, sets, props and products with real construction detail and a frozen part interface. |
 | [`three-d-rigging`](skills/three-d-rigging) | Rigs and controls, built and validated procedurally. |
-| [`three-d-body-animation`](skills/three-d-body-animation) | Body acting: golden poses, weight, timing, overlap, locomotion. |
-| [`three-d-hands-contacts`](skills/three-d-hands-contacts) | Hands, grips and surface contacts: orientation, finger visibility, contact audit. |
+| [`three-d-body-animation`](skills/three-d-body-animation) | Body acting: golden poses, limbs that keep their shape, weight, timing, overlap, locomotion, and a limb probe. |
+| [`three-d-hands-contacts`](skills/three-d-hands-contacts) | Hands, grips and surface contacts: orientation, finger visibility, held ropes and cables, contact audit. |
 | [`three-d-staging`](skills/three-d-staging) | Intent, story beats, storyboard, cameras and cutting; product-commercial grammar. |
 | [`three-d-mise-en-scene`](skills/three-d-mise-en-scene) | Measured directing for the whole film: framing, cuts, speed ramps and retiming, each with a named effect; animatic, re-applicable staging script and shared timeline. Variants and blind tests on request. |
 | [`three-d-lookdev`](skills/three-d-lookdev) | Materials, lighting, contrast and the render look, from stylised to photoreal (photographic textures, anti-plastic diagnosis, light linking). |
 | [`three-d-quality-review`](skills/three-d-quality-review) | Independent, evidence-based review: inspect, measure, gate, per-element verdicts. |
 | [`three-d-finishing`](skills/three-d-finishing) | Edit, titles over 3D, photographic finishing layer and grade, sound mix, encode and delivery. |
 
-The skills are **project-agnostic**: they hold the method (stages, gates, questions to answer, evidence to collect) and contain no character, product, palette, pose, timing value or tolerance from the example films. The pilot even ships a validator (`scripts/validate_suite.py`) that flags personal paths, and any project name you give it, leaking into the skills. The three films below show what the method produces in practice; the Octet production code is in [`examples/octet`](examples/octet).
+The skills are **project-agnostic**: they hold the method (stages, gates, questions to answer, evidence to collect) and contain no character, product, palette, pose, timing value or tolerance from the example films. The pilot even ships a validator (`scripts/validate_suite.py`) that flags personal paths, and any project name you give it, leaking into the skills. The three films below show what the method produces in practice; the code of the first Octet short is in [`examples/octet`](examples/octet).
 
 ---
 
@@ -144,14 +144,9 @@ How it was made:
 
 ## Results: the Octet film
 
-**Octet** is the mascot robot of [Kailli](https://kail.li/en), an AI assistant. The agents were driven by **Claude Opus 5.5**. The film runs 15.2 s in four linked sequences, each driven by a real voice recording (in French):
+**Octet** is the mascot robot of [Kailli](https://kail.li/en), which helps companies put AI to work. This 30 s presentation film replaces the first 15 s Octet short: same character and same voice recordings (in French), everything else rebuilt. The agents were driven by **Claude Opus 5.6**, and an outside critic running on another model reviewed each stage. Everything on screen is rendered in Blender Cycles; there is no generative image or video pass on the film.
 
-| # | Line | What Octet does |
-|---|---|---|
-| 1 | *« Bonjour bonjour ! »* (Hello hello!) | Notices the camera, waves, happy ^^ eyes |
-| 2 | *« Moi c'est Octet, l'assistant de Kailli »* (I'm Octet, Kailli's assistant) | Hands on hips, hops next to the mug, leans on its rim, points at the logo, winks |
-| 3 | *« Chez Kailli, on maîtrise l'IA comme personne »* (At Kailli, nobody masters AI like we do) | Jumps, flexes a growing bicep, pixel "deal with it" shades drop on the beat, crash zoom |
-| 4 | *« Si tu veux toi aussi savoir générer des vidéos comme celle-ci… contacte-moi ! »* (If you want to make videos like this one too… contact me!) | Whispers the secret in a close-up, then jumps and points at the viewer; the monitor types `CONTACT > kAIlli !` |
+**The story:** Octet introduces himself in front of a wall of wool, which turns out to be a giant tangled ball with a whole office caught in it. He pulls a thread, wakes the ball up and runs. Then he turns round, cracks the thread like a whip and untangles everything; the thread ends up underlining the logo.
 
 <table>
 <tr>
@@ -168,14 +163,30 @@ How it was made:
 </tr>
 </table>
 
-**Production figures** (Blender 5.3, Cycles, 1920×1080, 24 fps, 64 spp, one RTX 3070):
+How it was made:
+- **Arms redone in mid-production.** The first version solved the arms with IK targets, stretch and springs: they rippled and changed length. The client pointed it out, and the method was replaced instead of tuned: constant length, joint rotations, a few key poses per gesture. It was proven on a 3 s wave before being extended to the ten shots.
+- **The hand leads the thread.** The real path of the fist is published for every half frame and the thread is rebuilt from it in one command. Slack, trailing and falling parts are simulated; the whip wave, the loops and the logo line are drawn, because they have to be read.
+- **One interface for ten shots.** Acting, ball, thread, set, cameras, titles and sound share one file for timing and positions, and all worked at the same time on stand-ins.
+- **Every shot checked as it came out of the render.** Defects of the edit were fixed without rendering; two shots were rendered again because the thread bent like wire.
+- **Sound computed by script**, music included, and timed on the final animation. The voices are real recordings.
+
+**Production figures** (Blender 5.3, Cycles, 1920×1080, 24 fps, 128 spp adaptive, one RTX 3070 8 GB):
 
 | | |
 |---|---|
-| Render time | ~6 s per frame |
-| One ~5 s sequence, full agent chain (build → critique → fix + final render) | ~1.5 h with the "fast method" (down from ~3 h before it) |
-| Final edit | 4 sequences, 365 frames, voice gaps cut from 8.1 s to 5.2 s by the editor agent |
-| Collision checks | every contact (hand on hip, hand on mug rim, arm near head) measured numerically, target 0–5 mm |
+| Film | 30 s, 722 frames, 10 shots, French voice, music and sound effects |
+| Render time | ~15 s per frame, about 3 h for the film, plus two shots rendered twice |
+| From brief to first complete edit | about 8 h 30, agents and rendering included |
+| Arm length, before → after | 15 to 36 cm → 12.9 cm, constant (right arm, 3 s trial) |
+| Web delivery | 11 MB (H.264, from an 87 MB master) |
+
+What this production taught the skills (all now written generically in them):
+- **A limb keeps its length.** Amplitude comes from the body and the prop, not from a longer arm.
+- **A snap lives in the last frame.** The hand must travel furthest just before the accent, or a whip crack reads as a throw.
+- **Bodies unfold.** Parts start and stop at different moments; a body that moves as one block looks stiff.
+- **A spaced contact sheet hides bad arms.** Character animation is judged on consecutive frames, cropped on each limb.
+
+What still shows: the first strides of the run are very regular, Octet is small during the untangling, and the subtitle of the whispered line is long for the time it stays on screen.
 
 ---
 
@@ -183,7 +194,7 @@ How it was made:
 
 Everything is **code**. Each asset, pose and camera move is a Python script run by Blender in background mode (`blender -b --factory-startup -P robot.py`). The agent never clicks in a UI; it writes code, renders, **looks at the renders with its own vision**, measures, and iterates.
 
-Key techniques for characters, as applied in the Octet example (the product techniques are summarised above). The skills describe the *method* generically; the concrete choices below (SDF blends, Rhubarb, warm/cool palette, tolerances) were decisions of this project, not rules of the skill.
+Key techniques for characters, as applied in the **first Octet short**, whose code is in `examples/octet` (the techniques of the current films are summarised above). The skills describe the *method* generically; the concrete choices below (SDF blends, Rhubarb, warm/cool palette, tolerances) were decisions of this project, not rules of the skill.
 
 - **Procedural modelling from references.** The character is built from simple primitives, SDF-style blends and remeshes, sized from measurements taken on a turnaround image (for example "robot is 0.86 units tall, measured in px on the front view").
 - **Pose-to-pose animation in data.** Golden poses are quaternion targets per joint. In-betweens come from eased interpolation plus damped springs for overlap (elbow +2 frames, wrist +4, antenna, body), baked to F-curves with NumPy.
@@ -238,9 +249,9 @@ While the agents work, the pilot renders the assembled scene from fixed cameras 
 
 ---
 
-## Example: the Octet production, step by step
+## Example: the first Octet short, step by step
 
-The character variant of the workflow, as run on Octet with an earlier version of the pilot (its phase numbers differ from the current gates).
+The character variant of the workflow, as run on the first Octet short (15 s, December 2026) with an earlier version of the pilot: its phase numbers differ from the current gates. The film shown above has since replaced it; the code of the short stays in `examples/octet`.
 
 ### 1. Character reference (image generation)
 
@@ -323,7 +334,7 @@ Lessons that shaped this loop:
 
 The skills deliberately do **not** prescribe universal numbers: they ask production questions (which parts deform and why, where attention must go, what duration gives the intended meaning) and require evidence for each answer. See [`quality-pipeline.md`](skills/procedural-blender-animation/references/quality-pipeline.md).
 
-Below is how those questions were answered **for Octet**, as an illustration.
+Below is how those questions were answered **for the first Octet short**, as an illustration. The current film dropped two of these answers: arms no longer stretch, and automatic springs no longer drive the limbs.
 
 **Golden-pose checklist used on Octet.** Every item had to pass before animation:
 - intent readable in 1 second without sound;
@@ -360,10 +371,11 @@ Be honest about what this is and is not.
 **Characters**
 
 - **Simple shapes only.** The method shines on stylised, toy-like characters built from rounded primitives: robots, mascots, vinyl or clay figures. Realistic humans, detailed anatomy, faces with skin deformation, hair, cloth or fur are out of reach of a purely procedural build.
-- **Rigid hands.** Hands are rigid meshes (open, pointing, fist, relaxed), swapped on fast frames, not articulated finger rigs. That is enough for a mascot, not for nuanced hand acting.
+- **Simple hands.** The first short swapped rigid hand meshes; the current film uses simple jointed fingers. That is enough for a mascot, not for nuanced hand acting.
 - **Screen face.** Expressions and lip sync are easy because the face is an LED screen of 2D shapes. A sculpted mouth would need a real facial rig.
 - **Short arms, limited reach.** The poses are constrained by the character's proportions. The solver can prove that a pose is impossible (for example a hand in front of the mouth), but it cannot invent a better anatomy.
-- **Time and compute.** About 1–1.5 h of agent time per 5 s sequence, plus GPU renders (~15 min per sequence on an RTX 3070). This is not real-time and not "one prompt → film".
+- **Time and compute.** The 30 s film took about 8 h 30 from brief to first complete edit, including about 3 h of rendering on one RTX 3070. This is not real-time and not "one prompt → film".
+- **Nobody hears the mix but you.** Agents place and measure the sound; they cannot listen to it.
 
 **Photoreal products**
 - **Still CG in macro.** Organic materials (leaves, melted cheese) improve a lot with photographic textures and careful shapes, but in extreme close-up they can still read as CG; a specialised CG artist would go further.
@@ -373,7 +385,7 @@ Be honest about what this is and is not.
 - **Known residual defects are reported, not hidden.** Agents review still images: nobody but the client judged the commercial at real speed before delivery.
 
 **Both**
-- **A human director is still needed.** The best fixes came from the director's notes (on Octet: "high-angle shot, not low-angle", "the hand doesn't touch the mug", "the background is too close to the robot's colours", "too many light effects"; on the ad: one fly-by shot instead of two, a single continuous move into the packshot). Appetite appeal and rhythm are judged by a human. The agents execute and self-critique well, but taste and intent come from a human.
+- **A human director is still needed.** The best fixes came from the director's notes (on the current Octet film: "the arms are rippling"; on the first short: "high-angle shot, not low-angle", "the hand doesn't touch the mug", "the background is too close to the robot's colours", "too many light effects"; on the ad: one fly-by shot instead of two, a single continuous move into the packshot). Appetite appeal and rhythm are judged by a human. The agents execute and self-critique well, but taste and intent come from a human.
 - **Vision is a weak judge of motion.** Agents check stills and contact sheets. Subtle timing problems (a pop, a 1-frame flip hidden by motion blur) can slip through, which is why numerical probes such as rotation per frame and contact distance back up the eyes.
 - **Brittle example code.** The Octet scripts are a real production log: they work, but they are tuned to that character, set and Blender 5.3. Read them as worked examples, not as a library.
 
@@ -394,20 +406,20 @@ Small tools enforce the parts a machine can check. None of them judges how a fil
 | `blender_recipe_check.py` | the Blender API recipes the skills cite still behave as documented on your version | Blender, headless, no render |
 | `validate_suite.py` | skill files, frontmatter, links, orphan documents, Python syntax, personal paths, and leaks of the project names given with `--forbid` | Python 3 |
 
-Production scripts, new in v2 (same folder). They know nothing about the subject of the film:
+Production scripts (same folder). They know nothing about the subject of the film:
 
 | Script | Role |
 |---|---|
 | `preflight.py` | Proves GPU rendering, encoding, simulation and disk space before work starts |
-| `film_timeline.py` | Shots, continuous speeds, film frame to local time, shutter |
+| `film_timeline.py` | Shots, continuous speeds, film frame to local time, shutter (adjustable on a few frames) |
 | `assemble_shot.py` | Builds one shot; refuses a missing module |
 | `render_frames.py` | Resumable render; refuses draft or outdated scenes and redoes frames from another version |
 | `gpu_lock.py` | Shares one GPU between agents and always releases the lock |
 | `encode_film.py` | Refuses missing, draft or mixed frames; encodes, verifies and makes contact sheets |
 
-The directing skill adds `edl_check.py` (cut list rules, render map, shared timeline export), `measure_video.py` (framing, motion and black-frame measures on a video) and `blind_pack.py` (optional blind comparison of versions), in `skills/three-d-mise-en-scene/scripts/`.
+The body animation skill adds `limb_probe.py`: segment length, elbow, holds, key density and hand speed on screen, measured on the evaluated rig. The directing skill adds `edl_check.py` (cut list rules, render map, shared timeline export), `measure_video.py` (framing, motion and black-frame measures on a video) and `blind_pack.py` (optional blind comparison of versions), in `skills/three-d-mise-en-scene/scripts/`.
 
-Run the repository tests (132 tests, standard library only; the Blender micro-fixture runs only when `BLENDER_EXECUTABLE` points to a Blender binary):
+Run the repository tests (134 tests, standard library only; the Blender micro-fixtures run only when `BLENDER_EXECUTABLE` points to a Blender binary):
 
 ```bash
 cd tests
@@ -441,13 +453,13 @@ skills/                       the agent skills (load these)
   procedural-blender-animation/   pilot: workflow, quality gates, delegation contract
   three-d-*/                      craft skills (modeling, rigging, body, hands, staging, directing, lookdev, review, finishing)
 tests/                        stdlib tests: suite structure, doc/tool consistency, contract/manifest/vehicle tools, Blender micro-fixture
-examples/octet/               the Octet production code (worked example)
+examples/octet/               the code of the first Octet short (worked example)
   src/                          robot.py (model + set), acting_seq1-4.py, anim.py, hands.py, rend.py, post.py...
   tools/                        pose solvers, contact probes, hand audit, framing search, encode script
   build/                        end poses used to chain sequences
 docs/COMPATIBILITY.md         Hermes tool names → Claude Code / other agents
 CHANGELOG.md                  dated summary of what changed in the suite
-media/                        the three films, preview GIFs, key frames, Octet's 2D references, decor contrast test
+media/                        the three films, preview GIFs, key frames, Octet's 2D references, decor contrast test of the first short
 ```
 
 See [`examples/octet/README.md`](examples/octet/README.md) for how the example scripts fit together.

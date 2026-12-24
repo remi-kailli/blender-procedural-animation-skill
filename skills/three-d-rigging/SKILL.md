@@ -1,7 +1,7 @@
 ---
 name: three-d-rigging
 description: "Use when building or validating animation rigs."
-version: 0.3.0
+version: 0.4.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -104,6 +104,9 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 - Matching on a single frame can hide a pop between frames or at the subframe level.
 - IK/FK matching exact in position but off by several degrees: the limb does not bend on a true hinge. Align the roll of the FK and IK chains so that X is the measured bend axis, lock IK and FK on X, pass the result to the deformation through `*_out` children (see `references/control-rig-recipes.md`). Compare angles with min(a, 2π−a).
 - IK chain straight at rest (T-pose, hanging arm): the solver stays stretched and ignores the pole. Give the middle bone a small permanent pose rotation toward the pole (start state), never reset `MCH_` bones or bones carrying an IK, and choose `pole_angle` on a bent pose.
+- A stretchy limb stretches without warning as soon as its target is out of reach, and the animator only sees it in the render. Expose stretch as an option set to zero by default, publish the maximum reach and report any target beyond it. Turning off IK stretch is not enough when it comes from a `STRETCH_TO` or a scale inherited from the torso: check the evaluated length (`three-d-body-animation/scripts/limb_probe.py`).
+- Automatic secondary motion (spring on curvature, elbow or tip): deliver it off, separately per part. Applied by a global function, it ripples limbs the animator believes are held.
+- **Switching mode changes the active controls:** in FK, a hand or wrist control made for IK may drive nothing, without an error. Before animating in a mode, move each control, measure the displacement of the evaluated geometry and publish the list of active controls per mode.
 - A 2-bone IK pops near full extension (~97 % and above): measure that pop separately, document it as a limit and keep the animation below it, rather than mistaking it for a pole defect.
 - Control rig on an imported skinned skeleton: non-deforming `CTRL_`/`MCH_` bones, deformation driven by constraints, weights and rest untouched; check the evaluated rest, then replay an approved animation through the controls and compare bones frame by frame.
 - Rigid-parts model parented to empties: unparent each empty (world matrix kept) and give it a `CHILD_OF` to its bone with `inverse_matrix = (arm.matrix_world @ bone.matrix_local)⁻¹`; the rest is unchanged and everything attached to the empties keeps working. Segment without a joint: `STRETCH_TO`, volume `VOLUME_XZX`.

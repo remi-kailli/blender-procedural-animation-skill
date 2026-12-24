@@ -2,6 +2,28 @@
 
 All notable changes to the skill suite. Dates are commit or merge dates. Published versions are listed under GitHub Releases.
 
+## 2026-12-24 — v2.1.0: limbs that keep their shape, held ropes, checks during the render
+
+Lessons from a 30 s character film, plus a principle suggested by a professional animator (a body unfolds: parts start and stop at different moments).
+
+**Character animation**
+- `three-d-body-animation` (v0.3.0): new section on limbs (constant length, pose to pose with joint rotations, lag by offset keys, no automatic spring, fast gestures that snap, tip readable in the shot camera, technique proven on 2 to 3 s first). Unfolding is planned in the blocking and checked on starts and stops. Played stillness includes the face. Pose match at every cut.
+- New script `limb_probe.py`: segment length, elbow, holds, key density and tip speed on screen, on the evaluated rig, in IK or FK. It fails on a stretched segment or on a bone that never moves.
+- `three-d-hands-contacts`: held flexible links (rope, cable, ribbon): the hand leads, the link follows.
+- `three-d-rigging`: stretch at zero by default, secondary motion delivered off, list of the controls that really act in each mode.
+
+**Production**
+- Pilot (v2.1.0): remake of an existing film, free hand from the client, animation technique proven before the shots that depend on it, dependencies declared per shot.
+- `film_timeline.py`: `shutter_frames` changes the shutter on a few frames.
+- `agent-contract.md`: assemble and render in one pass, caches named by content, each shot checked as soon as it is rendered, whole shots redone, planned then published values, one subject shared by two agents.
+- `delegation-and-reporting.md`: defect the client saw first, outside critic asked for a yes or no and at most five ranked fixes.
+- `three-d-quality-review`: consecutive frames for characters, defects that return at every cycle, technique judged apart from the choice of gesture.
+- `three-d-finishing`: local fixes in the edit without a new render, sound effects timed on the final animation and checked on a small speaker, texts that never cover the acting hand.
+- `three-d-staging`, `acting-and-shots.md`: brand films, beats carried by light, accents placed around words.
+
+**README**
+- The new 30 s **Octet** film replaces the first 15 s short. The code of the short stays in `examples/octet` as a worked example.
+
 ## 2026-12-24 — v2.0.1: README, third showcase
 
 - The **Colibri** short (12 s, silent, made with Claude Opus 5.6) joins the README below Noir Braise: preview GIF, video, key frames, how it was made and production figures. No change to the skills.

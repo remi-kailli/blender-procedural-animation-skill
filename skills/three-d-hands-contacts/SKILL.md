@@ -1,7 +1,7 @@
 ---
 name: three-d-hands-contacts
 description: "Use when animating hands, grips and surface contacts."
-version: 0.2.0
+version: 0.3.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -88,6 +88,6 @@ Resolve paths from the installed skill; no Blender dependency is needed for the 
 - [ ] Integration retested; no unobserved rig capability or performance/readability is declared validated.
 
 ## Going further
-`references/workbench.md`: practical design, diagnostics and neutral exercises.
+`references/workbench.md`: practical design, rigid grips, held flexible links (rope, cable, ribbon), diagnostics and neutral exercises.
 `references/contact-audit.md`: exact data contract and tool limits.
 `templates/handoff.md`: handoff to the pilot and the other specialists.

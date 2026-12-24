@@ -50,6 +50,7 @@ Anticipation, release, impact and follow-through are possibilities, not a mandat
 - Test framing, depth, tangents and occlusions on the important poses and transitions.
 - A tracking shot must enrich the read; compare it with a fixed diagnostic camera if it hides weight or path.
 - Do not unintentionally cancel an action on screen by following it too exactly.
+- When a beat reads through light (a covering shadow, a reflection, a screen lighting up), an unlit animatic does not prove it: render three or four lit frames of that passage early, before, during and after.
 - A cut must respect spatial and temporal intent; check the match of motion, direction, subject state, props and sound.
 - Do not impose a universal focal length, minimum angle or magnification factor. Judge the edited match.
 - Recompute focus and gaze if the motion requires it, without a stray rotation at the start of a shot.
@@ -57,6 +58,7 @@ Anticipation, release, impact and follow-through are possibilities, not a mandat
 ## Speech and expression, if present
 - Sync to the actual sound and acting register; a transcript or automatic detection is not enough.
 - Check closures, accents, silences and useful openings according to the subject's expression system.
+- Measure the start and end of each word before freezing the events: an impact or a musical accent placed on a word masks it or is lost in it. Put it just after, and move action, sound and displayed text together.
 - Adapt shape blending to the medium: a deformable face, a graphic drawing and a discrete display do not have the same transitions.
 - Gaze can announce, accompany or contrast with the action; do not impose permanent eye contact with the camera.
 - Do not turn a specific expression into the default state of every project.

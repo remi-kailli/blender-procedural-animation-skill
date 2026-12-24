@@ -1,7 +1,7 @@
 ---
 name: three-d-finishing
 description: "Use when finishing 3D films. Edit, mix, deliver."
-version: 0.3.0
+version: 0.4.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -77,7 +77,7 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Preserve required alpha and passes in intermediates; do not confuse an opaque beauty with an alpha master.
 - Compare exposure, saturation, sharpness, grain and temporal stability across shots.
 - Text held across a cut keeps font, size, anchor and band over its whole range unless a transition is intended; inspect the frames just before and after the cut in the encoded file. A 2D addition laid over an existing 3D title can make the type jump or print it twice.
-- Do not modify approved materials, lights or look: send a request to the look owner.
+- **Fix in the edit what needs no new render**, with settings per frame range in a file, applied to a copy of the frames: a key element lost on a background of the same colour, or a light jump at a cut (`references/workbench.md`, "Local fixes in the edit"). Beyond these announced local settings, do not modify approved materials, lights or look: send a request to the look owner.
 - Photographic finishing layer (photoreal brief only; a graphic or stylised look defines its own finish), applied per frame in this order: lens (slight softness, lateral chromatic aberration growing toward the corners, wide faint bloom of highlights, warm halation around strong highlights, natural vignetting), then grain (stronger in shadows and in blue, slightly larger than a pixel, new seed every frame). Lens effects work in linear light, grain after the view transform. Keep it subtle, check on a full-size crop that midtones are not darkened, and switch off any grade or grain already built into the title script so nothing is applied twice. It removes the too-clean CG feel but does not fix a material that reads as plastic; fix surfaces first.
 - Grade options, compared on the same frame: print-film emulation (soft highlight shoulder, slightly cool shadows, compressed saturation) reads as the most photographic; local contrast adds surface relief but hardens edges when pushed; matching a reference photo works by transferring colour statistics (mean and spread per channel in a perceptual space, subject pixels only) at about half strength, since full strength shifts hues. Compute the statistics once on a fixed frame and apply the same transform to every frame, or the colour pumps.
 **Output:** consistent composite, traceable color pipeline, edges and temporal behavior checked.
@@ -88,6 +88,7 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Separate recordings, procedural synthesis and supplied music in the audio manifest. For external sources keep author, source page, licence and licence URL, file hash and changes, and ship a standalone credits file with the media: an internal manifest does not reach the recipient.
 - Check attacks, transitions, fades, silences, sync, voice intelligibility and masking.
 - When the brief has only a voice, propose music and sound effects as an option, timed to the frame numbers of the actions (jumps, impacts, props, screens). It is often the cheapest quality gain, since it needs no re-render.
+- Time sound effects on the final animation, not on the breakdown, check the key sounds on a simulated small speaker, and offer a second mix without any sound whose taste is uncertain (`references/workbench.md`, "Sound effects on the final animation").
 - Measure levels, sample peaks, true peaks and clipping according to the destination; do not impose a universal target. Re-measure on the decoded audio of the delivery file after lossy encoding, whose peaks can exceed the source mix. If a gain correction is needed, keep the cues in place, re-encode, then re-measure the exact delivered file.
 - Actually listen to the mix if an audio playback tool is available, at a reasonable level.
 - Record the passage listened to, version and conditions; without listening, write NOT_OBSERVED, never "sound validated".
@@ -143,6 +144,7 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - A finishing fix must not conceal a wrong contact or an acting defect.
 - A sequence that "rendered" can still hide missing, empty or stale frames, or a stuck camera repeating the same image; check the inventory, not the folder size.
 - Titles composed in 3D must be re-rendered at every wording change: compose them in 2D over the frames, in a zone reserved by the brief, and check size and contrast at delivery size; thin pale type vanishes in playback (`references/workbench.md`, "Titles over a 3D packshot").
+- **Subtitles and texts over a performing character:** place them once camera and acting are final, then check every frame of their range. Face, logo and above all the hand during the gesture the line refers to stay clear: move the text, not the gesture, with no jump at a cut. Compare reading time with the time available; if the client's exact sentence is too long, keep it and report the gap with a proposal.
 - Finishing works on rendered frames only: grade, optics, grain, titles, sound. It never repaints a frame with a generative image or video model, which breaks continuity and the approved look.
 
 ## Verification
