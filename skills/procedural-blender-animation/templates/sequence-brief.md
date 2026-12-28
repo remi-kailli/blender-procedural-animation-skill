@@ -50,6 +50,9 @@ For each beat: intention, trigger, focus of attention, starting state, key trans
 For each shot: what it must show, planned camera, framing, continuity and justification of any cut.
 {shots}
 
+For each sequence of an articulated living being: golden poses, with the visual reference (to reproduce) and the opposite view (depth only) of each, on the sheet `three-d-body-animation/templates/golden-poses.md`.
+{golden_poses}
+
 No gesture, shot count, expression type or narrative structure is mandatory by inheritance.
 
 ## Capabilities and risks
@@ -82,8 +85,8 @@ Load the pilot skill's inter-agent contract and the chosen craft skill. Do not a
 - Files it owns / forbidden files: {ownership}
 - Interfaces and dependencies to respect: {interfaces}
 - Expected outputs with paths: {outputs}
-- Definition of done and evidence: {definition_done}
-- Time allowed, time of the first usable version, and behaviour when blocked: {budget_and_blocking}
+- Definition of done, visible at film size, and evidence: {definition_done}
+- Maximum number of passes, time allowed, time of the first usable version, and behaviour when blocked: {budget_and_blocking}
 - Lessons go into the handoff; shared skills are read-only for delegated agents.
 - The pilot integrates; do not write into another agent's outputs.
 

@@ -29,6 +29,10 @@ Criterion: intent readable at real speed and no unintended break in the examined
 - Check start/end, exposure changes and transparency passages; the absence of a problem on a still is not temporal validation.
 Criterion: full range compliant, clean edges on the examined cases, approved look preserved and absence of double transform demonstrated by the graph/settings and a visual comparison.
 
+### Photographic finishing and grade
+- Photographic finishing layer (photoreal brief only; a graphic or stylised look defines its own finish), applied per frame in this order: lens (slight softness, lateral chromatic aberration growing toward the corners, wide faint bloom of highlights, warm halation around strong highlights, natural vignetting), then grain (stronger in shadows and in blue, slightly larger than a pixel, new seed every frame). Lens effects work in linear light, grain after the view transform. Keep it subtle, check on a full-size crop that midtones are not darkened, and switch off any grade or grain already built into the title script so nothing is applied twice. It removes the too-clean CG feel but does not fix a material that reads as plastic; fix surfaces first.
+- Grade options, compared on the same frame: print-film emulation (soft highlight shoulder, slightly cool shadows, compressed saturation) reads as the most photographic; local contrast adds surface relief but hardens edges when pushed; matching a reference photo works by transferring colour statistics (mean and spread per channel in a perceptual space, subject pixels only) at about half strength, since full strength shifts hues. Compute the statistics once on a fixed frame and apply the same transform to every frame, or the colour pumps.
+
 ### Titles over a 3D packshot
 - Compose titles in 2D over the rendered frames, not in the 3D scene. Fix the reserved empty zone in the brief (for example the subject on one side, the other side dark) and measure its luminance (mean and 99th percentile) on the render.
 - Have the 3D stage write a shared timeline file (fps, frame count, packshot start and end, cuts); a motion-design agent can then build logo, title sequence and compositing script in parallel, tested on a mock plate before the real frames exist.
@@ -62,6 +66,9 @@ Use `terminal` to discover the versions/options of the available tools, then run
 
 After encoding, inspect the exact delivered file, not a proxy: metadata, decodability, start/end, every cut, dense passages and sync at start/middle/end. Compute the expected duration with a tool from the bounds and frame rate, then explain any difference via the rounding conventions. Check the full file when required; otherwise record the ranges not played.
 
+### Review sheets of the delivered file
+Start with a regular sheet of the whole film, then dense sheets of consecutive frames around cuts, impacts and slow motions, then 100 % crops of suspicious shapes. A graph of luminance and of the difference between frames finds flashes and confirms cuts, but sees neither a coloured veil nor deformed particles.
+
 ### Master and sharing copy
 1. When the job ends, identify the exact outputs and read the encoder report. Its zero exit code is neither an artistic verdict nor a validation of every copy. Check the master as written before making or announcing the sharing copy.
 2. Read the real limit of the chosen channel. Pick resolution and quality for the copy from the content and the measured size, without stretching, implicit cropping or a frame rate change; its dimensions are not a new contract for the master.
@@ -74,6 +81,11 @@ After encoding, inspect the exact delivered file, not a proxy: metadata, decodab
 - Conform the reference to the film's frame rate, scale both halves to the same size with square pixels, label them, stack them horizontally and pad to a standard frame; trim to the exact frame count and use the sound of the new film. Pass the label font file explicitly, since a system font lookup may be missing.
 - Check on a frame in the middle of an action that both halves show the same instant, and tell the client about visible event offsets (an impact that lands later, a shorter hold).
 
+### Social version and size limit
+- **First frame.** A film that opens in the dark or on an empty frame gives a dead thumbnail. Make a copy that opens on a short piece of the strongest moment (about one second as a starting point), then plays the film intact; do not touch the master. Check the chosen frame at thumbnail size, and shift the sound of the film by the exact length added.
+- **Maximum size** (set by the client or the channel): a constant-quality setting guarantees no size, and a film full of particles or grain soon exceeds the estimate. Encode in two passes at a computed bitrate: `video kbit/s = target megabytes x 8000 / duration in seconds - audio kbit/s`, with the target set a few percent under the limit (7 % is a starting point) for the container and rate variations. Encode from the master, not from the light copy, and keep the resolution as long as the image holds. Then check the real size and the busiest frame.
+- **No limit stated:** ask, or look up the limit of the channel, before sending.
+
 ## Resume an interrupted render without mixing versions
 1. Check the processes and their command lines before resuming: an old "running" status does not prove a render is still computing. List the expected outputs: every frame number of the contracted range and every output type (beauty, passes, previews); compare sets of frame numbers, not file counts or the last frame.
 2. For each existing file: decode it (a file that exists can be truncated), and read its manifest line: file hash, render settings fingerprint, hash of the scene that produced it, software version.
@@ -84,6 +96,12 @@ After encoding, inspect the exact delivered file, not a proxy: metadata, decodab
 7. Define the ranges each fix invalidates. On ranges assumed unchanged, render a few witness frames from the new scene and compare them with the old ones, recording the difference and the justified tolerance; matching witnesses do not authorize reusing a range whose dependencies changed.
 8. Check the exact encoded file, for example `ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames:format=duration,size -of json "<output.mp4>"`, then decode it fully with `ffmpeg -v error -i "<output.mp4>" -map 0:v:0 -map "0:a?" -f null -`; discover the installed tools first and compute the expected count and duration from the contract.
 9. Review the boundaries between reused and re-rendered ranges on the final encode. Report "complete sequence", "encoded media", "verified URL" and "perceptual review done" separately: a technically successful resume validates neither motion nor sound.
+
+### Correct a finished render
+1. Reproduce the defect and fix it on a few test frames, with the profile of the film.
+2. Re-render only the shots touched, but each one from cut to cut: stopping in the middle of a shot leaves a visible jump in the effects.
+3. Write to a new versioned folder and a new video file, complete it with the unchanged frames and encode again. A new folder avoids any deletion and keeps the first version comparable.
+4. Check the shots assumed unchanged as in step 7 above.
 
 ## Guards for a long render
 `procedural-blender-animation/scripts/render_frames.py` implements the resume rules for scenes built with `procedural-blender-animation/scripts/assemble_shot.py`; the rules below hold for any launcher.

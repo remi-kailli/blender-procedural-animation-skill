@@ -19,19 +19,20 @@ Usage is in the header of each file; paths inside `film.json` are relative to it
 | `scripts/film_timeline.py` | Reads `film.json`: shots, continuous speed curves, film frame to local time, shutter | gaps, overlaps, zero speed without a declared freeze, a dependency pattern that matches nothing |
 | `scripts/assemble_shot.py` | Builds one shot scene from ordered role modules | a missing or failing module, a missing camera |
 | `scripts/render_frames.py` | Resumable render named by film frame, with a record per frame | draft or stale scenes, frames outside the shot, a silent CPU fallback |
-| `scripts/gpu_lock.py` | Shares one GPU between agents, always releases the lock | a busy card, or too little free memory |
+| `scripts/gpu_lock.py` | Shares one GPU between agents in order of arrival, always releases the lock; `status` shows the queue, `report` the time waited and held per role | a busy card, or too little free memory |
+| `scripts/frame_cache.py` | Module for a trial or an isolated animation: keeps a signature of what produced each frame, so that only the frames touched are redone. A film goes through `scripts/render_frames.py`, which has its own record | nothing: a setting left out of the signature keeps an old frame without an error |
 | `scripts/encode_film.py` | Encodes master and light versions, verifies them, makes review sheets | missing, draft, mixed, reduced or outdated frames |
 
 - Each role module exposes `apply(scene, shot_id)`, replayable without duplicates, and optionally `check(scene, shot_id)` returning a list of problems.
 - A saved scene keeps the settings of its assembly time: declare the textures and caches it reads under `depends`, so that a change makes it stale instead of rendering the old state.
 
-## Animated object that assembles, explodes or opens (mechanism, stack, product)
-- One animated empty per layer or part, geometry as children. Freeze that interface from the first version: names and rest positions of the empties, camera, pivot and focus target, light names, light-linking collections, colour management. A script compares the matrices of empties and cameras between versions to prove the interface did not move; any improved version of the object can then replace the previous one.
+## Animated object that assembles, explodes or opens (mechanism, architecture, product)
+- One animated empty per part, geometry as children. Freeze that interface from the first version: names and rest positions of the empties, camera, pivot and focus target, light names, light-linking collections, colour management. A script compares the matrices of empties and cameras between versions to prove the interface did not move; any improved version of the object can then replace the previous one.
 - **Re-applicable staging:** one script takes any file with that interface and creates cameras, markers, light cues, added lights, effects and render settings, without touching geometry or materials. No manual edit of the staged file: the model can then be replaced late without redoing the staging.
 - Each model or lookdev step lives in a new versioned folder (a copy of the sources of the previous step), never over the version a render or another role is reading.
-- Animated layers must never interpenetrate: spin first, then tilt (a matching rotation order on the empties), a nearly common tilt to keep layers parallel, relative tilt bounded by the free vertical gap, spin cancelled near contact, vertical rebounds rather than scaling the supporting layers. Check with a per-layer BVH test on every frame around impacts, with visible interpenetration as threshold. Once settled, layers return exactly to their rest position, without a permanent offset.
-- Contacts inside a layer (elements resting on each other): `references/physics-simulation.md` section 4.
-- Variants of an approved assembly: instance by collection the copied sources (one collection per layer, `instance_offset` = height of the layer) rather than duplicating objects whose Geometry Nodes point to the original; each layer stays an animatable empty.
+- Animated parts must never interpenetrate, superposed ones above all: spin first, then tilt (a matching rotation order on the empties), a nearly common tilt to keep parts parallel, relative tilt bounded by the free vertical gap, spin cancelled near contact, vertical rebounds rather than scaling the supporting parts. Check with a per-part BVH test on every frame around impacts, with visible interpenetration as threshold. Once settled, parts return exactly to their rest position, without a permanent offset.
+- Contacts inside a group (elements resting on each other): `references/physics-simulation.md` section 4.
+- Variants of an approved assembly: instance by collection the copied sources (one collection per part, `instance_offset` = rest position of the part) rather than duplicating objects whose Geometry Nodes point to the original; each part stays an animatable empty.
 
 ## Asset kit driven by properties
 - Expose each animatable parameter as a custom property of a root empty and copy it through **simple-expression drivers** (arithmetic, sin/min/max, `frame`): they evaluate in background without Python autoexec. Check `driver.is_simple_expression` by script.
@@ -48,7 +49,7 @@ Usage is in the header of each file; paths inside `film.json` are relative to it
 ### Licensed assets and procedural detail (realistic subjects)
 - Before modelling a realistic generic subject, query a free library that publishes its licence (for example the Poly Haven API: `https://api.polyhaven.com/assets?t=models`, or `textures`, `hdris`, then `/files/<id>`; download the `include` files next to the `.gltf`, and send a User-Agent). Record the licence with the asset.
 - Open the diffuse atlas of a model found by name before adopting it: the name does not guarantee the variant, condition or finish the art direction wants.
-- Geometric detail without texture files: build the mesh in Python (`from_pydata`, revolution surfaces profile x angle with a material index per profile row to separate skin and core), then move each vertex along its normal with `mathutils.noise` (`fractal`; `voronoi` F2 - F1 for grains and crevices). Make contour irregularity periodic by sampling the noise on (cos, sin) of the angle. An element that hugs another one (a run, a leaf, a coating) reuses the radius function of its support.
+- Geometric detail without texture files: build the mesh in Python (`from_pydata`, revolution surfaces profile x angle with a material index per profile row to separate surface and core), then move each vertex along its normal with `mathutils.noise` (`fractal`; `voronoi` F2 - F1 for grains and crevices). Make contour irregularity periodic by sampling the noise on (cos, sin) of the angle. An element that hugs another one (a coating, a gasket, a stretched fabric) reuses the radius function of its support.
 - On animated objects, drive shader masks with **Object** coordinates and normals, not world geometry, or the pattern slides when the part turns.
 
 ## Reference frames, rotations and paths
@@ -87,8 +88,8 @@ Usage is in the header of each file; paths inside `film.json` are relative to it
 - An outline shell, stylised shadow or halftone are art-direction options, not default settings.
 - Check stray reflections, transparencies and detail stability in motion; choose settings by looking at the image, not from a fixed numeric recipe.
 - Distinguish sRGB palette colours from the linear values a shader or `object.color` expects. For a normalised sRGB channel c, linear = c/12.92 if c ≤ 0.04045, else ((c+0.055)/1.055)^2.4; do not replace this with a fixed power, nor convert again in the shader. Wire the object colour to the material explicitly and compare a fast-engine and a path-traced witness.
-- Emissive LEDs or screens that wash out under a filmic view transform: separate colour, energy, exposure and glow; keep the chosen transform and lower the emissions that bleach the signal before saturating the palette. Judge the LED mask at its real size, not by the share of white pixels in the whole image.
-- Text or HUD elements that do not exist in the story world: disable their diffuse, glossy, transmission and shadow ray contributions (per engine), or composite them in 2D; text glued to the camera can otherwise reflect in a glossy character.
+- Emissions (indicator lights, signs, screens) that wash out under a filmic view transform: separate colour, energy, exposure and glow; keep the chosen transform and lower the emissions that bleach the signal before saturating the palette. Judge the emissive zone at its real size, not by the share of white pixels in the whole image.
+- Text or HUD elements that do not exist in the story world: disable their diffuse, glossy, transmission and shadow ray contributions (per engine), or composite them in 2D; text glued to the camera can otherwise reflect in a polished surface of the scene.
 - To scale an animated light, multiply its keys (values and handles) after the sequence has set its cues; overwriting the energy erases the cues or is rewritten on the next frame.
 - A world-height mask (dissolve, scan) shared by several materials is best driven by one keyed scene property read by an Attribute node of type View Layer: one curve for all materials.
 

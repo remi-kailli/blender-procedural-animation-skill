@@ -2,7 +2,13 @@
 
 **Agent skills that let an LLM agent direct, build, animate, review and deliver short 3D films in Blender, entirely through Python: no GUI, no keyframing by hand.**
 
-Give it a brief and references (and a voice line for a character). A small team of agents shares a rough mock-up of the scene, then each one owns a component from shape to motion, while others handle directing, lighting and titles. The hardest moment is proven at final quality before the rest of the film is built. Three productions are shown here: a character film for a brand mascot, a photoreal product commercial, and a clockwork bird that turns into a living one.
+Give it a brief and references (and a voice line for a character). A small team of agents shares a rough mock-up of the scene, then each one owns a component from shape to motion, while others handle directing, lighting and titles. The hardest moment is proven at final quality before the rest of the film is built. Four productions are shown here: a cartoon series for children, a character film for a brand mascot, a photoreal product commercial, and a clockwork bird that turns into a living one.
+
+<p align="center">
+  <a href="https://www.youtube.com/shorts/sXWUyX5rsxw"><img src="media/lolo_preview.gif" alt="Lolo Capi & Tuki: an alarm clock rings on the capybara's head and his friends panic, from a 71 s cartoon episode" width="300"></a>
+</p>
+
+<p align="center"><b><a href="https://www.youtube.com/shorts/sXWUyX5rsxw">▶ Watch a full episode of Lolo Capi & Tuki (71 s, vertical, English voices, on YouTube)</a></b></p>
 
 <p align="center">
   <img src="media/octet_preview.gif" alt="Octet, the Kailli mascot: 30 s character film produced with this suite" width="600">
@@ -27,6 +33,7 @@ Give it a brief and references (and a voice line for a character). A small team 
 ## Contents
 
 - [What it is](#what-it-is)
+- [Results: the Lolo Capi & Tuki series](#results-the-lolo-capi--tuki-series)
 - [Results: the Noir Braise commercial](#results-the-noir-braise-commercial)
 - [Results: the Colibri film](#results-the-colibri-film)
 - [Results: the Octet film](#results-the-octet-film)
@@ -50,9 +57,12 @@ This repository holds a family of **agent skills**: Markdown playbooks (`SKILL.m
 | Skill | Role |
 |---|---|
 | [`procedural-blender-animation`](skills/procedural-blender-animation) | **Pilot.** The production frame: short intake, tool check, six gates, one owner per component, choice between classic modelling and GPU simulation, effects and mechanical motion, delegation contract, ready-made assembly, render and encode scripts. |
-| [`three-d-modeling`](skills/three-d-modeling) | Building meshes from references: proportions, silhouette, likeness matching, sets, props and products with real construction detail and a frozen part interface. |
+| [`three-d-modeling`](skills/three-d-modeling) | Building meshes from references: proportions, silhouette, likeness matching, creatures and heads built on a measured cage, furry animals, sets, props and products with real construction detail and a frozen part interface. |
+| [`three-d-character-modeling`](skills/three-d-character-modeling) | A whole stylized character, from casting to a model ready to rig: order of stages, sheets, body kit, work split between agents. |
+| [`three-d-face-modeling`](skills/three-d-face-modeling) | A smooth stylized face with expressions and speech mouths, checked in close-up against its sheets. |
+| [`three-d-motion-principles`](skills/three-d-motion-principles) | One short sheet per motion problem (weight, impacts, stopping, stiffness, passages...), for the moment when a movement feels wrong. |
 | [`three-d-rigging`](skills/three-d-rigging) | Rigs and controls, built and validated procedurally. |
-| [`three-d-body-animation`](skills/three-d-body-animation) | Body acting: golden poses, limbs that keep their shape, weight, timing, overlap, locomotion, and a limb probe. |
+| [`three-d-body-animation`](skills/three-d-body-animation) | Body acting: golden poses measured by skeleton against their reference, limbs that keep their shape, weight, timing, overlap, locomotion, and a limb probe. |
 | [`three-d-hands-contacts`](skills/three-d-hands-contacts) | Hands, grips and surface contacts: orientation, finger visibility, held ropes and cables, contact audit. |
 | [`three-d-staging`](skills/three-d-staging) | Intent, story beats, storyboard, cameras and cutting; product-commercial grammar. |
 | [`three-d-mise-en-scene`](skills/three-d-mise-en-scene) | Measured directing for the whole film: framing, cuts, speed ramps and retiming, each with a named effect; animatic, re-applicable staging script and shared timeline. Variants and blind tests on request. |
@@ -60,9 +70,38 @@ This repository holds a family of **agent skills**: Markdown playbooks (`SKILL.m
 | [`three-d-quality-review`](skills/three-d-quality-review) | Independent, evidence-based review: inspect, measure, gate, per-element verdicts. |
 | [`three-d-finishing`](skills/three-d-finishing) | Edit, titles over 3D, photographic finishing layer and grade, sound mix, encode and delivery. |
 
-The skills are **project-agnostic**: they hold the method (stages, gates, questions to answer, evidence to collect) and contain no character, product, palette, pose, timing value or tolerance from the example films. The pilot even ships a validator (`scripts/validate_suite.py`) that flags personal paths, and any project name you give it, leaking into the skills. The three films below show what the method produces in practice; the code of the first Octet short is in [`examples/octet`](examples/octet).
+The skills are **project-agnostic**: they hold the method (stages, gates, questions to answer, evidence to collect) and contain no character, product, palette, pose, timing value or tolerance from the example films. The pilot even ships a validator (`scripts/validate_suite.py`) that flags personal paths, and any project name you give it, leaking into the skills. The four productions below show what the method produces in practice; the code of the first Octet short is in [`examples/octet`](examples/octet).
 
 ---
+
+## Results: the Lolo Capi & Tuki series
+
+**Lolo Capi & Tuki** is a cartoon series for children: Lolo the axolotl panics, Tuki the toucan is always sure of himself, and Capi the capybara knows the answer but nobody listens. In the episode shown here, *Run! It's the Tick-Tock-osaurus!*, two friends flee a ticking monster and hide behind Capi, who has an alarm clock on his head. The picture is rendered in Blender; there is no generative image or video pass on the frames.
+
+<table>
+<tr>
+<td><img src="media/frames_lolo/1.jpg" width="180"></td>
+<td><img src="media/frames_lolo/2.jpg" width="180"></td>
+<td><img src="media/frames_lolo/3.jpg" width="180"></td>
+<td><img src="media/frames_lolo/4.jpg" width="180"></td>
+</tr>
+<tr>
+<td><img src="media/frames_lolo/5.jpg" width="180"></td>
+<td><img src="media/frames_lolo/6.jpg" width="180"></td>
+<td><img src="media/frames_lolo/7.jpg" width="180"></td>
+<td><img src="media/frames_lolo/8.jpg" width="180"></td>
+</tr>
+</table>
+
+How it was made:
+- **Sound first.** Voices, effects and music are edited as an audio episode, then frozen; every shot is timed on that track.
+- **One reference image per key pose**, compared side by side with the render at the same frame.
+- **Strong poses, held long enough to read**, with a number of in-betweens chosen per type of action. Heavy actions are continuous instead.
+- **Nothing passes through anything:** distances between bodies, limbs and props are measured before a shot is accepted.
+
+The episode is 71 s long (1,776 frames at 25 fps, 1080×1920). Episode 1, *Where's the Mandarin?*, is [on YouTube too](https://www.youtube.com/shorts/iOGiFobrQeE).
+
+This series fed the face, character and motion-principles skills. Its characters and its production tools are not part of this repository.
 
 ## Results: the Noir Braise commercial
 
@@ -414,12 +453,15 @@ Production scripts (same folder). They know nothing about the subject of the fil
 | `film_timeline.py` | Shots, continuous speeds, film frame to local time, shutter (adjustable on a few frames) |
 | `assemble_shot.py` | Builds one shot; refuses a missing module |
 | `render_frames.py` | Resumable render; refuses draft or outdated scenes and redoes frames from another version |
-| `gpu_lock.py` | Shares one GPU between agents and always releases the lock |
+| `gpu_lock.py` | Shares one GPU between agents in order of arrival and always releases the lock |
+| `frame_cache.py` | Redoes only the frames whose inputs changed |
 | `encode_film.py` | Refuses missing, draft or mixed frames; encodes, verifies and makes contact sheets |
 
-The body animation skill adds `limb_probe.py`: segment length, elbow, holds, key density and hand speed on screen, measured on the evaluated rig. The directing skill adds `edl_check.py` (cut list rules, render map, shared timeline export), `measure_video.py` (framing, motion and black-frame measures on a video) and `blind_pack.py` (optional blind comparison of versions), in `skills/three-d-mise-en-scene/scripts/`.
+The modeling skill adds `stage_gate.py` (a stage refuses to start while its references or approvals are missing or out of date; report of what was done, skipped and not verified; standard library only), `sheet_measure.py` (do the reference views agree, gaps between sheet and render, list of what was not measured) and `cage_kit.py` (simple cage laid on a described shape, subdivision, fairing, flipped faces, pose and contact checks), in `skills/three-d-modeling/scripts/`; the last two need numpy and scipy.
 
-Run the repository tests (134 tests, standard library only; the Blender micro-fixtures run only when `BLENDER_EXECUTABLE` points to a Blender binary):
+The body animation skill adds `limb_probe.py` (segment length, elbow, holds, key density and hand speed on screen, measured on the evaluated rig), `pose_skeleton_check.py` and `joint_limits_audit.py` (poses compared with their reference, joint limits on every frame), `motion_path.py` (spacing and arcs) and `ballistic_body.py` (gravity of a jump). The hands skill adds `clearance_check.py` (objects that pass through each other). The face and character skills bring their own modeling kits and check sheets. The directing skill adds `edl_check.py` (cut list rules, render map, shared timeline export), `measure_video.py` (framing, motion and black-frame measures on a video) and `blind_pack.py` (optional blind comparison of versions), in `skills/three-d-mise-en-scene/scripts/`.
+
+Run the repository tests (173 tests, standard library only except the measured-cage tests, skipped without numpy, scipy and pillow; the Blender micro-fixtures run only when `BLENDER_EXECUTABLE` points to a Blender binary):
 
 ```bash
 cd tests
@@ -451,7 +493,7 @@ A vision-capable model is strongly recommended: the whole loop relies on the age
 ```text
 skills/                       the agent skills (load these)
   procedural-blender-animation/   pilot: workflow, quality gates, delegation contract
-  three-d-*/                      craft skills (modeling, rigging, body, hands, staging, directing, lookdev, review, finishing)
+  three-d-*/                      craft skills (modeling, characters, faces, rigging, body, motion principles, hands, staging, directing, lookdev, review, finishing)
 tests/                        stdlib tests: suite structure, doc/tool consistency, contract/manifest/vehicle tools, Blender micro-fixture
 examples/octet/               the code of the first Octet short (worked example)
   src/                          robot.py (model + set), acting_seq1-4.py, anim.py, hands.py, rend.py, post.py...
@@ -459,7 +501,7 @@ examples/octet/               the code of the first Octet short (worked example)
   build/                        end poses used to chain sequences
 docs/COMPATIBILITY.md         Hermes tool names → Claude Code / other agents
 CHANGELOG.md                  dated summary of what changed in the suite
-media/                        the three films, preview GIFs, key frames, Octet's 2D references, decor contrast test of the first short
+media/                        three films, preview GIFs, key frames, Octet's 2D references, decor contrast test of the first short
 ```
 
 See [`examples/octet/README.md`](examples/octet/README.md) for how the example scripts fit together.
@@ -479,6 +521,7 @@ The **code and skills** (everything under `skills/` and `examples/`, plus the do
 The **graphic and brand assets are not covered by the MIT license**. They belong to Rémi Carbonne / [Kailli](https://kail.li/en), all rights reserved:
 - the Octet character (design, name, character sheets, turnaround and reference images in `media/references/`);
 - the Kailli name and logo;
+- the Lolo, Capi and Tuki characters (design, names) and their episodes;
 - the Noir Braise brand (fictional), its logo, titles and the commercial;
 - the films, renders and frames in `media/`;
 - the voice recordings.

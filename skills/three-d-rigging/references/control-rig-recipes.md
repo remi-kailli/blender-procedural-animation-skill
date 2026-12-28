@@ -21,7 +21,7 @@ outside their scope.
 | Rigid parts parented to empties / objects | Armature alongside; each empty is unparented then follows its bone through `CHILD_OF` with `inverse_matrix = (arm.matrix_world @ bone.matrix_local)⁻¹` | Rest pose unchanged (zero deviation); everything attached to the empties (lights, screens, effects) keeps working |
 | Rigid parts without empties | Parent each part to its bone (`parent_type='BONE'`) with the parent inverse taken at rest | Equivalent, without the empty layer |
 | Segment without a joint (leg/arm with no knee/elbow, tube) | `STRETCH_TO` bone from the lower attachment toward the upper one, `volume='VOLUME_XZX'` | The segment squashes/stretches while keeping its volume; minimal solution only, since it allows neither knee, curve nor arc |
-| Stylized tube limb ("rubber hose") | **One continuous mesh** skinned to a deform chain of two B-bones with enough segments; IK + pole; stretch shared equally beyond reach; a curvature control in the middle of each segment (offset perpendicular to it drives the B-bone curve handles); ease driven for the hose effect | Stacked rigid parts bend only at pivots and open seams; the continuous tube bends, arcs and stretches without one. If the model comes in parts, **rebuild the model**: a rig does not create a deformation the topology lacks |
+| Stylized tube limb ("rubber hose") | **One continuous mesh** skinned to a deform chain of two B-bones with enough segments (starting point: 16); FK/IK switch + pole; stretch shared equally beyond reach, as an option set to zero by default; a curvature control in the middle of each segment (offset perpendicular to it drives the B-bone curve handles); ease driven for the hose effect | Stacked rigid parts bend only at pivots and open seams; the continuous tube bends, arcs and stretches without one. If the model comes in parts, **rebuild the model**: a rig does not create a deformation the topology lacks |
 
 Prefixes: `CTRL_` (animator), `MCH_` (hidden mechanism), `*_out` (bridge to the deform rest geometry).
 Sort into bone collections `Controls`, `FK_arms`, `IK_arms`, `Body_FK`, `Mechanism` (hidden), `Deform` (hidden).
@@ -55,11 +55,21 @@ Sort into bone collections `Controls`, `FK_arms`, `IK_arms`, `Body_FK`, `Mechani
 - **Poles**: knee pole in front of the knee, child of the foot; elbow pole behind the elbow, child of the chest. A
   fixed pole above or outside produces "T-pose" limbs.
 
+## 3b. Quadruped (digitigrade such as cat or dog; adapt for hoofed or flat-footed animals)
+- Hind leg: femur and tibia in IK down to the ankle, then the metatarsus aimed at the toe support. Front leg: humerus and radius in IK down to the wrist, then the metacarpus. One control under the toes, a second one that pivots around them to lift the heel or bend the wrist. On a flat-footed animal (bear) the hind heel rests on the ground: use a heel/ball roll.
+- **Shoulder blade free to slide** on the rib cage (translation and rotation): without it the stretched front leg does not reach its target and the elbow stays straight.
+- Back in several segments (starting point: four), with a lengthening property at constant volume when the species or the style compresses and extends visibly. Take the range from the reference poses.
+- Pole in the exact plane of the limb at rest (middle of the limb + its perpendicular), attached to the pelvis or the rib cage; the rest deviation must be zero.
+- Feet attached to the ground by default, with an option to travel with the body in the air.
+- Tests: rest unchanged, every control acts, supports fixed when the body moves, stride without a knee or elbow pop, skin volume and stretch in the extreme key poses.
+
 ## 4. Blender pitfalls met in scripts
+- Writing `pose_bone.matrix` on a bone that carries a parenting constraint (`ARMATURE`, `CHILD_OF`) ignores that constraint: the parent's motion is added a second time. Remove the parent's motion from the wanted matrix first.
+- Skin goes astray while the bones are right: compare the rotation of each deform bone with its rest, then read the groups of the most stretched edges. Do not change the deformation method before this diagnosis.
 - `animation_data_clear()` also removes the drivers (foot roll, IK/FK switch): disable an animation with `animation_data.action = None`.
 - After writing from Python a property that drives a driver: `obj.update_tag()` then `view_layer.update()` before measuring.
 - `rotation_difference().angle` can exceed 180°: compare with `min(a, 2π − a)`.
-- A `use_module` text block (tools, panel) only runs on file open with "Auto Run Python Scripts"; otherwise Text Editor ▸ Run Script. Tell the user.
+- A `use_module` text block (tools, panel) only runs on file open with "Auto Run Python Scripts"; otherwise Text Editor ▸ Run Script. State it in the rig notice.
 - A `hide_viewport` object is not evaluated: unhide it before reading its pose in a script.
 - A path containing `[` `]` silently breaks `glob`: use `os.listdir` or `glob.escape`.
 

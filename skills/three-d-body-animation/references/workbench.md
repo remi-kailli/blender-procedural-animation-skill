@@ -25,7 +25,7 @@
 - Do not solve a clearance with an L-shaped path (up, across, down at right angles): it reads as mechanical. Look for a continuous arc that clears the volume, then verify that clearance with a geometric probe.
 - A transferred load must be visible at camera scale (pelvis, torso, shoulder absorbing it); a few measured centimeters can remain invisible on screen.
 - An angle stated in a handoff (torso lean, swing amplitude) is not proof that it reads: the model's mass, head compensation and camera axis can erase it. Check it on a rendered profile view.
-- For an arm swing on a very wide character, define the arcs in the shoulder's sagittal plane and probe hand/head and forearm/torso distances over the whole cycle: valid IK targets can slam the hand into the face or push it through the torso.
+- When the torso is wide compared with the shoulders, or the arms are long, define the arcs in the shoulder's sagittal plane and probe hand/head and forearm/torso distances over the whole cycle: valid IK targets can slam the hand into the face or push it through the torso.
 - On a leaning torso, express the arm swing in the frame of the evaluated torso, not the world: in world space, the front hand shoots far forward and reads as "arm reaching out to grab" instead of pumping. The room left for the front hand also depends on head height: if the head is low and forward, fix the body pose rather than forcing the arms.
 - For a toe pivot, place the toe first (fixed relative to the ground), then derive the ankle from the angle; independent ankle keys make the toe slide or sink.
 - Use breakdowns to enforce the path, not just an averaged interpolation.
@@ -85,7 +85,7 @@
 |---|---|---|---|
 | Floaty body | missing load or uniform spacing | compare supports and pelvis at real speed | body |
 | Sliding foot | incorrect trajectory or support space | inspect world space, then constraints | body, or rig if interface defect |
-| Flipping elbow | pole/solver or degenerate trajectory | review pose and pole space | rig with evidence, body for authorized path |
+| Flipping elbow, or a limb that rises oddly | pole/solver or degenerate trajectory: a hand interpolated in a straight line passes near the shoulder and the elbow changes side within a few frames | list the elbow position frame by frame over the whole gesture, not only at the keys; review pose and pole space | rig with evidence; body: poses as segment directions (FK) rather than a hand target |
 | Unreadable gesture | beat, silhouette or camera | compare blocking and camera projection | body, pilot for camera |
 | Soft impact | timing/tangents without accent | inspect neighboring frames and responsible curves | body |
 | Wrong hand | fingers/contact or missing wrist contract | re-read contract and specialist evidence | hands after agreement, otherwise BLOCKED |
@@ -113,6 +113,29 @@ The other values are reported without a verdict: the tolerance of a hold or an e
 - Redo: remove all animation of the limb (IK target, pole, curvature, stretch inherited from the torso), write the intent of each gesture in a table (frames, limb, what it says, contact), pose, then deliver a side-by-side before/after. Keep the approved body, head and supports.
 - Whatever derives from the hand (rope, tool, held object) is recomputed afterwards: publish its new path and warn its owner.
 - **Match at every cut in continuous action:** compare the last frame of a shot with the first of the next, for hands, head and pelvis in body space, then side by side in both cameras. A hand that changes place at the cut shows even if each shot is right. Start the next shot on the outgoing pose, then reach the wanted pose in a few frames without touching later contacts and accents. An intended ellipsis is written in the breakdown.
+- **Pose found by search:** when a grip is right in 3D but hidden behind the head or the torso, change the azimuth of the arm and the heading of the chest, not the hand alone.
+- **Elbow or knee hint:** make it perpendicular to the shoulder-hand (hip-foot) axis before deriving the rotation. Otherwise the bend reverses on strongly cocked poses and the hand misses its target, with no visible error. Compare evaluated hand and wanted hand at each key pose.
+- **Rig scaled at object level:** a distance driver may measure in the world, not in the armature. A stretch calibrated at scale 1 then lengthens the limbs. Compare evaluated and wanted hand, then correct the threshold on the imported copy.
+- **Cuff or wrist part:** read its constraints before turning it; if it already follows the forearm, giving it the rotation of the arm counts it twice.
+- **Folded arms, guard, gathered pose:** two forearms can cross while each arm respects its limits. Measure over the whole range the distance between the two forearm segments, minus their radii, and the overlap of the hands in the camera.
+- **Hands that cross on screen:** whole frames and 3D alone are not enough. Sweep at a quarter of a frame the 3D gap AND the projected gap, then search the pose of the passive hand that gives the largest minimum gap.
+- **Slow scene build** (simulation, cache): write a preview that opens the built scene, poses the rig directly from the motion function and hides the simulated objects. Keep the full build for the final proof.
+
+## Exaggerated hit (stylised brief only)
+For a strike, a kick, a tackle or a heavy object that lands. All values are starting points, tuned on the preview.
+1. **Before contact:** dilate time on the last 1 or 2 frames, with a short shutter so that blur does not erase the strongest picture. Shape the dilation with several points: after a short dip, the speed seen in FILM frames must grow until contact, otherwise the tip brakes just before touching. Measure after dilation; the curve of the gesture alone can look right.
+2. **Contact and squash:** a couple of frames, blur allowed.
+3. **Hit stop:** physical time almost stopped for a few frames, slight shake of body or camera, sharp picture. Lengthen it with the importance of the hit, and stop before it reads as a freeze.
+- Write the dilation as a function film time → gesture time applied at the end, not by shifting keys. A limb stretch, if the brief wants one, lives only on these frames.
+- **Soft object that is struck** (bag, cushion, curtain): simulate the small hits and what follows a break, but draw its shape during the hit stop, around the striking part and with its length kept: a simulation pushed by an imposed collider can spin away or slide. Place the deformation from the evaluated position of the striking part; on resuming, impose the mean speed again for 2 or 3 frames.
+
+## Joint hitches and moving supports
+- **Find a hitch:** rotation of each joint in its parent's frame, every half frame, quaternion sign ignored. List the bend angle and its step around the peaks. An isolated step much larger than its neighbours, or a joint that opens then closes at once, points to the frames to look at.
+- **Confirm before accusing:** compute the angle by a second means (segment directions), then watch in slow motion. An intended release or shock also gives a peak; smoothing it by default erases the accent.
+- **Compare two versions** over the same range, sampling step and bones. A jerk computed between keys depends on the sampling.
+- **Stretchable bones** (trunk, neck): remove scale and shear before reading the rotation, or measure the segment directions; otherwise the stretch passes for a rotation.
+- **Knee that snaps while the foot is right:** near extension, a small change of hip-ankle distance makes a large change of angle. Adjust the pelvis height slightly, supporting feet fixed, instead of smoothing the knee alone.
+- **Support on something that moves:** follow the same point of the evaluated skin in the support's frame, half frames included. Following the lowest point at each frame mixes several points and hides or invents a slide. `scripts/locomotion_probes.py` measures in the world and at whole frames: keep it for a still ground, and use `three-d-hands-contacts/references/contact-audit.md` for a moving support.
 
 ## Neutral exercise: transfer, reach, return
 **Initial status: protocol not executed.**

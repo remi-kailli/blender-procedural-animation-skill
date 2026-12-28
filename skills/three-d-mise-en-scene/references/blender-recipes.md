@@ -36,9 +36,11 @@ for row in map_rows:
 - Render only the needed frames (black frames are never rendered; resume after an interruption).
 - Candidate takes during design: render each take on the **window of its events** only, at low resolution.
 - Motion blur: when the camera cuts between two frames, disable blur on the first frame of the new shot (otherwise an inter-shot smear appears).
+- Impacts filmed by a shaking or very fast camera: set the shutter per frame range and shorten it around the contact (`shutter_frames` in `film.json`, read by `procedural-blender-animation/scripts/film_timeline.py`). Camera blur adds to the blur of the gesture and erases what the shot must show (hands, tool, face, point of contact). Judge on the impact frame at final resolution, then in motion, since a shutter that is too short strobes.
 - Name the render cache by `(take, τ)` (e.g. `wide_013.7300.png`), not by frame number: previews and revisions then share frames; align rate-1 shot starts on the source frame grid to maximize sharing.
 - Write the EDL `screen` edges with at least 9 decimals (or exact fractions): rounded to 1e-6, some cuts can land one frame later than intended.
 - When an object pops in or out of the source (binary visibility), place a cut or an ellipsis before it rather than showing it.
+- A subject that exists in the story but not in the scene (camera viewpoint, crowd, vehicle off screen): keep its zone out of every other take.
 
 ## 4. Masks to measure readability
 - `Object Index` pass (a pass index per entity) or Cryptomatte; render masks at low resolution with 1 sample.
@@ -60,7 +62,7 @@ for row in map_rows:
 ## 7. Animatic and render levels
 - Measure seconds per frame on 3 representative frames per take before announcing an estimate.
 - Preview level: measure 2 frames of each level (Workbench playblast, EEVEE, a low-sample Cycles draft at half resolution with denoising and no blur) and **look** at them; keep the cheapest that shows what is judged (face, logo, card, the detail to read).
-- The Workbench playblast is not always the cheapest or readable: with node materials it renders everything grey and a texture-driven emissive screen or face disappears; if the cost per frame comes from scene evaluation, it is not faster. Measure.
+- The Workbench playblast is not always the cheapest or readable: with node materials it renders everything grey and texture-driven emission disappears; if the cost per frame comes from scene evaluation, it is not faster. Measure.
 - An animated preview at about 1/3 to 1/2 of the resolution, with few samples, is enough to judge the staging at real speed.
 - Final shot in a fixed frame budget: count the "at least 1 s" of reading from the end of the settle, not from the contact; reserve those frames before placing slow motions and inserts.
 - Avoid concurrent renders on the same device; a render from another job makes seconds per frame slower and irregular, so include it in the estimate.
@@ -90,3 +92,13 @@ for row in map_rows:
 - A copied object inherits its render visibility and its parent's transform: unhide it and place it from its real bounding box.
 - Read the contract of an asset before animating it (pivot, single element or pile, properties). A pile instanced as a single element puts the camera inside it; a tool whose pivot sits at the tip does not move like a centred proxy. Find resting heights by casting rays on the evaluated geometry after a first pass of keys.
 - Shots over a flat background where 2D passes UNDER the subject: render them in RGBA with a transparent film and a shadow catcher. If the preview engine has no shadow catcher, switch only those ranges to a low-sample path-traced draft. Check the plate over the real background layer and over a checkerboard.
+
+## 11. Port a choreography from another engine
+When a film already exists in a real-time engine and the client wants a more accomplished version, keep the approved edit and rebuild the image.
+1. **Export per frame** the camera (position, orientation, field of view), transforms, states and events, over the whole film. Freeze this export read-only: it is what preserves rhythm and synchronisation.
+2. **Prove the conversion** (axes, units, horizontal or vertical field of view, number of the first frame) by overlaying a few frames of both engines before improving anything.
+3. **Write what the new engine must bring**: a real rig, relief and materials up close, indirect light, simulated volumes, contacts, depth. Old approximations transposed as they are give a slower render for little gain; replace them component by component, starting with what fills the most screen.
+4. **Measure the stand-in and the real model**: limb lengths, height, pivots, hand width. Correct the scale, then aim at the contact points rather than copying the angles, because different proportions miss the target.
+5. **Probe every frame**: feet under the ground, hands inside the body, a rotation close to 180 degrees between two frames away from a cut. A simple stand-in hides these jumps; a real rig shows them.
+6. **Judge poses and readability again** in the camera: detailed materials, smoke and blur can hide an action that read well in the simple version.
+7. Measure the cost on the heaviest frames (volumes, close-ups) as well as on simple shots, approve a clip of the strongest moment, and only then launch the film.

@@ -1,0 +1,11 @@
+{
+ "project": "object",
+ "approver": "client",
+ "lang": "en",
+ "stages": [
+  {"id": "sheet", "title": "Reference: views, size next to a character, states", "needs": [], "approval": true},
+  {"id": "form", "title": "Form at the right size, compared with the reference", "needs": ["sheet"]},
+  {"id": "use", "title": "Real use: held, opened, worn, set down", "needs": ["form"]},
+  {"id": "delivery", "title": "Final object in the light of the film", "needs": ["use"], "approval": true}
+ ]
+}

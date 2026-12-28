@@ -1,7 +1,7 @@
 ---
 name: three-d-rigging
 description: "Use when building or validating animation rigs."
-version: 0.4.0
+version: 0.5.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -71,7 +71,12 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 **Gate:** no discontinuity out of tolerance; impossible limits recorded, not hidden.
 
 ### 5. Qualify deformations
+- Character sculpted with a closed mouth that must speak or shout: load `references/mouth-on-closed-sculpt.md` (separate the lips, jaw weights, cavity).
+- Hanging element (strap, ear, braid, cable) welded to a one-piece sculpt: load `references/secondary-motion-one-piece-sculpt.md`.
+- Stylized living being built from scratch with strongly bent limbs: load `references/drawn-volume-correctives.md` (volumes drawn per pose, one skin, computed correctives).
+- Stylized body built by formulas (`three-d-character-modeling`): load `three-d-character-modeling/references/body-to-rig.md` (frozen neutral skin, weights by formula, computed shoulder correctives, arm root that does not stretch).
 - Inspect topology, useful density, influences, weights and volume loss at the joints.
+- Measure stretch, thickness and twist per zone over the whole action, not only total volume at the extreme poses (`references/workbench.md`, "Measure the skin over the whole action").
 - Test bending, twisting, compression and the combinations required by the brief.
 - Fix weights before adding a corrective; justify each shape key or mechanism.
 - Check triggering, combination and return to neutral of correctives.
@@ -108,6 +113,7 @@ The deliverable is a tested interface, not a collection of controllers nor an an
 - Automatic secondary motion (spring on curvature, elbow or tip): deliver it off, separately per part. Applied by a global function, it ripples limbs the animator believes are held.
 - **Switching mode changes the active controls:** in FK, a hand or wrist control made for IK may drive nothing, without an error. Before animating in a mode, move each control, measure the displacement of the evaluated geometry and publish the list of active controls per mode.
 - A 2-bone IK pops near full extension (~97 % and above): measure that pop separately, document it as a limit and keep the animation below it, rather than mistaking it for a pole defect.
+- Very stretched cartoon limb that trembles during a hold: the iterative solver places the middle joint again on every frame. Test up to the real stretch of the poses, then compute that joint directly instead of smoothing the curves (`three-d-character-modeling/references/body-to-rig.md`).
 - Control rig on an imported skinned skeleton: non-deforming `CTRL_`/`MCH_` bones, deformation driven by constraints, weights and rest untouched; check the evaluated rest, then replay an approved animation through the controls and compare bones frame by frame.
 - Rigid-parts model parented to empties: unparent each empty (world matrix kept) and give it a `CHILD_OF` to its bone with `inverse_matrix = (arm.matrix_world @ bone.matrix_local)⁻¹`; the rest is unchanged and everything attached to the empties keeps working. Segment without a joint: `STRETCH_TO`, volume `VOLUME_XZX`.
 - Disable an animation with `animation_data.action = None`, never `animation_data_clear()`, which also removes the drivers (foot roll, IK/FK switch).

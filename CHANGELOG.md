@@ -2,6 +2,34 @@
 
 All notable changes to the skill suite. Dates are commit or merge dates. Published versions are listed under GitHub Releases.
 
+## 2026-12-29 — v2.2.0: faces, whole characters, motion principles, measured creatures
+
+**Three new skills**
+- `three-d-face-modeling` (v0.4.0): a stylized face as one smooth skin fitted to the sheets, with eyelids, lips and cheeks that move as skin. Nine gated steps, a stopping rule, a close-up that reveals hidden edges, and advice for making expressions act. Scripts: `face_kit.py`, `face_pass.py`, `face_render.py`, `face_sheets.py`, `sheet_profile.py`.
+- `three-d-character-modeling` (v0.5.0): order of work from casting to an approved group, one head approved first, split between agents, passage from form to rig. Script `body_kit.py` and a starting body.
+- `three-d-motion-principles` (v0.1.0): 35 sheets, one per motion problem (weight, lifting, impacts, stopping, passages, stiffness, soft parts, face...). State one doubt, open one sheet, test that rule in a 3 s before/after. Script `shake_order.py`.
+
+**Modeling and rigging**
+- `three-d-modeling` (v0.6.0): new `measured-cage.md` for creatures, hands and heads (views checked against each other, simple cage laid on a described shape, expressions tested before color and rig), with `sheet_measure.py` and `cage_kit.py`. New `stage_gate.py` with three plans: stages that refuse to start, approvals tied to the exact files shown, skipped stages always visible. New `furred-animals.md`. Reference sheets: casting in one image, straight views and part map.
+- `three-d-rigging` (v0.5.0): correctives computed from volumes drawn per pose, opening a mouth sculpted closed, secondary motion on a one-piece sculpt, quadruped rig, stretch and thickness measured over the whole action.
+
+**Animation**
+- `three-d-body-animation` (v0.4.0): golden poses measured by skeleton against their reference (`pose_skeleton_check.py`, `joint_limits_audit.py`). New references on line of action, breakdowns, timing and spacing, weight and gravity, pose matching, pose repair and strong creature actions. New scripts `motion_path.py`, `ballistic_body.py`, `roll_sheet.py`.
+- `three-d-hands-contacts` (v0.5.0): `clearance_check.py` finds objects that pass through each other, frame by frame; fists solved by optimization; walking on the hands or front limbs.
+
+**Image, directing, finishing**
+- `three-d-lookdev` (v0.4.0): hand-drawn looks (wash, pastel, ink, hatching), one-piece sculpts without textures, fur, glowing materials, particles seen by a moving camera, matching a set to a reference.
+- `three-d-mise-en-scene` (v0.4.0): films built on supplied music, choreography ported from another engine, readable impacts under a shaken camera.
+- `three-d-finishing` (v0.5.0): correcting a finished render from cut to cut, first frame of social versions, two-pass encoding for a size limit.
+- `three-d-quality-review` and `three-d-staging` (v0.5.0): golden poses judged on the visual reference only; effects used to guide the eye; vertical formats.
+
+**Pilot (`procedural-blender-animation`, v2.2.0)**
+- Sequence and design boards approved before the first 3D shape. Each role gets a ceiling of passes, not a quota.
+- `gpu_lock.py` serves requests in order of arrival and reports time waited and held per role. New `frame_cache.py` redoes only the frames that changed. `render_frames.py` denoises on the GPU.
+- Starting base for explosions and large flames, ink-style impact frames.
+- One agent per sequence, auditing the time of a production, unattended production.
+- Project-agnostic pass: personal preferences removed, passages tied to one film rewritten by property.
+
 ## 2026-12-24 — v2.1.0: limbs that keep their shape, held ropes, checks during the render
 
 Lessons from a 30 s character film, plus a principle suggested by a professional animator (a body unfolds: parts start and stop at different moments).

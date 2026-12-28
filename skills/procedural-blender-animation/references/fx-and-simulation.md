@@ -13,7 +13,7 @@ This file is the **decision and proof** guide: whether to simulate, what makes a
 | Shapes born from a flow, fold, growth, tear or crush | simulate from the first version, even if still on screen | seen from afar: scan, sculpt or procedural relief |
 | Machines, vehicles, objects on known paths | deterministic integration (`references/mechanical-motion.md`) | — |
 Hand-made waves, sine noise or uniform scaling on something that should react to a force read as rigid and fake. A stylised effect is valid when the brief asks for it and the still and micro clip are approved in that style.
-- When a passive element is in the brief, propose simulation yourself (the client may not know the engine has it) rather than waiting to be asked.
+- When a passive element is in the brief, consider simulation from the start and say what it would bring.
 - Sort the whole film before production, shot by shot (clear gain, if the budget allows, keyframes are enough), and test one or two shots side by side in their own camera: `references/physics-simulation.md` section 1. Solver by need: section 2 of the same file.
 
 ## 2. What makes each class credible
@@ -30,7 +30,7 @@ Hand-made waves, sine noise or uniform scaling on something that should react to
 
 ## 3. Story scale versus render scale
 - Build and simulate at the story's real-world size. Gravity-driven motion scales with time: an object k times smaller falls and splashes in about 1/√k of the time, so a large event simulated small looks like a miniature.
-- When the shot is slowed down, author everything in story time and remap time at bake (see `references/techniques.md`, time remapping). The Blender fluid domain also exposes a Time Scale setting (manual: "Low values result in a slow motion simulation"); check it against the shot's remap, never both silently.
+- When the shot is slowed down, author everything in story time and remap time at bake (see `references/fx-showcase.md`, "Bullet time"). The Blender fluid domain also exposes a Time Scale setting (manual: "Low values result in a slow motion simulation"); check it against the shot's remap, never both silently.
 - Check the effect's projected size in the delivery camera before tuning it: an effect hidden behind the subject or outside the frame is wasted budget.
 
 ## 4. Caches: deterministic, versioned, resumable

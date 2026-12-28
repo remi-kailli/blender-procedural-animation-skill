@@ -30,6 +30,9 @@ Gauge the useful negative space by looking at the gaps separating the meaningful
 Test whether an overlap creates a merge, a tangent or a false depth relationship.
 Draw the target pose and its function; execution and in-betweening belong to the animation owner.
 Annotate each panel: eye entry, dominant event, eye exit, provisional duration.
+Read all the panels in a row against the script: posture stays consistent, props are tracked from start to end, and nothing in the set solves the problem too easily.
+Vertical format for social platforms: list the areas covered by the interface of each target platform, keep faces and key actions out of them, and check the subject's box in every shot by calculation.
+Keep shots, durations and lines in one source that generates sheets, storyboard file and animatic; otherwise a late change puts them out of step.
 Output: a storyboard precise enough to produce a mockup, without decoration that hides problems.
 
 ## 4. Camera and perspective mockup

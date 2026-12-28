@@ -94,12 +94,15 @@ Judge each material on a full-resolution crop against the photo, one factor at a
 - **Granular or fibrous aggregate** (soil, pressed board, felt): relief at two scales, flattened, with narrow crevices and amplitude that varies by zone; dome-shaped lumps read as glued beads. Give fibres a noisy local orientation, since warped ridged noise looks like fingerprints. Coat only in wet patches.
 - **Dark material that turns grey or plastic**: lower the base specular first and limit the coat to the truly wet or oily zones; a broad specular veil washes out dark hues under a large light. Compare with and without specular before touching the colour.
 - **Thin translucent membrane** (petal, wing, paper): a noisy periodic wave at the edge, veins or folds that fade toward it, some translucency. Above a dark element it tints it by bounce: reduce translucency and colour for rays other than camera rays. Lay part of the pieces so that the camera sees faces and not only edges.
-- **Striped or layered band** (wood, rock, laminate): variation along one dimension across the width, altered zones, marked relief, moderate waviness; too much waviness reads as a ribbon.
-- **Porous material** (foam, sponge, pumice): cells at two scales warped by noise, light walls and shaded bottoms, peaks stronger than hollows. A pale low-contrast photo reads as sand or cork.
-- **Gel or liquid resting in a hollow** (resin in a mould, water in a basin): generate its surface with exactly the same sampling as its host, as host + offset; two different grids give white fringes. Hide the shell by lowering the bottom, never by raising the surface.
-- **Section with a radial structure** (trunk, cable, bone): carry the tint in a normalized-radius attribute and use a continuous polar embedding (r, cos, sin), which has no seam. Small inclusions in colour only; in relief they read as drops.
+- **Internal structure** (veins, strata, rings, pores): drive the pattern by the coordinate that formed it, depth for strata, normalized radius for rings, distance to a cell wall for pores, and warp it with noise at two scales. For a polar pattern use a continuous embedding (r, cos, sin), which has no seam.
+- **Two surfaces in contact** (water in a basin, varnish on wood, snow on a roof): generate the upper one with exactly the same sampling as its host, as host + offset; two different grids give white fringes.
+- **Small inclusions** (specks, flakes, grains): keep them in colour only; in relief they read as drops.
+- **Relief seen from a photo**: a pale, low-contrast photo hides depth. Compare light and shaded sides under a raking light before setting the amplitude.
 - **Cut through a layered material** (trunk, laminate, cable): treat outer walls and cut faces separately through mesh attributes. Walls keep their own surface, with a transition where the core shows through; cut faces get the internal structure. The visible difference between the two, more than subsurface, shows that the object was cut.
 - **Printed, burnt or worn marks**: one mesh attribute drives both relief and material, along a noisy axis, with interruptions.
+- **Glowing material** (molten metal, lava, filament, lit tube): separate the emission the camera sees from the energy that lights the surroundings, by testing the ray type in the shader. Visible emission that is too strong saturates all three channels and turns pale white; too weak, the material reads as matt and dead. Keep it moderate, with a colour ramp more saturated than the target and edges darker than the core, and raise only the energy sent to the set. Judge the hue in the real camera and view transform.
+- **Fur, overall tint**: a hair shader renders lighter than the colour supplied, because light bounces between strands. Start darker than the reference and tune the coat under the light of the shot, on a sheet beside the reference. Hair and pattern recipes: `three-d-modeling/references/furred-animals.md`.
+- **Fur that looks felted or too uniform**: arrange it in clumps at two sizes (broad ones, then strands inside), each with its own length, tilt and tint; add a fine matt undercoat below and shiny guard hairs above, with roughness varied per strand. The shorter the coat or the sharper its pattern, the lower the dose.
 - **Light, translucent material rendered with a transparent film** (ice, gel, mother-of-pearl): transmission and a strong coat see the empty background and come out as grey metal. First render the object against its real background, which keeps true refraction. If the layer must stay separate, replace transmission with a short translucency, reduce coat and specular, and judge the plate over its real background, not over black or a checkerboard. Deliver the fix as an idempotent script limited to that material.
 - **Tells to look for in close-up**: wax (roughness too uniform), varnish (coat too strong), glaze (a matte surface under one broad continuous reflection: compare extent and sharpness of highlights, not only colour), modelling clay (no layered translucency), one uniform saturated hue (no variation from core to edge).
 
@@ -109,6 +112,9 @@ Judge each material on a full-resolution crop against the photo, one factor at a
 
 ### Replacing a build function
 Run the new function with the old parameters first and check that the render is identical, then change one factor at a time. A fuller geometry under a pose computed by rays can create interpenetrations: run the overlap check again and adjust the clearance of the pose.
+
+### Porting a real-time shader to a ray-traced engine
+Do not paste the code: extract its principle. The structure of a coat becomes attributes of real strands, a surface pattern (an iris, a weave) becomes an image computed by code and then mapped, a fog becomes the density of a volume. Leave shadows, lighting and tone mapping to the engine. Check the licence and its notices, and credit the author. Give each effect a switch, compare before and after on the same frame, then measure the difference between neighbouring frames to catch flicker.
 
 ### Light recipes
 - Value hierarchy: lower fill, bounce, wall lights and world intensity before adding key. Place rims per shot from the camera→subject axis (behind the subject, on either side) rather than one fixed rim for the whole film. On an animated light, keep the cues and apply the gain to its keys and handles; setting only the energy value is undone at the next frame change. Remove animation only in an authorized static bench.
@@ -120,6 +126,10 @@ Run the new function with the old parameters first and check that the render is 
 - **One material too pale under the key in wide shots.** Exclude it from the key through a receiver collection that lists only the excluded objects, and give it a weaker, smaller copy of the key linked to it alone. In Python the link state is set on the items of the receiver collection; check it after reopening.
 - **Rims on a dark background.** Link them to the subject and narrow the spread of area lights, or they light the wall and the floor. Lower top and fill before touching the key.
 - **Emissive screen or display.** A pane that refracts in front of it scrambles its content: put a clear coat on the display material instead.
+- **Dark subject.** Keep emission as a weak support only. If the subject has moved since the light was placed, check that an effect lamp does not now sit inside it.
+- **Prop light that flattens the background.** A lamp that warms a nearby prop also lifts the wall behind it: link it to the prop, and raise the tones of the location with a separate light linked to the set alone.
+- **Dust in a light beam.** Seed only the points whose line toward the source passes through the opening. Seeded in the whole room, they are lit by the fill lights too and make white dots on dark backgrounds.
+- **Short lighting loop.** Save the scene once with the dressed subject, then use a script that deletes and rebuilds only the set and the lights before rendering. Confirm at the end with the production script from scratch, since imported materials can stay duplicated in the reused scene.
 
 ## 10. Detailed set: prove the level on one frame
 1. Pick a representative framing from the references and its depth planes: foreground, midground, background. Decide which details must read at delivery resolution; concentrate richness in that frame instead of building a large simplified world.
@@ -128,6 +138,9 @@ Run the new function with the old parameters first and check that the render is 
 4. Match sky, key light and practical sources to the chosen mood, and check on the image that each practical lights something. Document art-direction cheats (for example a sun disc offset from the key light's direction) instead of presenting them as physically exact.
 5. Render a draft, examine full frame and crops, fix composition and materials before raising samples. A clay render confirms real relief; object or triangle counts never prove image quality.
 6. Deliver the still and its reproducible scene, then wait for approval when the still is a milestone. Freeze it before the next stage (`procedural-blender-animation/references/visual-quality-contract.md` §7).
+
+### Matching a set to a reference with a moving camera
+Fix the depths before touching the lights. When the reference camera slides sideways without turning, measure how far a background landmark (a window, a doorway, a distant tree) shifts between two of its frames. Camera travel / shift, with the shift as a fraction of the frame width, gives the width seen at that distance; with the field of view, it gives the depth. The travel must be known or estimated from an object of known size: say which. Place each prop by the same projection. A wrong depth keeps light patches and the floor line from landing in the right place, whatever the lighting.
 
 ## 11. Integrated effects: readability and budget before the full sequence
 1. Start from the real scene and its current clock, with versioned assets, paths, cameras and caches. Check first that the data are evaluated at the chosen frames; a positive count does not prove they are visible.
@@ -145,6 +158,22 @@ Run the new function with the old parameters first and check that the render is 
 - **Flash that reveals artefacts.** Isolate its contribution to drops, set and particles. Light linking can keep its effect on the source without burning the nearest drops; check defocus discs, surfaces and faces before raising samples.
 - **Costly but invisible mist.** Compare the shot with the volume hidden, then at zero density; measure time and image difference. If the gain is proven, set a level of detail per shot, not where the volume carries the action.
 - **Hidden fire or capped plume.** Compare projection, obstacles, height of the active volume and persistence until the cut. If more density only gives a dark mass behind an obstacle, stop shader variants and send a staging/simulation diagnosis; an extra light does not create a visible flame. See `procedural-blender-animation/references/physics-simulation.md`.
+
+### Brief cloud at an impact (dust, sand, snow) as a volume
+- Use a few low volumes at the contact point, with maximum density one or two frames after the hit (starting point), then progressive spreading and fading.
+- In a dark set, raising density alone makes the cloud opaque before it becomes readable: give it a light linked to it alone, then lower the density again.
+- Check the volume alone with a constant density first, to tell badly tuned noise from missing light.
+- Judge in motion: supports and face, or the point of contact, stay visible.
+
+### Particles and additive effects seen by a moving camera
+- Drive every effect from the integrated physical time, not from the frame number: they then freeze by themselves during a slow motion.
+- **Needle-shaped sparks that turn into flat confetti.** When the camera turns or shakes, it sweeps the needles sideways and motion blur makes parallelograms of them. Compute the apparent displacement of each one (its next position seen by the next camera, brought back into the current camera), align the streak with it, and shrink the needle almost to a point as soon as that displacement is large: the blur then draws the line. Orientation alone leaves leaf shapes, because the camera changes direction during the exposure.
+- Bring to zero the size of bright particles very close to the lens: even tiny ones cover a large area there.
+- **Additive disc of a shock wave.** Fade it to zero as the camera nears the plane of the disc inside its radius, with a soft ramp on the distance to the plane. Seen from inside or edge-on, it covers the frame with a coloured veil that washes out the subject.
+- **Particles being born.** Place them at their birth point with zero size before they appear; storing them off frame draws a streak through motion blur.
+- A burst from the ground starts from a disc and over several frames; from one point on one frame it draws a hedgehog.
+- The first dose is usually too strong: judge wave, flash and mist with the subject readable behind.
+- Before the long render, preview at low resolution every frame of the shots where the camera crosses the effects, and at least the first frames after each cut. Spaced key frames miss a veil or deformed particles that last only a few frames.
 
 ### White flames, glowing smoke and close-ups of an emissive volume
 1. On one frame, isolate the volume's emission from the fill lights. If hiding the volume removes the glow and changing a light does nothing, fix the emissive shader first.

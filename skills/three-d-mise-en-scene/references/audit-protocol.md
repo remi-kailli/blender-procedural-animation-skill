@@ -11,7 +11,7 @@ The auditor modifies nothing. It produces a baseline the directing role can chal
 
 ## 2. Reproducible measures
 ```bash
-python3 scripts/measure_video.py <film.mp4> --out audit/metrics [--sheet-fps 2] [--dense 13.2-14.8]
+python3 scripts/measure_video.py <film.mp4> --out audit/metrics [--sheet-fps 2] [--dense 2.0-3.0]
 ```
 Produces `metrics.json` (shots, cuts, stats), `frames.csv`, `summary.md`, time-stamped `sheet_*.png` and `strip.png` (luminance / motion / audio curves). Record:
 - cuts and durations (median, dispersion, density per 5 s), black segments;

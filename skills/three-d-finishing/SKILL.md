@@ -1,7 +1,7 @@
 ---
 name: three-d-finishing
 description: "Use when finishing 3D films. Edit, mix, deliver."
-version: 0.4.0
+version: 0.5.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -58,6 +58,7 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Check rendered sequences for missing, empty, stale out-of-range or byte-identical runs of frames (`approval_manifest.py sequence`).
 - After an interruption, build the expected inventory per frame and output type, decode the existing files and establish their provenance (scene, scripts, settings) before reusing them; complete only missing or invalidated files, following the resume recipe in `references/workbench.md`. A folder name or a skip-existing option does not certify version consistency.
 - For a long or batched render, load `references/workbench.md`, "Guards for a long render": a batch counts only with a zero exit code, decodable compliant files and a log with no unexplained error; progress is reported in validated frames of the current release, not in files present; memory and disk margin are checked before the heavy shots.
+- Defect found after the full render: fix it on a few test frames, then re-render only the shots touched, from cut to cut, into a new versioned folder (`references/workbench.md`, "Correct a finished render").
 **Output:** versioned inventory and accepted inputs, or a blocker sent to the owner.
 
 ### 3. Edit with continuity
@@ -78,8 +79,7 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Compare exposure, saturation, sharpness, grain and temporal stability across shots.
 - Text held across a cut keeps font, size, anchor and band over its whole range unless a transition is intended; inspect the frames just before and after the cut in the encoded file. A 2D addition laid over an existing 3D title can make the type jump or print it twice.
 - **Fix in the edit what needs no new render**, with settings per frame range in a file, applied to a copy of the frames: a key element lost on a background of the same colour, or a light jump at a cut (`references/workbench.md`, "Local fixes in the edit"). Beyond these announced local settings, do not modify approved materials, lights or look: send a request to the look owner.
-- Photographic finishing layer (photoreal brief only; a graphic or stylised look defines its own finish), applied per frame in this order: lens (slight softness, lateral chromatic aberration growing toward the corners, wide faint bloom of highlights, warm halation around strong highlights, natural vignetting), then grain (stronger in shadows and in blue, slightly larger than a pixel, new seed every frame). Lens effects work in linear light, grain after the view transform. Keep it subtle, check on a full-size crop that midtones are not darkened, and switch off any grade or grain already built into the title script so nothing is applied twice. It removes the too-clean CG feel but does not fix a material that reads as plastic; fix surfaces first.
-- Grade options, compared on the same frame: print-film emulation (soft highlight shoulder, slightly cool shadows, compressed saturation) reads as the most photographic; local contrast adds surface relief but hardens edges when pushed; matching a reference photo works by transferring colour statistics (mean and spread per channel in a perceptual space, subject pixels only) at about half strength, since full strength shifts hues. Compute the statistics once on a fixed frame and apply the same transform to every frame, or the colour pumps.
+- Photographic finishing layer (photoreal brief only; a graphic or stylised look defines its own finish): lens effects in linear light, then the view transform, then grain. Keep it subtle and apply nothing twice. It does not fix a material that reads as plastic; fix surfaces first. Order, checks and grade options: `references/workbench.md`, "Photographic finishing and grade".
 **Output:** consistent composite, traceable color pipeline, edges and temporal behavior checked.
 
 ### 5. Edit and mix the sound
@@ -105,13 +105,14 @@ This skill is a craft to delegate on demand; it configures no bot or persistent 
 - Discover the installed encoder's options through its help/documentation; do not invent a command.
 - Run a sample before the full export if cost or compatibility is uncertain.
 - Make the chain fail when a final assertion fails, even if the encoder ended normally: a report that contains FAIL does not by itself return a non-zero exit code. `procedural-blender-animation/scripts/encode_film.py` checks the frames, encodes master and light copies, then verifies the encoded files.
-- When the file is shared (messaging, web), deliver a light web version next to the master, at the same resolution and duration, under any requested size limit and with its index at the start of the file for progressive playback (for MP4, `+faststart`); verify its size and duration with a probing tool and keep the master intact. Film grain is costly to compress: a grainy master can be ten times heavier than its web version; check a still of the web version for blocking and banding. If the channel limit still cannot be met, reduce the dimensions of the sharing copy openly rather than degrading the master. Announce the light copy first, with the master named beside it (file, resolution, size): a recipient who only sees the heavy file asks for a light one that already exists. Details: `references/workbench.md`, "Master and sharing copy".
+- When the file is shared (messaging, web), deliver a light web version next to the master, at the same resolution and duration, under any requested size limit and with its index at the start of the file for progressive playback (for MP4, `+faststart`); verify its size and duration with a probing tool and keep the master intact. Film grain is costly to compress: a grainy master can be ten times heavier than its web version; check a still of the web version for blocking and banding. If the channel limit still cannot be met, reduce the dimensions of the sharing copy openly rather than degrading the master. Name both files, with their resolution and size. Details: `references/workbench.md`, "Master and sharing copy".
 - For a remake of a reference video, also deliver a synchronized reference | remake side by side (`references/workbench.md`, "Side by side with a reference").
+- Social version: check the first frame, which often serves as the thumbnail. Hard size limit: encode in two passes at a computed bitrate. Both in `references/workbench.md`, "Social version and size limit".
 **Output:** a real encoded file and a log of the settings used.
 
 ### 7. Play back the delivered file, then hand off
 - Re-read the final file's metadata: dimensions, frame rate, duration, streams, channels and available color tags.
-- Decode/play start, end, every cut and risky passages; compare against the approved sources.
+- Decode/play start, end, every cut and risky passages; compare against the approved sources. For the order of sheets and crops, see `references/workbench.md`, "Review sheets of the delivered file".
 - Check sync and drift over the duration, color rendering and alpha if required.
 - Decode the whole file once (all frames, no errors) and compare the decoded frame count with the contract.
 - Compare the first frame with the approved still it continues, and sample frames against approved previews: differences must stay inside the zones the stage was allowed to change.

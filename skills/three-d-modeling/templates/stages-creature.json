@@ -1,0 +1,16 @@
+{
+ "project": "creature",
+ "approver": "client",
+ "lang": "en",
+ "stages": [
+  {"id": "sheets", "title": "Reference sheets: body, head, hands", "needs": [], "approval": true},
+  {"id": "views", "title": "Agreement of the views, left and right hands", "needs": ["sheets"]},
+  {"id": "cage", "title": "Simple cage: wireframe, no flipped face", "needs": ["views"]},
+  {"id": "form", "title": "Grey form, all views, gaps measured", "needs": ["cage"], "approval": true},
+  {"id": "poses", "title": "Test poses, stretching and crushing", "needs": ["form"]},
+  {"id": "expression_sheet", "title": "Expression sheet: front, open mouths from the side, teeth, tongue, eyelids", "needs": ["sheets"], "approval": true},
+  {"id": "expressions", "title": "Expressions fitted to the sheet", "needs": ["form", "expression_sheet"], "approval": true},
+  {"id": "color", "title": "Color and materials", "needs": ["poses", "expressions"]},
+  {"id": "delivery", "title": "Final model", "needs": ["color"], "approval": true}
+ ]
+}

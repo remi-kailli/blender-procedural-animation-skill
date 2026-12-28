@@ -8,7 +8,8 @@ SKILLS = REPO / 'skills'
 PILOT = SKILLS / 'procedural-blender-animation'
 SUITE = ('procedural-blender-animation', 'three-d-body-animation', 'three-d-finishing',
          'three-d-hands-contacts', 'three-d-lookdev', 'three-d-mise-en-scene', 'three-d-modeling',
-         'three-d-quality-review', 'three-d-rigging', 'three-d-staging')
+          'three-d-quality-review', 'three-d-rigging', 'three-d-staging', 'three-d-character-modeling',
+          'three-d-face-modeling', 'three-d-motion-principles')
 
 
 def load_script(path: Path):

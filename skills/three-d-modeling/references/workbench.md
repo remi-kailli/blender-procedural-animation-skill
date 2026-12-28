@@ -100,10 +100,9 @@ Generate meshes outside Blender (vertices, faces, attributes in a data file) and
 - **Aggregate (granular, fibrous, crushed)**: distance field = smooth union of thousands of small curved capsules at several scales inside an irregular envelope. Keep the union smoothing very small or grains melt into wax; ridged noise breaks the look of beads. Store a random identifier per grain for colour.
 - **Layer that covers a support**: distance to the support, closed then smoothed, minus a thickness, with runs joined smoothly. One mesh, exact contact. Thickness must be non-zero at the edge, or the border is ragged, and keep a minimum under a load, or the layer is pierced.
 - **Shape of a run** (lava, wax, paint): width, tip and spacing come from viscosity, slope and supply; vary size and spacing between runs. Submit the silhouette to the fresh-observer test of the `SKILL.md` pitfalls.
-- **Thin plate cut from a material**: irregular edge, surface distinct from core, true thickness, slight bend on its support. A thick disc with a smooth side reads as a token however well textured.
-- **Wrinkled membrane**: start from a flat grid and grow the margin along the edge direction only, almost without gravity, between a floor and a ceiling. With normal gravity you get a hanging sheet.
-- **Band whose edges differ in length or stiffness** (ribbon, seaweed, trim): give each edge its own growth and the band a stiff bending; keep the ends free to curl.
+- **Thin sheet that wrinkles or curls** (petal, dry leaf, ribbon, trim): start flat and let each edge grow by its own amount, almost without gravity, with free ends. With normal gravity you get a hanging sheet. Keep a true thickness and an irregular edge.
 - **Rigid part resting on a relief**: find the lowest plane above the height map with bounded slopes. That is the stable equilibrium, at once, without a physics engine.
+- **Object made of many repeated units** (bricks, tiles, scales): do not decorate one unit and repeat it, the eye sees the pattern. Sculpt the whole form, then cut it into units. Carve inwards, never beyond the original volume, where a unit is in contact or close to the camera.
 
 **Fitting a photo**: deduce camera distance, height and horizon from several cues before fixing dimensions; render an identifier pass and draw its outlines over the photo at each iteration.
 

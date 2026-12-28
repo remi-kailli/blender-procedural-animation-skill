@@ -20,7 +20,7 @@ measurements of a capture (or the typical values below) when it is not.
 Typical chain: `view_mocap_clip` → `mocap_features` → `cycle_fit` → (`retarget_world_delta` | `retarget_features_controls` | `gait_planner` + `apply_gait_rig` / `apply_gait_controls`) →
 `locomotion_probes` (`--controls map.json` for a generic rig, with `"foot_meshes"`) → animated preview → critique → fixes → render.
 
-**Default choice**: humanoid → transferred capture (`retarget_world_delta`), clearly more alive than a plan; the
+**Default choice** (walks and runs only; stylised character → pose to pose, `locomotion-cycles.md`): realistic humanoid → transferred capture (`retarget_world_delta`), clearly more alive than a plan; the
 procedural plan is a neutral base when no capture fits (different morphology, robot, toy, creature) or a timing
 draft. A procedural humanoid plan looks stiff without an acting pass.
 

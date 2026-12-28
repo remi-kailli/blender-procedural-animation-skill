@@ -1,7 +1,7 @@
 ---
 name: three-d-hands-contacts
 description: "Use when animating hands, grips and surface contacts."
-version: 0.3.0
+version: 0.5.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -41,13 +41,15 @@ Identify controls, reference frames, handedness, limits and rigid/soft areas. Te
 Define rest shape, anticipation shape, contact and release according to the beat. Aim for a readable silhouette and a hierarchy among the fingers; avoid parallel or evenly spread fingers with no intent. Do not impose realistic anatomy on a stylized design.
 **Output:** held poses in the planned framing and a diagnostic view, with verifiable directions.
 
+**Fist and tight grip:** solve the angles by optimization instead of setting them one by one. Useful terms: no crossing between fingers, palm and thumb; tips resting on the palm; four fingers coupled and tight; thumb across index and middle finger; joint limits. Then flatten the flesh at the contact, measure the remaining depth (`penetration` in `three-d-modeling/scripts/cage_kit.py`), and look from the front, the side and the thumb side. A computed fist with no crossing can still be ugly.
+
 ### 4. Establish the contact contract
 Define surface, useful area, object reference frame, anchor, range and phases: approach → establishment → hold → release. Choose tolerances according to scale and delivery before judging the measurements; never widen them to let an observed interpenetration pass. Separate intended contact, proximity and forbidden collision. Compression can be accepted for a deformable material, but a prop passing through a rigid extremity needs a geometric fix or an explicit artistic waiver, not a contact PASS.
 **Output:** contact sheet and the responsibility of each control. Example values from the software tests are not production settings.
 
 ### 5. Coordinate with the body
 Compare the anchor with the rig's reachable positions in the actual poses. Propose a pose, target, path or framing adaptation if needed; the relevant owner applies it. During a hold, carry the anchor in the moving surface's reference frame; do not arbitrarily lock the hand in world space.
-When the extremities have fixed lengths (a stylised design, short limbs), solve the prop's placement from what they can reach — move the handle, wheel or support to the reach envelope, with the pilot's agreement — rather than stretching limbs. If the design's extremity cannot grip (a mitten, a stump), a grip variant is a design change that the client approves on a still before animation.
+When the extremities have fixed lengths (a stylised design, short limbs), solve the prop's placement from what they can reach — move the handle, wheel or support to the reach envelope, with the pilot's agreement — rather than stretching limbs. If the design's extremity cannot grip (a mitten, a stump), a grip variant is a design change, to be validated on a still before animation.
 **Output:** confirmed feasibility and frozen interfaces for detailed animation.
 
 ### 6. Animate the transitions
@@ -61,15 +63,23 @@ Measure point/anchor, normal, relative sliding and relevant clearances; also ins
 ### 8. Deliver without overstepping
 Fill in `templates/handoff.md`. Hand over the authorized controls/curves, contact events, tests and integration needs. The integrator validates the result after merging.
 
-## Provided checking tool
+## Provided checking tools
 Read `references/contact-audit.md` before using `scripts/audit_contacts.py`: JSON input of evaluated data, expressed in meters in a single world space, with the anchor carried by the target.
 Via `terminal`: `python3 "<skill_dir>/scripts/audit_contacts.py" "<track.json>" --report "<new_report.json>"`.
 Tests: `terminal(command='python3 "<skill_dir>/scripts/test_audit_contacts.py"')`.
 Resolve paths from the installed skill; no Blender dependency is needed for the computation, but exporting from a real scene must be implemented and verified in the project.
 **Limit:** this tool checks supplied points and normals; it computes no geometry, contact area, full collision or performance quality.
 
+`scripts/clearance_check.py` (in Blender) finds objects that pass through each other, frame by frame, on the evaluated meshes: groups, tolerance and intended contacts in a small JSON file, usage in its docstring. Run it over the whole action, approach and exit included. It does not compare the parts of one group, and a clean result proves neither the grip nor its look.
+
 ## Pitfalls
+- **Walking on the hands or front limbs:** the hand keeps one shape during the whole support; in the air, the wrist leads and the fingers hang. Drive the swing by the wrist, not by the contact point. Finish the hand rotation just before landing, otherwise the elbow stops dead; measure the elbow acceleration at that instant.
+- **Supporting hand placed as one block:** give each finger its own fixed point on the ground and lower the hand over them; measure the skin height of EACH finger, since one can touch while the others float. Long fingers flatten so that the short ones reach the ground. Then check the extension of the arm again: a hand that sinks can bring it to its limit.
+- **Corrective shape outside its pose:** a correction computed for a closed hand (tips flattened against the palm) cuts the tips as soon as the finger opens. Weight it with the pose, or switch it off.
+- **Finger that snaps on landing:** at the end of the swing it must aim at the NEXT support, not the old one, and only once within reach.
+- **Generated hand reference:** compare the direction of palm and wrist with a real video before copying it.
 - Upside-down hand: before any animation, check the thumb side and palm direction of each hand on a rest-pose render; respecting an axis convention does not guarantee correct anatomy. Compose rotations relative to the anatomical rest orientation provided by the rig (q = q_rest ⊗ q_delta in local space), never relative to an arbitrary identity.
+- A hand sheet that mixes right and left hands: check the side of the thumb on every view before measuring or posing.
 - Minimum distance near zero: one finger can touch while the palm floats.
 - Right position, wrong orientation: palm and thumb must be checked separately from the target.
 - Correct final pose: the approach path can still pass through the body.

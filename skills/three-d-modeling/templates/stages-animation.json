@@ -1,0 +1,12 @@
+{
+ "project": "animation",
+ "approver": "client",
+ "lang": "en",
+ "stages": [
+  {"id": "study", "title": "Real movement: sources, order of contacts, measured angles", "needs": []},
+  {"id": "golden_poses", "title": "Golden poses and breakdowns: visual and opposite view for each", "needs": ["study"], "approval": true},
+  {"id": "poses", "title": "Poses on the rig, skeleton measured against the golden poses", "needs": ["golden_poses"], "measure": "pose_skeleton_check"},
+  {"id": "motion", "title": "Motion: contacts, ground, collisions, speed breaks on every frame", "needs": ["poses"], "approval": true},
+  {"id": "delivery", "title": "Final render", "needs": ["motion"], "approval": true}
+ ]
+}

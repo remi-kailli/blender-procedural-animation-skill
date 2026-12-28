@@ -58,6 +58,17 @@
 - Do not change vertex count or order without auditing linked data.
 - Present the evidence in an informative view and in the target framing if it changes the visible severity.
 
+## Measure the skin over the whole action
+Total volume can stay right while one zone is crushed and another swells: measure locally, on the evaluated mesh, on every frame.
+1. **Correspondence first**: compare rest and pose on the same vertices, faces and diagonals. Subdivision changes the vertices: measure before it, on a diagnostic copy. A quad that folds can change diagonal: freeze the triangles of the rest pose.
+2. **Stretch per triangle**: smallest and largest stretch between rest and pose, plus area ratio. Weight by rest area, otherwise tiny triangles dominate. Group by dominant bone and list the worst frames and zones. Half and double are sorting marks, not quality thresholds.
+3. **Thickness**: sections perpendicular to the segment, at several levels, smallest width included. A flattened section can keep its area.
+4. **Twist**: separate bending from rotation around the segment axis, then find where it concentrates. Spread it along the length before sculpting a corrective.
+5. **Read the result**: a drawn corrective changes the surface on purpose. A flagged zone is a zone to look at, not a proven defect; compare with the drawing and the neighbouring frames.
+6. **Keep poses never used to set the correctives** and test them at the end: a correction fitted on its own poses always looks right.
+- **Limb that seems to thin out or disappear**: separate camera foreshortening from deformation before touching the skin. Compare its projected length with its length seen from the side, then look at the same frozen pose from a second angle.
+- **One-piece model (generated, scanned, merged)**: rigid parts welded to the skin bend like cloth. Separate them and attach them rigidly before adding correctives.
+
 ## Anchors and the hands boundary
 - Describe the anchor's carrier object, space, orientation, offset and activation interval.
 - Describe which wrist channels are written by body, rig or hands, without overlap.

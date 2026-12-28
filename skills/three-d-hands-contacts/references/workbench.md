@@ -23,12 +23,12 @@
 - Keep a reference to the object and its pose at the moment of the grip; describe the hand/object link according to what actually drives the motion.
 - For a handoff or a double contact, define the order of owners: avoid two competing, unarbitrated constraints.
 
-### Stylized grip with a rigid mitten
+### Grip by a rigid hand or one without articulated fingers (mitten, pincer, gauntlet)
 1. If the design has no articulated fingers, propose a concave grip shape fitted to the prop instead of a solid volume that passes through it. Have the mesh change assigned to the right owner.
-2. Build the imprint in the grip's local frame from the prop's surface and a clearance suited to the scale; check normals, remaining thickness and the mitten's silhouette after the cut.
+2. Build the imprint in the grip's local frame from the prop's surface and a clearance suited to the scale; check normals, remaining thickness and the hand's silhouette after the cut.
 3. Keep the rest shape outside the grip and test any substitution through approach, establishment and release: an imprint that appears instantly can pop even when the hold is correct.
-4. Carry mitten and prop in their shared moving frame, then probe hand surface → prop AND prop → hand, thumb included, over the full range and on subframes around the transitions.
-5. Compare before/after crops in the delivery camera with enough contrast. Describe the result as a rigid mitten with an imprint: a positive distance shows clearance at the tested points, not an articulated hand or a full physical grip.
+4. Carry hand and prop in their shared moving frame, then probe hand surface → prop AND prop → hand, thumb included, over the full range and on subframes around the transitions.
+5. Compare before/after crops in the delivery camera with enough contrast. Describe the result as a rigid hand with an imprint: a positive distance shows clearance at the tested points, not an articulated hand or a full physical grip.
 
 ### Held flexible link (rope, cable, ribbon, leash, hose)
 1. **The hand leads, the link follows.** Read the position and axis of the grip on the evaluated scene, half frames included, and recompute everything with one command as soon as the hand changes. Never move the hand to meet a link already computed.
@@ -51,7 +51,7 @@ No phase has a universally prescribed duration. Space and constraint switches mu
 
 ## Choosing the evidence
 - Before animating, check the environment against the rest poses and the limb envelopes: a reachable target may belong to a prop that already encloses the hand at the start. Also check the positions before and after the contact range.
-- An audit limited to the active hold does not validate approach and exit. Complement it with a geometric check covering the whole action and subframes near the changes, then inspect the visibility of the contact in the planned camera.
+- An audit limited to the active hold does not validate approach and exit. Complement it with a geometric check covering the whole action (`scripts/clearance_check.py`) and subframes near the changes, then inspect the visibility of the contact in the planned camera.
 - Final camera: readability of the performance and foreshortening.
 - Diagnostic view: orientation and hidden intersections.
 - Detail crop: true surface contact, stylized anatomy, folds and volumes.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproducible pixel/audio measurements of a rendered film (no Blender needed).
 
-    python measure_video.py film.mp4 --out audit/metrics [--sheet-fps 1] [--dense 13.2-14.8,15.0-16.0]
+    python measure_video.py film.mp4 --out audit/metrics [--sheet-fps 1] [--dense 2.0-3.0,5.0-6.0]
                             [--gain 1.0] [--cut-thr 0.45] [--black-p99 0.06]
 
 Writes: metrics.json (shots, cuts, stats, audio onsets), frames.csv (per frame), summary.md,

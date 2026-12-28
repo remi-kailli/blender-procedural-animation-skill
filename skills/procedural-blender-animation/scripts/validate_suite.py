@@ -25,6 +25,7 @@ NAMES = (
     'procedural-blender-animation', 'three-d-staging', 'three-d-mise-en-scene', 'three-d-modeling',
     'three-d-rigging', 'three-d-body-animation', 'three-d-hands-contacts',
     'three-d-lookdev', 'three-d-finishing', 'three-d-quality-review',
+    'three-d-character-modeling', 'three-d-face-modeling', 'three-d-motion-principles',
 )
 PERSONAL_PATH = re.compile(r'[A-Za-z]:[/\\]Users[/\\]|/home/[a-z]', re.IGNORECASE)
 # Names of past projects, characters, brands and clients: supplied with --forbid, never stored here.

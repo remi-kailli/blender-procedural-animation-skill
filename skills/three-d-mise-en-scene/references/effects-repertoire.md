@@ -22,8 +22,8 @@ Working hypotheses. Look for **one dominant effect per moment**; a second effect
 ## Writing a falsifiable prediction
 Not "the shot must feel cinematic" but: "after this shot, a viewer can say X" / "at timecode T the viewer startles and can then say what caused it". Write one for every shot, cut and retime. Each prediction becomes a question of the comprehension key: check it on the animatic (fresh observer when available, otherwise declared self-review), and reuse it in a blind comparison only if the client asked for one.
 
-## Horror and tension: working notes (conditional)
-- Fear comes mostly from anticipation: show the rule of the threat (what it can do) before releasing it.
+## Tension and suspense (conditional)
+- Tension comes mostly from anticipation: show the rule of the threat (what it can do) before releasing it.
 - Alternate information given and withheld: the viewer must know enough to fear, not enough to be sure.
 - A subjective camera conveys helplessness; a cut to an external point of view can show what the character ignores (dramatic irony). Choose by effect, not by habit.
 - Leave at least one breath before the main peak; constant tension wears out.

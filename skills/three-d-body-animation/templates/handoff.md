@@ -33,6 +33,7 @@
 - PASS = criterion observed as compliant; REVISE = defect observed.
 - BLOCKED = prerequisite missing; NOT_OBSERVED = observation not performed.
 - Neutral exercise: **protocol not executed** until it has actually been run.
+- Golden poses: `golden-poses` sheet attached, remaining gaps with reference 1, exceptions and reason:
 - Blocking, timing/spacing, support/COM, camera arcs, impacts, overlap and holds: separate results.
 - Media actually watched, playback speed and observations:
 - Stills only or sub-frames not examined: limits explicitly declared.

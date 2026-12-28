@@ -46,7 +46,9 @@ def main():
     if cycles:
         kind = '' if cpu else gpu()
         if not kind and not cpu: raise RuntimeError('no GPU device found; pass --cpu to accept a slow render')
-        sc.cycles.device = 'GPU' if kind else 'CPU'; sc.cycles.samples = opt('--samples') or t.data.get('samples', sc.cycles.samples); sc.cycles.use_animated_seed = False; print('DEVICE', kind or 'CPU', flush=True)
+        sc.cycles.device = 'GPU' if kind else 'CPU'; sc.cycles.samples = opt('--samples') or t.data.get('samples', sc.cycles.samples); sc.cycles.use_animated_seed = False
+        if hasattr(sc.cycles, 'denoising_use_gpu'): sc.cycles.denoising_use_gpu = bool(kind)      # on the processor, denoising can cost more than the image itself
+        print('DEVICE', kind or 'CPU', flush=True)
     form = t.data.get('format', 'PNG16'); exr = form == 'EXR'; ext = 'exr' if exr else 'png'
     r.use_persistent_data = True; r.use_motion_blur = t.shutter > 0; r.motion_blur_position = 'CENTER'; r.use_file_extension = True; r.image_settings.file_format = 'OPEN_EXR' if exr else 'PNG'; r.image_settings.color_depth = '8' if form == 'PNG' else '16'
     if opt('--percent'): r.resolution_percentage = opt('--percent')

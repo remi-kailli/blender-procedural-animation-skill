@@ -1,7 +1,7 @@
 ---
 name: three-d-lookdev
 description: "Use when developing 3D materials, light and render look."
-version: 0.3.0
+version: 0.4.0
 author: Carbo, Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -37,6 +37,8 @@ Do not move the character or change the acting to solve a lighting problem.
 - Outputs: bible, documented presets, comparable tests, materials/lights and handoff.
 - Define the visual and temporal criteria before choosing the winning variant.
 - No engine, shader, palette or view transform is universally prescribed.
+- Agree with the client whether the materials of the main subject are made for it or may use a library. At delivery, say which are original and which come from a library, and list any design detail you added.
+- Illustrated look (wash, pastel, ink, hatching): `references/hand-drawn-pastel.md`. One-piece sculpt without UVs or textures: `references/untextured-sculpt-shading.md`.
 
 ## Start early
 Look does not wait for final shapes. From the blockout on: gather or generate the textures, set up the material bench, and show each main element textured and lit beside the reference as early as possible. The shot that stays longest on screen is the main bench, together with the close-up: speed hides nothing there.
@@ -147,6 +149,8 @@ If no temporal playback or final output was examined, state it explicitly.
 - The film stays rendered 3D: a generative model may supply references and textures, never repaint rendered frames.
 - An effect present in the data can still be off frame, hidden or without contrast: check projection, occlusion, on-screen scale and light before adding density or particles (`references/workbench.md` §11).
 - Ideas beyond the material, tested on a short clip first: simulated secondary elements during the motion (dust, chips, drops), a strong back light through translucent parts, more samples and less denoising on close-ups, and sound.
+- **Making a dark subject readable:** light it with a directional source that casts shadows, linked to it if needed, not with emission added to its material. Emission fills the hollows and removes the shadows, so a solid volume reads as transparent or broken pieces. When a shape looks broken, compare with that fill switched off before searching for a geometry error (`references/workbench.md` §9, "Light recipes").
+- Fur, glowing materials, brief impact clouds, dust in a light beam, porting a real-time shader and matching a set to a reference: recipes in `references/workbench.md` §9-11.
 
 ## Verification
 - [ ] Bible ties palette, values, material and detail to criteria from the brief.
